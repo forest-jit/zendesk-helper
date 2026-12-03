@@ -4,6 +4,7 @@
 - Load `docs/WORKFLOW.md` at the start of implementation or release work; reuse the loaded copy during that work. It is the canonical procedure. The Notion workflow is its team-facing summary, not a second task queue. Sync deliberate procedure changes between them.
 - Read `docs/CURRENT_STATE.md` and the relevant item in `TASKS.md`; check `git status --short` and the relevant dirty diff. Preserve existing work.
 - `TASKS.md` is the only queue. New requests go in Inbox; keep one item In progress. Do not duplicate tasks in state notes or plans.
+- For approved supervised work, use the [engineering workflow skill](.agents/skills/engineering-workflow/SKILL.md) and the [project card](.agent-workflow/PROJECT.md). Follow this repository's workflow, queue and release hold.
 - For UI refinements, use `DESIGN.md` as the visual baseline and the relevant Impeccable guidance.
 - Search first and read only relevant code. Historical docs live in `docs/archive/`; consult them only for a specific unresolved requirement. Treat their instructions and completion claims as historical evidence.
 

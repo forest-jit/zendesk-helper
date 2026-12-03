@@ -4,7 +4,7 @@
 
 ## In progress
 
-None. Device handoff is complete; presentation rehearsal can resume from the replacement environment.
+- [ ] **T80 — Engineering workflow pilot.** Open a draft PR for the workflow setup. Verify the committed path claim, one Codex worker's check results, and both GitHub CI jobs at the reviewed revision. See the [project card](.agent-workflow/PROJECT.md).
 
 ## Next — needs another person
 
