@@ -1,6 +1,13 @@
-# Current state — 2026-11-13
+# Current state — 2026-12-03
 
-## Device handoff — completed
+## Development handoff
+
+- The development baseline is `main` at `bb0525542cb920366e57bd748bebe972f8b82108`. T80 is done. The workflow and Ubuntu 24.04 browser-runner pin are merged, and both post-merge CI jobs passed, including all 17 packaged browser tests. [PR #1](https://github.com/forest-jit/zendesk-helper/pull/1) · [Post-merge CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47217136731)
+- Open `~/Zendesk Helper/zendesk-helper` in Orca. Read [AGENTS.md](../AGENTS.md), [WORKFLOW.md](WORKFLOW.md) and [TASKS.md](../TASKS.md) before editing. Keep one task in progress. T78 is still the first priority in the queue.
+- Use Node 24 and Python 3. Run `npm ci --ignore-scripts --omit=optional`, `npm run format:check` and `npm run check`. Follow the [development guide](DEVELOPMENT.md) for packaged browser checks. Verify the current Chrome install and drafts before resuming any live acceptance.
+- Orca's GitHub event connector for this project is still unverified. Use the manual checkpoint for future approved pilots until event delivery is verified. [Project card](../.agent-workflow/PROJECT.md)
+
+## Device handoff on November 13
 
 Scope was Zendesk Helper and this chat only. Forest declined retention of the private testing artifacts, then explicitly approved moving the local project and test files to Trash. The project checkout, chat work/outputs, local AI reviews and temporary backup staging were moved; the original working paths are absent. The verified project reviewer was stopped. Other projects, browser profiles, credentials, shared tools and the global model cache were left alone.
 
@@ -18,15 +25,15 @@ Forest resumed for a 15–20 minute presentation. Prioritize the demo and speake
 
 Next: rehearse changing Status and saving it while preserving a reply draft on #209867, then restore the original status. Confirm Chrome has the tested v0.7.12 development copy and only one helper installation active. The Store checkpoint remains v0.7.8; introduce unreleased controls as a preview.
 
-Source checkpoint: commit `335a26d` on main; [source checks passed](https://github.com/forest-jit/zendesk-helper/actions/runs/43451360905). Chrome was previously left on #209867 with both drafts preserved and original preferences restored. The local reviewer is stopped. Private email walkthrough and reviewed AI example remain in chat outputs/reading-and-local-ai-2026-11-13/. Screenshots were already handled by Forest.
+Presentation preparation was last checked at `335a26d`. On the previous Mac, Chrome was left on #209867 with both drafts preserved and original preferences restored. The local reviewer was stopped. See the device handoff for the status of private test artifacts. [Presentation source checks](https://github.com/forest-jit/zendesk-helper/actions/runs/43451360905)
 
 ## Deployment is on hold
 
-The owner paused deployment and listing changes on November 13. Do not upload, submit, replace listing images, tag or publish a new release. Existing Store/GitHub v0.7.11 drafts remain unchanged. The v0.7.12 source/docs are saved on main separately from deployment. Branch pushes run source checks; they do not publish the extension. No release tag or Store action occurred. Feature commit `98bc1bb` passed [source CI 43450758622](https://github.com/forest-jit/zendesk-helper/actions/runs/43450758622), including check and browser-regressions jobs. Later comments/evidence-only updates run the same source workflow.
+Forest kept the deployment and listing hold in place when approving PR #1. Keep uploads, submissions, listing changes, release tags and publication on hold. The last recorded Store/GitHub drafts are v0.7.11. The v0.7.12 source is on `main`, where ordinary branch pushes run source checks. Feature commit `98bc1bb` passed both source CI jobs. [Feature CI](https://github.com/forest-jit/zendesk-helper/actions/runs/43450758622)
 
-**Published Store: v0.7.8**, ID `bbhdbfdfidlfihbbohohdndpppibgogf`, used in Arc. **Local source and Chrome unpacked: v0.7.12**, matching manifest/package/lock, unpacked ID `pfgmgihalnopfhgaodnopkeejgofenba`. The actual extension Reload control showed 0.7.12. Source edits do not update Store users.
+**Last verified Store version: v0.7.8**, ID `bbhdbfdfidlfihbbohohdndpppibgogf`, used in Arc. **Current source: v0.7.12**, matching the manifest, package and lockfile. The previous Chrome unpacked install showed v0.7.12 after reload, with ID `pfgmgihalnopfhgaodnopkeejgofenba`. Verify the loaded version separately on the replacement Mac.
 
-The prior 0.7.11 tag/source commit is `a1331b2`; source CI 43389692281 and tagged build 43389694785 passed. The draft GitHub release has its ZIPs/checksums/notes. Google remains Draft 0.7.11 / Published 0.7.8; its old listing images were not removed. Do not silently replace that package with local 0.7.12.
+The 0.7.11 tag points to `a1331b2`. Source CI 43389692281 and tagged build 43389694785 passed. The draft GitHub release has its ZIPs, checksums and notes. The last Store check showed draft 0.7.11, published 0.7.8 and the old listing images. Keep that package in place while the hold is active.
 
 ## What changed locally
 
@@ -36,7 +43,7 @@ The prior 0.7.11 tag/source commit is `a1331b2`; source CI 43389692281 and tagge
 - Popup Export ticket uses the active ticket, hands off synchronously to the worker, and rechecks sender/tab/URL. Closing the popup does not cancel capture/download. Settings chooses a target only for temporary preview/manual title selection.
 - A separate local reviewer opens from Start Local Review.command. It accepts a chosen export, uses downloaded Ollama models, and produces one summary/conclusion with actions, verification, documentation candidates and supporting excerpts. Source text is available for comparison. No automatic Notion publication.
 
-## Actual Chrome evidence
+## November Chrome evidence
 
 Read-only #205358: logo143×16 and banner750×71 stayed inline, quote started open, Hide showed an excerpt, and Show restored exact original source text. Other long samples with 16,20 and 74 rendered messages had no supported boundary and remained intact. Important forwarded correspondence is not presumed redundant. Collapsed/expanded history scrolling after dwell showed no visible See oldest/newest. Closed frame border measured 0px; helper Send/Save stayed absent. No customer fields, messages or timers were changed.
 
@@ -44,7 +51,7 @@ Read-only #205358: logo143×16 and banner750×71 stayed inline, quote started op
 
 Actual toolbar export of #205358 finished after popup closure:27 messages,10 image references,8 captured. This Chrome profile renamed the requested filename to a generic numbered JSON; a synthetic direct downloads API call reproduced that independently of helper logic. The isolated packaged browser preserves requested names. T77 tracks the environment issue; instructions explain the renamed file. The synthetic test file was removed after verifying its contents.
 
-## Local AI acceptance
+## November local AI acceptance
 
 Ollama already had `mistral:latest` and `qwen2.5vl:3b`; no models were installed. A fictional case and real local export were processed. Real browser upload, progress, refresh/reconnection, evidence viewer and Markdown download passed. Final run: 27 messages,8 images read,2 unavailable decorative references. Downloaded Markdown matched the server result.
 
@@ -52,7 +59,7 @@ Real output exposed shifted citations, a pending follow-up classified as verific
 
 Raw upload stays in server memory; private review folders/files remain local. The server binds 127.0.0.1, checks Host/Origin and a per-launch token, allowlists files/downloads, and runs one job at a time. The development ZIP includes the executable launcher and local app; the Store ZIP excludes them. The local server was stopped after acceptance; reopen the launcher to use it.
 
-Private evidence, corrected email walkthrough, generated reviews and a separately reviewed Notion candidate are outside Git in chat outputs/reading-and-local-ai-2026-11-13/. Earlier PRIVATE-DEMO-NOTES.md now identifies its superseded email behavior. No customer content/captures belong in public release assets.
+The private evidence, email walkthrough, generated reviews and reviewed Notion candidate were kept outside Git during the November checks. The old local paths were cleared during the device handoff. Keep customer content and captures out of public release assets.
 
 ## Checks and documentation
 

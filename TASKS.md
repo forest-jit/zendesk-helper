@@ -4,7 +4,7 @@
 
 ## In progress
 
-- [ ] **T80 — Engineering workflow pilot.** Open a draft PR for the workflow setup. Verify the committed path claim, one Codex worker's check results, and both GitHub CI jobs at the reviewed revision. See the [project card](.agent-workflow/PROJECT.md).
+None. Take one item from the queue when work starts.
 
 ## Next — needs another person
 
@@ -33,6 +33,8 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T80 — Engineering workflow pilot.** The final diff matched all seven claimed paths. One read-only Codex worker verified the original setup in an isolated worktree, and the coordinator verified the approved Ubuntu 24.04 browser-runner pin. Forest approved the merge. Both post-merge CI jobs passed on `bb05255`, including all 17 packaged browser tests. Source remains v0.7.12. Deployment stays on hold. [PR #1](https://github.com/forest-jit/zendesk-helper/pull/1) · [Post-merge CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47217136731)
 
 - [x] **T79 — Device handoff, November 13.** All 211 tracked source files were verified against GitHub hashes/modes after pushing the presentation, resume notes and writing skills. Presentation and computer-handoff pages were saved/read back in Notion. Owner declined retention of private test artifacts and explicitly requested moving the local project and test files to Trash. The project, chat work/outputs, local AI review data and temporary private-backup staging were moved to Trash; original working paths are absent. Only the verified project reviewer was stopped. Other projects, browser profiles, credentials, shared tools and the global model cache were untouched. This was recoverable cleanup, not secure erasure; use the company’s device-return procedure. Restore via GitHub and resume T78 when ready.
 
