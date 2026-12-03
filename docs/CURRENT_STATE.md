@@ -6,7 +6,7 @@ Scope was Zendesk Helper and this chat only. Forest declined retention of the pr
 
 The source, presentation runbook, task queue, current state and project writing skills are preserved in GitHub. All 211 tracked files were verified against their remote hashes/modes at the handoff checkpoint. No private screenshots, draft backups or AI outputs were uploaded. Historical local evidence paths below refer to the disposed working files and are not required for restoration.
 
-[Computer handoff in Notion](https://app.notion.com/p/41718a28418d8175ae05f197cefe5ad8) and [presentation notes](https://app.notion.com/p/41718a28418d8149bdf2eed99b89fd41) were saved and read back. [Moving-computer instructions](MOVING_COMPUTERS.md) explain restoration and browser-state limits. Clone the source on the replacement computer; the old Mac’s unpacked extension/local reviewer no longer has its working folder.
+[Computer handoff in Notion](https://app.notion.com/p/41718a28418d8175ae05f197cefe5ad8) and [presentation notes](https://app.notion.com/p/41718a28418d8149bdf2eed99b89fd41) were saved and read back. The source is cloned on the replacement Mac and registered in Orca. The [project card](../.agent-workflow/PROJECT.md) records the setup checks and pilot gates. [Moving-computer instructions](MOVING_COMPUTERS.md) explain browser-state restoration.
 
 This was recoverable Trash cleanup, not secure device erasure or a backup of browser profiles/full chat history. Use the company’s normal device-return process. Deployment remains on hold.
 
