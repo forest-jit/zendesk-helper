@@ -2,9 +2,9 @@
 
 ## Versions
 
-- **Development build v0.7.13.** The [packaged feature guide](../src/guide/guide.html) shows how to open Zendesk’s native context panels. The [Notion team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) has development instructions and a v0.7.12 Settings screenshot with sample data.
+- **Development build v0.7.15.** Loaded in the existing unpacked Chrome installation. Live Chrome verified viewer avatars on **Following**, including hover and removal when a viewer left. Helper is Off with Midnight selected. The [packaged feature guide](../src/guide/guide.html) covers viewer avatars on Following. Source checks and all 25 packaged browser tests and screenshot comparisons passed. The [Notion team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) has a v0.7.12 Settings screenshot with sample data.
 - **Store build v0.7.8.** Use the [README](../README.md) or the labeled Store instructions in Notion for this version.
-- **Store update v0.7.13 is ready to submit.** The publisher needs to sign in to the Store dashboard. The [Store readiness record](../CHROMEWEBSTORE.md) links the GitHub draft and explains the upload.
+- **Store candidate v0.7.15.** The [Store readiness record](../CHROMEWEBSTORE.md) tracks package preparation and publisher steps.
 
 ## Resume work
 

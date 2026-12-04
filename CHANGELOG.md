@@ -4,6 +4,16 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 ## Unreleased
 
+## 0.7.15 - 2026-12-04
+
+### Added
+
+- On Agent Home → **Following**, hover over a viewer’s avatar or focus it with Tab to see their name and activity. Avatars appear for tickets you already have open in Zendesk.
+
+### Changed
+
+- Zendesk’s **Also here** panel uses your Helper theme colors.
+
 ## 0.7.13 - 2026-12-03
 
 ### Ticket workflow

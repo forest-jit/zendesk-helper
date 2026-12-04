@@ -1646,6 +1646,7 @@
     }
     if (!enabled) return;
     globalThis.zdhThemePage.sync();
+    globalThis.zdhFollowingPresence?.sync();
     if (!armed && !manualField) {
       const current = activeTitle();
       if (current !== field) {
@@ -1840,6 +1841,7 @@
       if (value) return this.configure({ layout: false, context: false, manual: true });
       globalThis.zdhThemePage.apply(selectedTheme, false);
       globalThis.zdhTicketTools?.clear();
+      globalThis.zdhFollowingPresence?.clear();
       enabled = false;
       armed = false;
       manualField = false;

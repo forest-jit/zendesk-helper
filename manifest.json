@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Jones IT Zendesk Helper",
-  "version": "0.7.13",
+  "version": "0.7.15",
   "description": "A collection of tools and improvements for Jones IT Zendesk: conversation controls, draft protection and ticket actions.",
   "permissions": ["storage", "downloads"],
   "host_permissions": ["https://itjones.zendesk.com/agent/*"],
@@ -14,7 +14,11 @@
     },
     {
       "matches": ["https://itjones.zendesk.com/agent/*"],
-      "css": ["src/content/layout.css", "src/themes/native.css"],
+      "css": [
+        "src/content/layout.css",
+        "src/themes/native.css",
+        "src/tickets/following-presence.css"
+      ],
       "js": [
         "src/shared/themes.js",
         "src/themes/native.js",
@@ -27,6 +31,7 @@
         "src/conversations/message-display.js",
         "src/conversations/email-threads.js",
         "src/content/control-styles.js",
+        "src/tickets/following-presence.js",
         "src/content/index.js"
       ],
       "run_at": "document_idle"

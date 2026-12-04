@@ -1,6 +1,6 @@
 # Jones IT Zendesk Helper privacy policy
 
-Last updated: November 13, 2026
+Last updated: December 4, 2026
 
 Publisher display name: forest  
 Privacy and support contact: forest.r.welch@gmail.com
@@ -12,6 +12,8 @@ Jones IT Zendesk Helper adds reading controls, reply shortcuts and ticket tools 
 The helper reads the ticket details needed for its features: titles and ticket numbers, requester and organization details, author names, messages, internal notes, timestamps, images, attachment references and selected fields. Tickets can contain personal, confidential or other sensitive information.
 
 The helper handles unsent public replies and internal notes, including their formatting. It uses local draft copies to protect field saves, recover interrupted operations and carry text between reply modes.
+
+In Agent Home → Following, the helper displays viewer names, avatars, and activity from Zendesk’s native viewer panel for tickets already open in your workspace. It matches the card by ticket number and keeps no viewer history.
 
 It reads the current agent-page URL to identify the ticket and direct your actions. It does not collect your general browsing history or independently track agents across tabs.
 
@@ -28,6 +30,8 @@ The extension uses Chrome's profile storage without adding its own encryption. A
 Saving ticket fields or sending a reply uses Zendesk's existing controls and service. The helper does not run a separate ticket server.
 
 An export may request images from the media providers already referenced in the ticket. Requests to the same origin may use your existing Zendesk session; requests to other origins omit credentials. Providers can receive the usual network-request information. Reading an email can also load resources through Zendesk and your browser.
+
+To show a viewer’s avatar, the browser may load the same image URL Zendesk already uses for that viewer.
 
 This build adds no publisher-run telemetry, analytics, advertising or tracking. It does not sell user data or upload tickets and drafts to a publisher server. The publisher does not receive your tickets through the extension.
 

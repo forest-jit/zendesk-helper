@@ -50,6 +50,7 @@ Five base colors do not mean five rendered colors. Borders, washes, focus and la
 
 | Job | Files |
 | --- | --- |
+| Following viewer avatars | `src/tickets/following-presence.js` reads the native collision list for each open workspace and matches cards by ticket ID. The content coordinator handles navigation and Helper Off cleanup. |
 | Reading | `src/conversations/email-threads.js`: quote detection/disclosures; `src/conversations/message-display.js`: measured contrast repair; image previews/shared scrolling in `src/content/index.js` |
 | Small ticket tools | `src/tickets/model.js`: pure decisions; `src/tickets/tools.js`: title/copy/mode/queue DOM adapters |
 | Native editor bridge | `src/page/draft-bridge.js`: checked read/park/restore/replace operations in the page world |

@@ -22,7 +22,7 @@ assert.deepEqual(manifest.content_scripts, [
   },
   {
     matches: [approvedOrigin],
-    css: ['src/content/layout.css', 'src/themes/native.css'],
+    css: ['src/content/layout.css', 'src/themes/native.css', 'src/tickets/following-presence.css'],
     js: [
       'src/shared/themes.js',
       'src/themes/native.js',
@@ -35,6 +35,7 @@ assert.deepEqual(manifest.content_scripts, [
       'src/conversations/message-display.js',
       'src/conversations/email-threads.js',
       'src/content/control-styles.js',
+      'src/tickets/following-presence.js',
       'src/content/index.js'
     ],
     run_at: 'document_idle'
