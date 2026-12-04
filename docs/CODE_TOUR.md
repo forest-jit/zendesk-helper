@@ -82,7 +82,7 @@ Five base colors do not mean five rendered colors. Borders, washes, focus and la
 
 `tests/visual.spec.cjs` loads the actual Store ZIP with real extension storage in a disposable browser profile. Start with its small observed Appearance case, then the theme loop and restart check. `playwright.config.cjs` fixes the runner and snapshot locations; [the development guide](DEVELOPMENT.md#packaged-browser-and-screenshot-checks) explains how to run and review them.
 
-`npm run test:fixtures` is optional synthetic browser coverage. It cannot establish that live Zendesk works. Some focused tests execute sections of the actual content script; if you move a function, update those boundaries and keep the scenario assertions.
+Run `npm test` for packaged browser behavior and verify the affected interaction separately in live Zendesk. Some focused tests execute sections of the actual content script. If you move a function, update those boundaries and keep the scenario assertions.
 
 ## Review scope for v0.7.3
 

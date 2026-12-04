@@ -238,10 +238,6 @@ test('segmented reply control follows native state and restores the original sel
     editor.dataset.testId = 'omnicomposer-rich-text-ckeditor';
     editor.textContent = 'Keep this unsent.';
     old.replaceWith(editor);
-    for (const choice of document.querySelectorAll(
-      '[data-test-id=omnichannel-channel-switcher-menu] button'
-    ))
-      choice.setAttribute('role', 'menuitemcheckbox');
   });
   const native = page.locator('[data-test-id=omnichannel-channel-switcher-button]');
   const publicChoice = page.getByRole('radio', { name: 'Public reply', exact: true });
@@ -279,6 +275,79 @@ test('segmented reply control follows native state and restores the original sel
   await expect(page.getByRole('radiogroup', { name: 'Reply visibility' })).toHaveCount(0);
   await page.close();
 });
+
+for (const width of [999, 1100, 1280]) {
+  test(`ticket controls fit and work by keyboard at ${width}px`, async () => {
+    await preferences({
+      enabled: true,
+      theme: 'purple',
+      layout: true,
+      autoTitle: false,
+      carryDraft: false
+    });
+    const page = await context.newPage();
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('https://itjones.zendesk.com/agent/tickets/222');
+
+    const status = page.getByRole('combobox', { name: 'Status', exact: true });
+    const publicReply = page.getByRole('radio', { name: 'Public reply', exact: true });
+    const internalNote = page.getByRole('radio', { name: 'Internal note', exact: true });
+
+    for (const control of [status, publicReply]) {
+      await control.focus();
+      await expect(control).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      await expect(control).not.toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(control).toBeFocused();
+    }
+    await page.keyboard.press('ArrowRight');
+    await expect(internalNote).toHaveAttribute('aria-checked', 'true');
+    await expect(internalNote).toBeFocused();
+    await expect(
+      page.locator('[data-test-id="omnichannel-channel-switcher-button"]')
+    ).toHaveAttribute('aria-label', 'Internal note');
+
+    await status.focus();
+    await page.keyboard.press('ArrowDown');
+    const onHold = page.getByRole('option', { name: 'On-hold', exact: true });
+    await expect(page.getByRole('option', { name: 'Open', exact: true })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await expect(onHold).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveText('On-hold');
+    await expect(status).toBeFocused();
+    await expect(page.getByRole('listbox', { name: 'Status', exact: true })).toBeHidden();
+
+    for (const control of [status, publicReply, internalNote]) {
+      const layout = await control.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const label = document.createRange();
+        label.selectNodeContents(element);
+        const text = label.getBoundingClientRect();
+        return {
+          insideViewport: box.left >= 0 && box.right <= document.documentElement.clientWidth,
+          // Allow subpixel rounding and keep the Status label clear of its chevron.
+          labelFits:
+            text.width > 0 &&
+            text.left >= box.left + parseFloat(style.paddingLeft) - 1 &&
+            text.right <= box.right - parseFloat(style.paddingRight) + 1 &&
+            text.top >= box.top - 1 &&
+            text.bottom <= box.bottom + 1
+        };
+      });
+      expect(layout, await control.innerText()).toEqual({ insideViewport: true, labelFits: true });
+    }
+    const horizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(horizontalOverflow).toBe(0);
+    expect(await page.evaluate(() => globalThis.__nativeActions.submitClicks)).toBe(0);
+    await page.close();
+  });
+}
 
 test('one Copy ticket action writes a linked number without a copy menu', async () => {
   await preferences({ enabled: true, layout: true, autoTitle: false });
@@ -565,6 +634,91 @@ test('quoted email starts open, explains its boundary, and exports original hidd
   await preferences({ enabled: false });
   await expect(control).toHaveCount(0);
   await expect(page.getByText('An important inline answer.', { exact: true })).toBeVisible();
+  await page.close();
+});
+
+test('saving Status submits once with an empty reply and restores the rich draft', async () => {
+  await preferences({ enabled: true, theme: 'native', layout: true, autoTitle: false });
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('https://itjones.zendesk.com/agent/tickets/222');
+  const draft = '<p>Keep <strong>this unsent reply</strong>.</p><p><em>Second paragraph.</em></p>';
+  await page.evaluate((draft) => {
+    const original = document.querySelector('#reply');
+    const wrapper = document.createElement('div');
+    wrapper.dataset.testId = original.dataset.testId;
+    const editor = document.createElement('div');
+    editor.dataset.testId = 'omnicomposer-rich-text-ckeditor';
+    editor.contentEditable = 'true';
+    editor.innerHTML = draft;
+    editor.ckeditorInstance = {
+      getData: () => editor.innerHTML,
+      setData: (html) => (editor.innerHTML = html),
+      enableReadOnlyMode: () => (editor.contentEditable = 'false'),
+      disableReadOnlyMode: () => (editor.contentEditable = 'true'),
+      plugins: { has: () => false }
+    };
+    wrapper.append(editor);
+    original.replaceWith(wrapper);
+
+    const breadcrumb = document.createElement('div');
+    breadcrumb.dataset.testId = 'tabs-section-nav-item-ticket';
+    breadcrumb.innerHTML = 'Ticket #222 <span class="ticket_status_label">Open</span>';
+    document.body.prepend(breadcrumb);
+    const persistedStatus = breadcrumb.querySelector('.ticket_status_label');
+    const submit = document.querySelector('#save');
+    const pendingStatus = document.querySelector('[data-zdh-status]');
+    const submissions = [];
+    globalThis.__nativeSubmissions = submissions;
+
+    submit.addEventListener('click', () => {
+      submissions.push({
+        reply: editor.ckeditorInstance.getData(),
+        status: pendingStatus.textContent
+      });
+      submit.disabled = true;
+    });
+    // Keep the native request pending until the test has inspected its payload.
+    globalThis.__acknowledgeNativeSave = () => {
+      persistedStatus.textContent = submissions.at(-1).status;
+      submit.disabled = false;
+    };
+  }, draft);
+
+  const editor = page.locator('[data-test-id="omnicomposer-rich-text-ckeditor"]');
+  const status = page.getByRole('combobox', { name: 'Status', exact: true });
+  const save = page.getByRole('button', { name: 'Save changes', exact: true });
+  const persistedStatus = page.locator('.ticket_status_label');
+  const submissions = () => page.evaluate(() => globalThis.__nativeSubmissions);
+
+  await expect(editor).toHaveAttribute('data-zdh-draft-api', 'true');
+  await expect(status).toHaveText('Open');
+  await status.click();
+  await page.getByRole('option', { name: 'Pending', exact: true }).click();
+  await expect(page.locator('#save')).toHaveText('Submit as Open');
+  expect(await submissions()).toEqual([]);
+  await save.click();
+  await expect.poll(submissions).toEqual([{ reply: '', status: 'Pending' }]);
+  await expect(persistedStatus).toHaveText('Open');
+  await expect(editor).toBeEmpty();
+  await expect(editor).toHaveAttribute('contenteditable', 'false');
+  await expect(save).toBeDisabled();
+
+  await page.evaluate(() => globalThis.__acknowledgeNativeSave());
+  await expect(persistedStatus).toHaveText('Pending');
+  await expect(editor).toHaveAttribute('contenteditable', 'true');
+  expect(await editor.innerHTML()).toBe(draft);
+  await expect
+    .poll(() =>
+      worker.evaluate(async () =>
+        Object.keys(await chrome.storage.local.get(null)).filter((key) =>
+          key.startsWith('zdh-held-draft:/agent/tickets/222:')
+        )
+      )
+    )
+    .toEqual([]);
+  await expect(save).toBeDisabled();
+  expect(await submissions()).toEqual([{ reply: '', status: 'Pending' }]);
   await page.close();
 });
 
