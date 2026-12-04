@@ -49,6 +49,8 @@ const appearance = `<!doctype html>
   html[data-theme=dark] :is([data-zdh-field-row],[data-test-id=header-tab]) { border-bottom:1px solid rgb(57,67,75); }
   #native-disabled { background:var(--background-disabled); color:var(--foreground-disabled); }
   #native-control, #native-theme-boundary { background: var(--background-default); color: var(--foreground-default); }
+  [data-garden-id='notifications.well'] { background:rgb(255,255,255); color:rgb(41,50,57); border:1px solid rgb(216,220,222); }
+  [data-garden-id='notifications.title'] { color:rgb(41,50,57); }
 
 </style></head><body>
   <h1>Appearance</h1>
@@ -61,6 +63,10 @@ const appearance = `<!doctype html>
   </section>
   <div id="native-field-row" data-zdh-field-row="true">Ticket fields</div>
   <a id="native-workspace-tab" data-test-id="header-tab">Ticket tab</a>
+  <div id="ticket_sidebar">
+    <div id="presence-well" data-garden-id="notifications.well"><div data-garden-id="notifications.title">Also here</div><ul id="agentCollisionViewerList"><li><button aria-label="Agent - Viewing">Viewer</button></li></ul></div>
+    <div id="other-well" data-garden-id="notifications.well"><div data-garden-id="notifications.title">Another notice</div></div>
+  </div>
   <p id="authored" style="color:rgb(41,50,57)">Authored message colors stay outside menu rules.</p>
 </body></html>`;
 
@@ -120,6 +126,57 @@ test.afterAll(async () => {
   await context?.close();
   if (profile) await fs.rm(profile, { recursive: true, force: true });
 });
+
+for (const theme of ['midnight', 'daylight']) {
+  test(`${theme}: presence well follows theme and restores native colors`, async () => {
+    await preferences({ enabled: true, theme });
+    const page = await context.newPage();
+    await page.goto('https://itjones.zendesk.com/agent/zdh-visual-test');
+    await expect(page.locator('html')).toHaveAttribute('data-zdh-theme', theme);
+    const colors = await page.locator('#presence-well').evaluate((well) => {
+      const resolve = (name) => {
+        const probe = document.createElement('span');
+        probe.style.color = `var(${name})`;
+        document.body.append(probe);
+        const value = getComputedStyle(probe).color;
+        probe.remove();
+        return value;
+      };
+      const style = getComputedStyle(well);
+      return {
+        background: style.backgroundColor,
+        text: style.color,
+        border: style.borderColor,
+        title: getComputedStyle(well.querySelector('[data-garden-id="notifications.title"]')).color,
+        expectedBackground: resolve('--zdh-theme-surface'),
+        expectedText: resolve('--zdh-theme-text'),
+        expectedBorder: resolve('--zdh-theme-border')
+      };
+    });
+    expect(colors.background).toBe(colors.expectedBackground);
+    expect(colors.text).toBe(colors.expectedText);
+    expect(colors.title).toBe(colors.expectedText);
+    expect(colors.border).toBe(colors.expectedBorder);
+    await expect(page.locator('#other-well')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(page.locator('#other-well [data-garden-id="notifications.title"]')).toHaveCSS(
+      'color',
+      'rgb(41, 50, 57)'
+    );
+    await expect(page.getByRole('button', { name: 'Agent - Viewing' })).toBeVisible();
+    await preferences({ enabled: false });
+    await expect(page.locator('html')).not.toHaveAttribute('data-zdh-theme');
+    await expect(page.locator('#presence-well')).toHaveCSS(
+      'background-color',
+      'rgb(255, 255, 255)'
+    );
+    await expect(page.locator('#presence-well [data-garden-id="notifications.title"]')).toHaveCSS(
+      'color',
+      'rgb(41, 50, 57)'
+    );
+    await expect(page.locator('#presence-well')).toHaveCSS('border-color', 'rgb(216, 220, 222)');
+    await page.close();
+  });
+}
 
 for (const theme of ['daylight', 'purple', 'blush']) {
   test(`${theme}: packaged Appearance menu and popup`, async () => {
@@ -211,6 +268,134 @@ test('native agent activity remains untouched without duplicate helper indicator
   await expect(signal).toBeVisible();
   await expect(signal).toHaveAttribute('aria-label', 'Morgan is editing this ticket');
   expect(await page.evaluate(() => globalThis.__nativeActions.submitClicks)).toBe(0);
+  await page.close();
+});
+
+test('Following mirrors only open ticket viewers and updates hover and focus live', async () => {
+  await preferences({ enabled: true, theme: 'midnight', autoTitle: false });
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 360, height: 580 });
+  const following = 'https://itjones.zendesk.com/agent/home/follow';
+  await page.route('**/test-avatar.png', (route) =>
+    route.fulfill({
+      contentType: 'image/png',
+      body: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aAzsAAAAASUVORK5CYII=',
+        'base64'
+      )
+    })
+  );
+  await page.route(following, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><html lang="en"><meta charset="utf-8">
+        <style>
+          body { font: 16px system-ui; margin: 8px }
+          [data-test-id=nah-tasks-list] { margin: 0; padding: 0; list-style: none }
+          [data-test-id=nah-tasks-list] > li { padding: 12px; overflow: hidden; border: 1px solid }
+        </style>
+        <main data-test-id="nah-main">
+          <ul data-test-id="nah-tasks-list">
+            <li id="match"><div data-test-id="nah-tasks-item-main">
+              <div data-test-id="nah-tasks-item-title"><a href="/tickets/222">Followed ticket</a></div>
+              <div id="preview">Latest reply</div>
+            </div></li>
+            <li id="other"><div data-test-id="nah-tasks-item-title"><a href="/tickets/333">Another ticket</a></div></li>
+          </ul>
+        </main>
+        <div class="workspace" style="visibility:hidden;pointer-events:none;opacity:0">
+          <span elementtiming="ticket_workspace/222"></span><ul id="agentCollisionViewerList"></ul>
+        </div>
+        <div class="workspace is-cached" hidden>
+          <span elementtiming="ticket_workspace/333"></span>
+          <ul id="agentCollisionViewerList"><li><button data-test-id="collision-avatar" aria-labelledby="cached"></button></li></ul>
+        </div>
+        <div hidden id="cached" data-test-id="collision-tooltip">Cached Name - Viewing</div>
+        <div hidden id="native-label" data-test-id="collision-tooltip">Morgan Rivera - Viewing</div>
+        <div hidden id="second-label" data-test-id="collision-tooltip">Avery Kim - Idle</div>
+        <div aria-live="polite">Agent Morgan Rivera is Viewing.</div>
+        </html>`
+    })
+  );
+  await page.goto(following);
+  await expect(page.locator('html')).toHaveAttribute('data-zdh-theme', 'midnight');
+  const group = page.getByRole('group', { name: 'Ticket viewers' });
+  await expect(group).toHaveCount(0);
+  const addViewers = () =>
+    page.evaluate(() => {
+      document.querySelector('.workspace #agentCollisionViewerList').innerHTML =
+        '<li><button data-test-id="collision-avatar" aria-labelledby="native-label"><img src="/test-avatar.png" alt=""></button></li>' +
+        '<li><button data-test-id="collision-avatar" aria-labelledby="second-label"></button></li>';
+    });
+  await addViewers();
+  await expect(page.locator('#match').getByRole('group', { name: 'Ticket viewers' })).toHaveCount(
+    1
+  );
+  await expect(page.locator('#other').getByRole('group')).toHaveCount(0);
+  const avatar = group.getByRole('button', { name: 'Morgan Rivera - Viewing' });
+  const tooltip = page.locator('.zdh-following-tooltip');
+  await expect(avatar.locator('img')).toHaveAttribute(
+    'src',
+    'https://itjones.zendesk.com/test-avatar.png'
+  );
+  await expect.poll(() => avatar.locator('img').evaluate((image) => image.naturalWidth)).toBe(1);
+  await expect(group.getByRole('button', { name: 'Avery Kim - Idle' })).toHaveText('AK');
+  await avatar.hover();
+  await expect(tooltip).toHaveText('Morgan Rivera - Viewing');
+  const originalColor = await tooltip.evaluate((node) => getComputedStyle(node).backgroundColor);
+  const card = await page.locator('#match').boundingBox();
+  const badge = await group.boundingBox();
+  const label = await tooltip.boundingBox();
+  const title = await page.locator('#match [data-test-id=nah-tasks-item-title]').boundingBox();
+  const preview = await page.locator('#preview').boundingBox();
+  expect(badge.x - card.x).toBeGreaterThanOrEqual(12);
+  expect(card.x + card.width - badge.x - badge.width).toBeGreaterThanOrEqual(12);
+  expect(badge.y - title.y - title.height).toBeGreaterThanOrEqual(4);
+  expect(preview.y - badge.y - badge.height).toBeGreaterThanOrEqual(4);
+  expect(label.x).toBeGreaterThanOrEqual(8);
+  expect(label.x + label.width).toBeLessThanOrEqual(352);
+  await tooltip.hover();
+  await expect(tooltip).toBeVisible();
+  await page.mouse.move(350, 360);
+  await expect(tooltip).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Followed ticket' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(avatar).toBeFocused();
+  await expect(avatar).toHaveCSS('outline-style', 'solid');
+  await expect(tooltip).toHaveText('Morgan Rivera - Viewing');
+  await page.locator('#native-label').evaluate((label) => {
+    label.firstChild.data = 'Morgan Rivera - Editing';
+  });
+  const editing = group.getByRole('button', { name: 'Morgan Rivera - Editing' });
+  await expect(editing).toBeFocused();
+  await expect(editing).toHaveAttribute('data-status', 'editing');
+  await expect(tooltip).toHaveText('Morgan Rivera - Editing');
+  await preferences({ theme: 'daylight' });
+  await expect(page.locator('html')).toHaveAttribute('data-zdh-theme', 'daylight');
+  await expect(tooltip).not.toHaveCSS('background-color', originalColor);
+  await page.keyboard.press('Escape');
+  await expect(tooltip).toHaveCount(0);
+  await page.evaluate(() =>
+    document.querySelector('.workspace #agentCollisionViewerList').replaceChildren()
+  );
+  await expect(group).toHaveCount(0);
+
+  await addViewers();
+  await expect(group).toBeVisible();
+  await page.evaluate(() => {
+    history.pushState({}, '', '/agent/home/tickets');
+    document.querySelector('main').append(document.createElement('div'));
+  });
+  await expect(group).toHaveCount(0);
+  await page.evaluate(() => {
+    history.pushState({}, '', '/agent/home/follow');
+    document.querySelector('main').lastElementChild.remove();
+  });
+  await expect(group).toBeVisible();
+  await preferences({ enabled: false });
+  await expect(group).toHaveCount(0);
+  await expect(page.locator('.workspace [data-test-id=collision-avatar]')).toHaveCount(3);
   await page.close();
 });
 

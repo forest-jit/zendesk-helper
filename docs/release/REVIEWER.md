@@ -22,9 +22,10 @@ Fill in all three before submitting.
 4. On a synthetic formatted email, confirm recognized quotes start open. Hide quoted email must show an excerpt; Show quoted email restores the original section. Unknown structures stay visible. Short banners remain inline; tall images have previews. Click Copy ticket once and paste a linked ticket number into a rich-text editor or a Markdown link into plain text. Copy does not update a ticket.
 5. Open the toolbar popup on the synthetic ticket, confirm its number and click Export ticket. Close the popup; the download should still finish. Chrome downloads raw JSON; no hosted AI or publisher server is called. Optional Harvest styling can be tested if the test account has the native Harvest app: open Settings → Harvest and grant only the requested timer-origin access, inspect style changes, then turn it off. Do not start a timer.
 
-Zendesk’s own activity indicators are unchanged; the helper adds no duplicate presence UI. Queue refresh uses Zendesk's native view action and pauses during interaction; it does not reload ticket pages.
-
 6. With Helper on, use the native right-side toolbar to open and close Customer context, Knowledge, Related tickets and Apps as available. Confirm the toolbar stays visible when the panels are closed.
+7. For viewer avatars, keep the synthetic ticket open in the Zendesk workspace and go to **Agent Home → Following**. The test account must already follow the synthetic ticket. If a second approved test agent is available, ask them to open that same ticket. Hover or use **Tab** on the avatar below the title to see the viewer’s name and activity. Ask the second agent to close the ticket and confirm their avatar disappears. Viewing is enough for this test.
+
+Queue refresh uses Zendesk’s native view action and pauses during interaction.
 
 ## Separate local-AI utility
 

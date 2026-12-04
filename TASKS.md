@@ -18,7 +18,7 @@ None.
 
 - [ ] **T87 — Verify the repaired tagged release build.** PR #13 pins the release browser job to Ubuntu 24.04. Both source CI jobs passed on the PR head. The next release tag still needs to produce a GitHub draft with both ZIPs and matching checksums. [Runner fix](https://github.com/forest-jit/zendesk-helper/pull/13) · [Source CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47385863731)
 
-- [ ] **T86 · Verify native ticket viewer hover.** Find an active viewer using the eye icon in All tickets. With Helper Off, Chrome exposed the viewer’s name and Viewing status in the avatar’s accessible label. Verify the visible tooltip on hover with Helper Off and On.
+- [ ] **T86 · Verify native ticket viewer hover.** In Chrome with unpacked v0.7.12, keyboard focus showed the active agent's name and Editing status in the ticket-header tooltip with Helper Off and On in Midnight. An earlier Off check confirmed the Viewing accessibility label. Pointer hover is still unverified. macOS blocked programmatic pointer control, and Mouse Keys activation could not be confirmed.
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
 
@@ -28,11 +28,15 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 - [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
 
-- [ ] **T62 — Submit and verify the v0.7.13 Store update.** The [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-18ea1ac7b883641ad39e) contains both verified ZIPs and the updated description. Publisher sign-in and Store submission remain open. After approval, check the version, first-run settings, native context panels and Harvest setup in a clean Store installation. [Submission steps](CHROMEWEBSTORE.md#current-update)
+- [ ] **T62 — Prepare, submit and verify the v0.7.15 Store update.** Review the source candidate and confirm the matching tagged build before uploading. T61 still needs live first-grant verification in Chrome and Arc. The publisher signs in, checks Distribution and submits. After publication, verify the version, Following avatars, native context panels and Harvest setup in a clean Store installation. [Submission steps](CHROMEWEBSTORE.md#current-update)
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T89 · Show viewer names on Agent Home.** In live Chrome with unpacked v0.7.15, a second viewer’s photo appeared on the matching **Following** card while the ticket stayed open in the background. The owner verified the name and Viewing status on hover. Keyboard focus also displayed the tooltip. Closing the second viewer’s tab removed that avatar and kept the remaining viewer’s Idle avatar without a refresh. Helper Off removed the remaining badge. All 25 packaged tests and screenshot comparisons passed. The fresh Store-install check is pending publication.
+
+- [x] **T88 · Apply Helper colors to ticket presence.** Unpacked v0.7.14 at `85d731d` passed on a live Chrome ticket with an active editor. The **Also here** panel and heading matched Midnight and Daylight. Helper Off restored native colors. The avatar and blue editing ring remained visible in each state. All 24 packaged tests and screenshot comparisons passed. Chrome retains v0.7.14 with Helper restored to Off and Midnight selected.
 
 - [x] **T71 — Reach Zendesk’s native context panels with Helper On.** v0.7.13 keeps the native toolbar visible when panels are closed. Live unpacked Chrome opened Customer context, Knowledge, Related tickets, Apps and Harvest. At 125% zoom, checked keyboard activation, toolbar spacing, wrapping and panel scroll. Helper Off restored native layout controls. The packaged regression also checks draft and field preservation, narrow layout, navigation and Harvest iframe identity. [PR and verification](https://github.com/forest-jit/zendesk-helper/pull/10)
 

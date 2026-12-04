@@ -309,6 +309,20 @@ html[data-zdh-theme] [role='tooltip'] {
   color: var(--zdh-theme-on-text) !important;
   border-color: var(--zdh-theme-control-border) !important;
 }
+/* The native presence well has its own fixed light surface and title colors. */
+html[data-zdh-theme]
+  #ticket_sidebar
+  [data-garden-id='notifications.well']:has(> #agentCollisionViewerList) {
+  background-color: var(--zdh-theme-surface) !important;
+  color: var(--zdh-theme-text) !important;
+  border-color: var(--zdh-theme-border) !important;
+}
+html[data-zdh-theme]
+  #ticket_sidebar
+  [data-garden-id='notifications.well']:has(> #agentCollisionViewerList)
+  > [data-garden-id='notifications.title'] {
+  color: var(--zdh-theme-text) !important;
+}
 html[data-zdh-theme]
   [data-test-id='omni-log-comment-item']
   dl:not([data-test-id='omni-log-message-content'] *) {

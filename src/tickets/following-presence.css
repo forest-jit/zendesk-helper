@@ -1,0 +1,60 @@
+/* Following avatars fit under the native title, with a tooltip outside the card's clipping box. */
+[data-zdh-following-viewers] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block: 4px;
+  max-inline-size: 100%;
+}
+
+.zdh-following-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border: 2px solid var(--zdh-theme-border, currentColor);
+  border-radius: 50%;
+  background: var(--zdh-theme-surface, Canvas);
+  color: var(--zdh-theme-text, CanvasText);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.zdh-following-avatar[data-status='editing'] {
+  border-color: var(--zdh-theme-accent, #1f73b7);
+}
+
+.zdh-following-avatar:focus-visible {
+  outline: 2px solid var(--zdh-theme-focus, Highlight);
+  outline-offset: 1px;
+}
+
+.zdh-following-avatar img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.zdh-following-tooltip {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  max-inline-size: min(272px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border: 1px solid var(--zdh-theme-border, transparent);
+  border-radius: 4px;
+  background: var(--zdh-theme-surface, CanvasText);
+  color: var(--zdh-theme-text, Canvas);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

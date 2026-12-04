@@ -2,13 +2,16 @@
 
 ## Current update
 
-**v0.7.13** is ready for Store review. The public listing shows **v0.7.8**. The last confirmed dashboard draft was **v0.7.11**. Google requested publisher reauthentication on December 3, 2026. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
+**v0.7.15** is the release candidate. The public listing shows **v0.7.8**. The last confirmed dashboard draft was **v0.7.11**. Google requested publisher reauthentication on December 3, 2026. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
 
-1. Sign in to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) and open the existing item.
-2. Under **Package**, upload `zendesk-helper-0.7.13-store.zip` from the [GitHub draft release](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-18ea1ac7b883641ad39e).
-3. Paste `store-description.txt` into **Store listing → Description**, save, and click **Submit for review**.
+1. Review and merge the source candidate, then tag that commit to create the GitHub draft with the release ZIP and matching listing copy.
+2. Complete the [fresh Harvest permission check](TASKS.md) in Arc and Chrome before submission. The publisher signs in to the [Developer Dashboard](https://chrome.google.com/webstore/devconsole) and opens the existing item.
+3. Under **Package**, upload `zendesk-helper-0.7.15-store.zip` from the matching GitHub draft. Paste `store-description.txt` into **Store listing → Description** and save. Review **Privacy practices** and **Distribution**, then submit for review.
+4. After approval and publication, install v0.7.15 from the Store in a clean profile and check the new avatar behavior and first-run setup.
 
-The draft assets were built from tag `v0.7.13` at `56d99ac4cbb6b9e8d997810f0722eee6f07abe99`. Source checks and 22 packaged browser tests passed. Both ZIPs passed checksum verification after download from the draft. Fresh Store-install verification follows Google approval. [Source CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47242711582)
+The local candidate includes the Store and development ZIPs, matching SHA-256 checksums, and the generated listing description. Source checks, Store package validation, and all 25 tests and screenshot comparisons passed against the exact Store ZIP.
+
+The prior [v0.7.13 GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-18ea1ac7b883641ad39e) remains available for reference.
 
 ## Store listing
 
@@ -27,6 +30,7 @@ WHAT YOU CAN DO
 • Reply with fewer clicks: switch between public replies and internal notes in one click. In Settings, enable shared drafts to move text and formatting without replacing a different draft.
 • Save fields separately: update ticket properties while keeping your reply draft. Local recovery copies help protect drafts when a field save is interrupted.
 • Open Customer context, Knowledge, Related tickets and Apps from Zendesk’s native ticket toolbar while the helper is on.
+• See who is on a ticket: Agent Home → Following shows viewer avatars for tickets already open in your Zendesk workspace. Hover or use Tab to see a viewer’s name and activity. The native Also here panel follows your Helper theme.
 • Reuse ticket details: copy a linked ticket number, export the active ticket’s loaded messages and accessible images from the toolbar popup, and refresh ticket views while idle.
 • Adjust your workspace: choose a theme or open Settings to create one from five base colors. Preview it before applying; import/export theme files without ticket data. Optional Harvest styling matches the timer to your theme without changing its entries.
 
@@ -45,9 +49,9 @@ Command+Enter sends while you are typing in the reply box. In the sidebar, it sa
 DATA AND LIMITS
 Settings and recovery copies stay in your Chrome profile. Raw exports contain original ticket information and may include personal data. Optional local AI processing is a separate tool; its redaction and image interpretations need your review before sharing. The extension does not call hosted AI or publish documentation.
 
-Zendesk’s own viewing/editing indicators are unchanged. The helper does not add a separate presence badge.
+Following shows viewers only when Zendesk reports them for a ticket open in your workspace. Viewer names and activity are used for display. The Helper does not store a history of viewers.
 
-This is a private pilot, independently developed and not an official Zendesk or Harvest product. Other embedded apps keep their own interface.
+This pilot is for authorized Jones IT agents. It is independently developed and is not an official Zendesk or Harvest product. Other embedded apps keep their own interface.
 
 ## Developer information and URLs
 
@@ -77,7 +81,7 @@ Chrome host matching can grant origin-level capability beyond a path. The manife
 
 ## Data categories to review
 
-The extension locally handles **website content**, **personal communications**, and **personally identifiable information** in tickets/drafts. Workspace interactions such as typing, focus and selection pause queue refresh and route shortcuts. These are limited **user activity**, not general browsing telemetry. The duplicate presence adapter has been removed.
+The extension locally handles **website content**, **personal communications**, and **personally identifiable information** in tickets/drafts. Workspace interactions such as typing, focus and selection pause queue refresh and route shortcuts. For **Following**, the extension uses the viewer name, avatar, and activity that Zendesk displays in the open ticket workspace. It matches the ticket by ID for display and does not retain viewer history.
 
 Ticket bodies and screenshots can incidentally contain financial, health, authentication or other sensitive material. Raw exports do not filter those categories. Review the dashboard definitions and include applicable categories for the tickets this pilot actually handles. Do not automatically mark all data boxes empty because nothing is uploaded to a publisher server. No dedicated credential/cookie reading, general browser-history collection, payment collection or location service is implemented.
 
@@ -89,11 +93,11 @@ The draft policy describes those boundaries. The publisher must personally revie
 
 ## Privacy policy
 
-The reviewed policy source is [PRIVACY.md](docs/release/PRIVACY.md). Hosting output is docs/release/site/privacy.html; the extension copy is src/guide/privacy.html. No data-practice change was introduced by the source move.
+The reviewed policy source is [PRIVACY.md](docs/release/PRIVACY.md). Hosting output is docs/release/site/privacy.html; the extension copy is src/guide/privacy.html. The v0.7.15 policy describes how the Following badge uses Zendesk’s existing viewer information and avatar URLs.
 
 ## Distribution
 
-Private pilot for designated trusted testers. Do not substitute Unlisted for access restriction. The live listing currently shows v0.7.8. Submit v0.7.13 to the existing Store item.
+The pilot is intended for designated testers. The v0.7.8 listing is publicly reachable. Before submission, the publisher needs to verify the existing item’s Distribution setting against the intended audience. An unlisted URL alone does not restrict who can install the extension.
 
 ## Graphics
 
