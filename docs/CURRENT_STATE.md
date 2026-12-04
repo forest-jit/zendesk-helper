@@ -2,8 +2,8 @@
 
 ## Development handoff
 
-- The development baseline is `main` at `bb0525542cb920366e57bd748bebe972f8b82108`. T80 is done. The workflow and Ubuntu 24.04 browser-runner pin are merged, and both post-merge CI jobs passed, including all 17 packaged browser tests. [PR #1](https://github.com/forest-jit/zendesk-helper/pull/1) · [Post-merge CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47217136731)
-- Open `~/Zendesk Helper/zendesk-helper` in Orca. Read [AGENTS.md](../AGENTS.md), [WORKFLOW.md](WORKFLOW.md) and [TASKS.md](../TASKS.md) before editing. Keep one task in progress. T78 is still the first priority in the queue.
+- The development baseline is `origin/main` at `96eb604`, the PR #2 handoff merge. T80 is done. The workflow and Ubuntu 24.04 browser-runner pin are merged, and both post-merge CI jobs passed, including all 17 packaged browser tests. [PR #1](https://github.com/forest-jit/zendesk-helper/pull/1) · [Post-merge CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47217136731)
+- Open `~/Zendesk Helper/zendesk-helper` in Orca. Read [AGENTS.md](../AGENTS.md), [WORKFLOW.md](WORKFLOW.md) and [TASKS.md](../TASKS.md) before editing. Keep one task in progress. The live presentation rehearsal is complete. See TASKS.md for the queue.
 - Use Node 24 and Python 3. Run `npm ci --ignore-scripts --omit=optional`, `npm run format:check` and `npm run check`. Follow the [development guide](DEVELOPMENT.md) for packaged browser checks. Verify the current Chrome install and drafts before resuming any live acceptance.
 - Orca's GitHub event connector for this project is still unverified. Use the manual checkpoint for future approved pilots until event delivery is verified. [Project card](../.agent-workflow/PROJECT.md)
 
@@ -21,11 +21,9 @@ This was recoverable Trash cleanup, not secure device erasure or a backup of bro
 
 Forest resumed for a 15–20 minute presentation. Prioritize the demo and speaker preparation; defer the remaining fixes and external checks until afterward. Deployment remains on hold.
 
-[Presentation runbook](PRESENTATION.md) has a 15-minute core demo, questions, setup checks, exact field-save rehearsal, short implementation explanations and fallback instructions. It is included in the handoff; no new browser rehearsal or runtime changes were performed during presentation preparation.
+The [presentation runbook](PRESENTATION.md) has the 15-minute demo and fallback. On December 3, Chrome’s Jones IT profile loaded one unpacked v0.7.12 copy from this checkout (ID `foopmnmgcahhllabbedopkhkogfhgehm`). On #209867, Command–Enter in Status saved Open → Pending → Open and restored the rehearsal draft after both saves. After clearing the rehearsal text and refreshing, Open persisted, both drafts were empty and Save changes was disabled. The ticket remains open in Public reply.
 
-Next: rehearse changing Status and saving it while preserving a reply draft on #209867, then restore the original status. Confirm Chrome has the tested v0.7.12 development copy and only one helper installation active. The Store checkpoint remains v0.7.8; introduce unreleased controls as a preview.
-
-Presentation preparation was last checked at `335a26d`. On the previous Mac, Chrome was left on #209867 with both drafts preserved and original preferences restored. The local reviewer was stopped. See the device handoff for the status of private test artifacts. [Presentation source checks](https://github.com/forest-jit/zendesk-helper/actions/runs/43451360905)
+History expansion and reply switching worked live. Chrome retained Zendesk default theme, and the Harvest settings path was available with styling off. Use the fallback in the runbook if Harvest styling is unavailable during the presentation. Node 24.22.3 and Python 3.9.6 passed formatting, source checks and all 17 packaged Chromium tests, including macOS snapshot comparisons.
 
 ## Deployment is on hold
 
@@ -62,6 +60,8 @@ Raw upload stays in server memory; private review folders/files remain local. Th
 The private evidence, email walkthrough, generated reviews and reviewed Notion candidate were kept outside Git during the November checks. The old local paths were cleared during the device handoff. Keep customer content and captures out of public release assets.
 
 ## Checks and documentation
+
+The lockfile now resolves ESLint’s transitive `cross-spawn` dependency to 7.1.2. A clean install, npm audit, formatting, source checks and all 17 packaged Chromium tests passed. All 37 Store ZIP entries matched `origin/main` byte for byte. [Advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
 
 `npm run check`, formatting and diff checks pass. Seventeen packaged Chromium cases and twelve reviewed macOS snapshots pass, including height-based images, quote preservation/raw export, popup closure, native state/draft guards and theme cleanup. Offline local tests cover privacy, exact excerpts, shifted references, pending verification, request boundaries, disconnected jobs and allowlisted downloads. These tests do not establish every future Zendesk/email/model case.
 

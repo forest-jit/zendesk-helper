@@ -4,7 +4,7 @@
 
 ## In progress
 
-None. Take one item from the queue when work starts.
+None.
 
 ## Next — needs another person
 
@@ -15,8 +15,6 @@ None. Take one item from the queue when work starts.
 - [ ] **T05 — Screen-reader walkthrough.** Keyboard controls, widths/zoom, forced-colors and native merge required-field feedback checked. Desktop native column handles are hidden while the fixed helper layout is active and return with Off. A screen-reader user still needs to check reading order, announcements and focus. No accessibility certification claimed.
 
 ## Inbox
-
-- [ ] **T78 — Presentation readiness, first priority.** Prepare a 15–20 minute demonstration around layout/scrolling, separate Save/Send, reply switching, themes/Harvest and installation/feedback. docs/PRESENTATION.md is ready with speaker notes, short code explanations and fallbacks. Next: presentation-day rehearsal on #209867, especially Status → Command–Enter with an unsent draft, then restore the original status. No new browser rehearsal claimed. Defer all other work until after the presentation; deployment stays on hold.
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
 
@@ -33,6 +31,10 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T81 — Patch the cross-spawn advisory.** Updated ESLint’s transitive development dependency from 7.0.6 to 7.1.2 in the lockfile. A clean install and npm audit reported zero vulnerabilities. Formatting, source checks and all 17 packaged Chromium tests passed with Node 24 and Python 3 on macOS. All 37 Store ZIP entries matched `origin/main` byte for byte. [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+
+- [x] **T78 — Presentation rehearsal.** Chrome ran one unpacked v0.7.12 copy from `96eb604`. Expanded and collapsed history and switched reply modes on #209867. Command–Enter in Status saved Open → Pending → Open, retaining the temporary public draft after both saves. The history count stayed the same. Cleared the rehearsal text and confirmed Open, both drafts empty and Save changes disabled after refresh. Theme choices and the Harvest settings path are ready to show. Harvest styling requires a separate grant on this install. Formatting, source checks and all 17 packaged Chromium tests passed. [Presentation runbook](docs/PRESENTATION.md)
 
 - [x] **T80 — Engineering workflow pilot.** The final diff matched all seven claimed paths. One read-only Codex worker verified the original setup in an isolated worktree, and the coordinator verified the approved Ubuntu 24.04 browser-runner pin. Forest approved the merge. Both post-merge CI jobs passed on `bb05255`, including all 17 packaged browser tests. Source remains v0.7.12. Deployment stays on hold. [PR #1](https://github.com/forest-jit/zendesk-helper/pull/1) · [Post-merge CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47217136731)
 

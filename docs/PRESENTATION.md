@@ -6,11 +6,11 @@ Plan for 15 minutes of demonstration and 3–5 minutes of questions. Use the tes
 
 1. **Check the demo build.** Use Chrome with the unpacked v0.7.12 extension. Run only one copy of the helper. Our last verified Store release is v0.7.8, so introduce newer controls as a preview of the upcoming update.
 2. **Open the test ticket.** Use [#209867](https://itjones.zendesk.com/agent/tickets/209867) for every live edit or save. Keep a local copy of both existing drafts before refreshing. Start with Save changes disabled, and note the original status so you can restore it.
-3. **Check the appearance.** Use Zendesk Light mode for a consistent starting point. Pick a readable helper theme. If Harvest is white, open Settings → Harvest → Match Harvest to theme, allow access if requested, confirm Harvest theme on, and reload the Harvest panel. Leave the timer stopped.
+3. **Check the appearance.** Use Zendesk Light mode for a consistent starting point. Pick a readable helper theme. Harvest styling starts off on a fresh install. If you plan to show it live, set it up before presenting under Settings → Harvest → Match Harvest to theme. Confirm Harvest theme on and reload the Harvest panel. If you are keeping the current permissions, show the settings control and explain the one-time setup. Leave the timer stopped.
 4. **Rehearse the field-save demonstration below once.** This is the most important action to get comfortable with. Sending a message is unnecessary for this presentation.
 5. **Open the links you will share.** Have the Store listing, Internal Tools guide and reporting page ready. Keep your existing screenshots nearby as a fallback. Share only the intended browser window, with customer tabs and notifications out of view.
 
-The earlier browser checks passed. This checklist is the presentation-day rehearsal; it has not been repeated since resuming from the pause.
+The December 3 rehearsal confirmed the Status shortcut in unpacked Chrome v0.7.12. Both saves restored the temporary public draft, and the original Open status persisted after refresh. Both drafts were returned to empty. Harvest styling was off during rehearsal.
 
 ## Opening
 
