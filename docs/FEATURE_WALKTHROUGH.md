@@ -14,6 +14,7 @@ For ticket actions, the helper clicks Zendesk’s real controls and waits for th
 
 | Feature | What you see | How it works |
 | --- | --- | --- |
+| Native context panels | Select an icon in Zendesk’s right-edge toolbar to open or close its panel with Helper On | The layout reserves toolbar space when panels are closed. Zendesk controls panel selection and keyboard behavior. Available icons depend on the ticket and account. |
 | Two-column workspace | Conversation on the left; Harvest and ticket properties on the right | [`sync`](../src/content/index.js), [`syncHarvest`](../src/content/index.js) and [layout CSS](../src/content/layout.css) mark existing native regions. CSS changes their layout; it does not clone the Harvest iframe or move ticket data into a new application. Desktop layout gives way to native layout below its supported width. |
 | One conversation scrollbar | Scroll through history and continue down to the composer; the sidebar scrolls separately | [`syncConversationScroll`](../src/content/index.js) identifies the native history/composer flow and adjusts its containers. Native See oldest/See newest controls are suppressed while this flow is active. Off restores native behavior. |
 | Main fields first | Requester, Assignee, Followers, Tags, Ticket Code, Priority and Status; the rest under Additional fields | [`syncAdditionalFields`](../src/content/index.js) marks less-used field wrappers for hiding. Expanding reveals the original inputs, with their values intact. |
@@ -97,6 +98,6 @@ The [Harvest controller](../src/integrations/harvest/controller.js) handles perm
 
 ## Deliberately not included
 
-There is no helper presence service, hosted AI, automatic Notion publication or automatic sending. Native context/knowledge/app navigation redesign is deferred. Real screen-reader acceptance, a fresh real Harvest consent check and organization rollout remain explicit queue items. Passing synthetic browser tests does not replace those checks.
+There is no helper presence service, hosted AI, automatic Notion publication or automatic sending. Real screen-reader acceptance, a fresh real Harvest consent check and organization rollout remain explicit queue items. Passing synthetic browser tests does not replace those checks.
 
 For current release evidence and remaining gates, read [CURRENT_STATE.md](CURRENT_STATE.md) and [TASKS.md](../TASKS.md).

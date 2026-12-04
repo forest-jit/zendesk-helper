@@ -1611,7 +1611,12 @@
     const frame = column?.querySelector('iframe[title="Harvest"],iframe[name^="app_Harvest_"]');
     const app = frame?.closest('[data-test-id="app-element"]');
     const panel = app?.parentElement;
-    if (!panel) {
+    const selector = column?.querySelector('[data-test-id="omnipanel-selector-wrapper"]');
+    const harvestSelected = selector?.querySelector(
+      'button[data-app-title="Harvest"][aria-pressed="true"]'
+    );
+    // Zendesk can keep the app mounted while another panel is selected.
+    if (!panel || (selector && !harvestSelected)) {
       clearHarvest(grid);
       return;
     }
@@ -1806,7 +1811,6 @@
     },
     true
   );
-  // Observe only element additions/removals, not values, text or our attribute updates.
   globalThis.zdTitleHelper = {
     configure(options) {
       enabled = true;
@@ -1823,7 +1827,7 @@
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['data-entity-is-modified', 'disabled', 'aria-label']
+        attributeFilter: ['data-entity-is-modified', 'disabled', 'aria-label', 'aria-pressed']
       });
       if (armed) message('Click the title field to select it. No edits or submissions.');
       return {

@@ -2,7 +2,7 @@
 
 **A quoted email is earlier correspondence copied inside one received message.** It is different from an older Zendesk message, and it may be important.
 
-This guide describes local v0.7.12. Deployment is on hold; the Store version may show the older controls.
+This guide covers the reading controls in v0.7.12 and later. The published v0.7.8 has older controls.
 
 ## A small example
 

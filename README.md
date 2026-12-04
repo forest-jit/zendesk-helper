@@ -23,7 +23,7 @@ The [Jones IT team guide in Notion](https://app.notion.com/p/41618a28418d81e5a7e
 
 ## Work on the source
 
-`manifest.json` identifies the source version. It is **v0.7.12** in this repository; that interface has not replaced the published v0.7.8 Store build. The release is on hold. Do not use source-version instructions to explain a coworker's Store installation.
+`manifest.json` identifies the source version. The next Store update candidate is **v0.7.13**. The setup steps above apply to the published v0.7.8 Store build.
 
 1. Read [AGENTS.md](AGENTS.md), [the workflow](docs/WORKFLOW.md), and [the current state](docs/CURRENT_STATE.md).
 2. Install Node 24 and run `npm ci --ignore-scripts --omit=optional`.

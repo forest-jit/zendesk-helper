@@ -1,6 +1,6 @@
 # Install and update the team pilot
 
-The [Chrome Web Store](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) has published **v0.7.8**. The repository contains newer source; deployment remains on hold. The [team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) is the installation and daily-use guide for coworkers.
+The [Chrome Web Store](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) has published **v0.7.8**. The next Store update candidate is v0.7.13. The [team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) is the installation and daily-use guide for coworkers.
 
 ## Install the published version
 
@@ -25,6 +25,6 @@ Raw ticket exports and draft recovery files can contain customer information. Ke
 
 ## Prepare a Store update
 
-Follow [release preparation](release/START_HERE.md), [the tagged release procedure](release/TAGGED_RELEASES.md), and [the Store record](../CHROMEWEBSTORE.md). A new package needs Google review. Do not upload, submit, change listing images, or publish while the owner's release hold is active.
+Follow [release preparation](release/START_HERE.md), [the tagged release procedure](release/TAGGED_RELEASES.md), and [the Store record](../CHROMEWEBSTORE.md). A new package needs Google review. The owner submits the package to the existing item.
 
 The organization controls installation approval and managed rollout. An unlisted Store link is not an access restriction. Keep customer data out of listing images and reviewer examples.

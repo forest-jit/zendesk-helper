@@ -214,6 +214,105 @@ test('native agent activity remains untouched without duplicate helper indicator
   await page.close();
 });
 
+test('native context stays reachable with Helper On and keeps the original Harvest iframe', async () => {
+  await preferences({ enabled: true, theme: 'native', autoTitle: false, carryDraft: false });
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1500, height: 850 });
+  await page.goto('https://itjones.zendesk.com/agent/tickets/222');
+  const grid = page.locator('#active-ticket');
+  const column = grid.locator('#context');
+  await column.evaluate((node) => {
+    node.style.padding = '0';
+    node.innerHTML = `
+      <div data-test-id="component-type-ContextPanel" style="width:100%">
+        <section style="display:flex;flex-direction:row-reverse">
+          <div data-test-id="omnipanel-selector-wrapper"
+               style="display:grid;align-content:start;gap:8px;padding:8px;width:56px;flex:none">
+            <button aria-label="Related tickets" aria-pressed="false">R</button>
+            <button aria-label="Apps" aria-pressed="false">A</button>
+            <button aria-label="Harvest" data-app-title="Harvest" aria-pressed="false">H</button>
+          </div>
+          <div data-test-id="omnipanel-pane-wrapper-related-tickets" hidden>Similar tickets</div>
+          <div data-test-id="omnipanel-pane-wrapper-apps" hidden>Ticket apps</div>
+          <div data-test-id="omnipanel-pane-wrapper-app-shortcuts" hidden>
+            <div><h2>Harvest timer</h2><div data-test-id="app-element">
+              <iframe title="Harvest" srcdoc="Idle timer" style="width:100%;border:0"></iframe>
+            </div></div>
+          </div>
+        </section>
+      </div>`;
+    const buttons = [...node.querySelectorAll('button')];
+    const panels = [...node.querySelectorAll('[data-test-id^="omnipanel-pane-wrapper-"]')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-pressed') === 'false';
+        for (const [index, control] of buttons.entries()) {
+          const selected = open && control === button;
+          control.setAttribute('aria-pressed', String(selected));
+          panels[index].hidden = !selected;
+        }
+      });
+    }
+  });
+  const originalFrame = await column.locator('iframe').elementHandle();
+  const related = page.getByRole('button', { name: 'Related tickets' });
+  const apps = page.getByRole('button', { name: 'Apps', exact: true });
+  const harvest = page.getByRole('button', { name: 'Harvest', exact: true });
+  const reply = page.locator('#reply');
+  await reply.fill('Keep this draft');
+
+  for (const width of [1500, 1100, 900]) {
+    await page.setViewportSize({ width, height: 850 });
+    const closedWidth = (await column.boundingBox()).width;
+    await related.click();
+    await expect(page.getByText('Similar tickets', { exact: true })).toBeVisible();
+    if (width >= 1000) expect((await column.boundingBox()).width).toBeGreaterThan(closedWidth);
+    await related.press('Space');
+    await expect(page.getByText('Similar tickets', { exact: true })).toBeHidden();
+    expect((await column.boundingBox()).width).toBe(closedWidth);
+    await expect(related).toBeFocused();
+
+    await harvest.press('Enter');
+    await expect(
+      page.frameLocator('iframe[title="Harvest"]').getByText('Idle timer')
+    ).toBeVisible();
+    await apps.click();
+    await expect(page.getByText('Ticket apps', { exact: true })).toBeVisible();
+    await expect(column.locator('iframe')).toBeHidden();
+    await apps.press('Enter');
+    await expect(page.getByText('Ticket apps', { exact: true })).toBeHidden();
+    expect(
+      await column
+        .locator('iframe')
+        .evaluate((frame, original) => frame === original, originalFrame)
+    ).toBe(true);
+    const toolbar = await related.boundingBox();
+    expect(toolbar.x).toBeGreaterThanOrEqual(0);
+    expect(toolbar.x + toolbar.width).toBeLessThanOrEqual(width);
+  }
+
+  await expect(reply).toHaveValue('Keep this draft');
+  await expect(page.locator('#priority')).toHaveValue('Normal');
+  await page.setViewportSize({ width: 1500, height: 850 });
+  await harvest.click();
+  await preferences({ enabled: false });
+  await expect(grid).not.toHaveAttribute('data-zdh-layout');
+  await expect(harvest).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.frameLocator('iframe[title="Harvest"]').getByText('Idle timer')).toBeVisible();
+
+  await preferences({ enabled: true });
+  await expect(grid).toHaveAttribute('data-zdh-layout', 'true');
+  await grid.evaluate((node) => {
+    node.hidden = true;
+    document.querySelector('[data-test-id="ticket-111-standard-layout"]').hidden = false;
+    history.pushState(null, '', '/agent/tickets/111');
+    document.body.append(document.createElement('span'));
+  });
+  await expect(grid).not.toHaveAttribute('data-zdh-layout');
+  await expect(grid.locator('[data-zdh-harvest-path]')).toHaveCount(0);
+  await page.close();
+});
+
 test('segmented reply control follows native state and restores the original selector on Off', async () => {
   await preferences({
     enabled: true,

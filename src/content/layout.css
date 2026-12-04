@@ -14,7 +14,8 @@
   --zdh-lightbox-scrim: rgb(0 0 0 / 75%);
   --zdh-lightbox-shadow: rgb(0 0 0 / 30%);
   --zdh-properties-width: 440px;
-  --zdh-context-width: 280px;
+  --zdh-context-toolbar-width: 56px;
+  --zdh-context-width: 336px;
 }
 [data-zdh-native-actions='true'] {
   position: absolute !important;
@@ -51,6 +52,26 @@
     grid-template-columns: minmax(0, 1fr) var(--zdh-properties-width) var(--zdh-context-width) !important;
   }
   [data-zdh-layout='true'][data-zdh-context='true'] > [data-test-id='column-3'] {
+    display: flex !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+  /* Zendesk keeps the selector in column 3, even with its panels closed. */
+  [data-zdh-layout='true']:has(
+    > [data-test-id='column-3'] [data-test-id='omnipanel-selector-wrapper']
+  ) {
+    grid-template-columns: minmax(0, 1fr) var(--zdh-properties-width) var(
+        --zdh-context-toolbar-width
+      ) !important;
+  }
+  [data-zdh-layout='true']:has(
+    > [data-test-id='column-3'] [data-test-id='omnipanel-selector-wrapper'] [aria-pressed='true']
+  ) {
+    grid-template-columns: minmax(0, 1fr) var(--zdh-properties-width) var(--zdh-context-width) !important;
+  }
+  [data-zdh-layout='true']
+    > [data-test-id='column-3']:has([data-test-id='omnipanel-selector-wrapper']) {
     display: flex !important;
     grid-column: 3 !important;
     grid-row: 1 !important;
@@ -110,7 +131,7 @@
 @media (min-width: 1000px) and (max-width: 1199px) {
   :root {
     --zdh-properties-width: 400px;
-    --zdh-context-width: 260px;
+    --zdh-context-width: 316px;
   }
 }
 /* Preserve list spacing without recoloring native tables. */
@@ -274,6 +295,18 @@ table[data-test-id='generic-table'] :is(th, td) {
     box-sizing: border-box;
     overflow: auto !important;
   }
+  [data-zdh-layout='true'][data-zdh-harvest='true']:has(
+      > [data-test-id='column-3'] [data-test-id='omnipanel-selector-wrapper']
+    ) {
+    grid-template-columns: minmax(0, 1fr) var(--zdh-properties-width) var(
+        --zdh-context-toolbar-width
+      ) !important;
+  }
+  [data-zdh-layout='true'][data-zdh-harvest='true']
+    > [data-test-id='column-3']:has([data-test-id='omnipanel-selector-wrapper']) {
+    grid-column: 2 / 4 !important;
+    padding-inline-end: 0 !important;
+  }
   [data-zdh-harvest='true'] [data-zdh-harvest-path='true'] {
     display: flex !important;
     flex-direction: column !important;
@@ -285,9 +318,25 @@ table[data-test-id='generic-table'] :is(th, td) {
   [data-zdh-harvest-path='true'] > :is([data-zdh-harvest-path], [data-zdh-harvest-panel]) {
     order: -1;
   }
+  [data-zdh-harvest-path='true']:has(> [data-test-id='omnipanel-selector-wrapper']) {
+    flex-direction: row !important;
+  }
+  [data-zdh-harvest-path='true']:has(> [data-test-id='omnipanel-selector-wrapper'])
+    > :is([data-zdh-harvest-path], [data-zdh-harvest-panel]) {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    margin-inline-end: var(--zdh-space-sm);
+  }
+  [data-zdh-harvest-path='true'] > [data-test-id='omnipanel-selector-wrapper'] {
+    flex: 0 0 var(--zdh-context-toolbar-width);
+  }
   [data-zdh-context='false']
     [data-zdh-harvest-path='true']
-    > :not([data-zdh-harvest-path]):not([data-zdh-harvest-panel]) {
+    > :not(
+      [data-zdh-harvest-path],
+      [data-zdh-harvest-panel],
+      [data-test-id='omnipanel-selector-wrapper']
+    ) {
     display: none !important;
   }
 }

@@ -13,9 +13,9 @@ The store icon and at least one screenshot are required. Small/marquee promotion
 
 `privacy-mobile-check.jpg` is internal layout evidence, not a listing screenshot.
 
-## Version and hold
+## Listing screenshots
 
-The existing listing captures were prepared for 0.7.11. Local 0.7.12 changes the popup/export and email instructions. Recheck affected images before a later release; do not replace or upload them during the current deployment hold. No listing artwork was regenerated in this pass.
+The replacement images in this folder show v0.7.11. The popup export and email instructions changed in v0.7.12, so these captures should be refreshed before any artwork replacement.
 
 ## Provenance
 
