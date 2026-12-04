@@ -32,6 +32,8 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 ## Done
 
+- [x] **T82 · Packaged draft-save regression.** `npm test` runs the packaged Playwright behavior checks. A synthetic Status save submits one empty reply and restores the exact rich draft after acknowledgement. All 18 browser cases passed with and without screenshot comparisons on macOS. Formatting and source checks passed. A test ZIP with restoration disabled failed at the draft comparison.
+
 - [x] **T83 — Published-first documentation.** The README, team installation guide, and five Zendesk Helper Notion pages now lead with published v0.7.8 controls. The overview redirects to the team guide, and the Notion maintainer page links the repository procedure instead of repeating it. The source-build feature guide is shorter and starts with common tasks. Published labels were checked against tag v0.7.8; all six Notion child links survived readback; the source guide rendered at desktop and mobile widths; HTML anchors and `git diff --check` passed. The Store package was not changed or submitted.
 
 - [x] **T81 — Patch the cross-spawn advisory.** Updated ESLint’s transitive development dependency from 7.0.6 to 7.1.2 in the lockfile. A clean install and npm audit reported zero vulnerabilities. Formatting, source checks and all 17 packaged Chromium tests passed with Node 24 and Python 3 on macOS. All 37 Store ZIP entries matched `origin/main` byte for byte. [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
