@@ -1,16 +1,6 @@
-# What the helper does—and how it works
+# How the source build works
 
-This describes **local v0.7.12**, with deployment on hold. The Store still has v0.7.8 until the update is approved. [Feature guide](../src/guide/guide.html) has the click-by-click instructions; [code tour](CODE_TOUR.md) maps the files.
-
-## Five things to show first
-
-1. **Read and write in one column.** History and the reply box share a scrollbar; ticket fields and Harvest have their own sidebar.
-2. **Save fields without sending your draft.** Change a property, save, and keep writing the same reply.
-3. **Switch Public reply / Internal note in one click.** The selected side is clear; sharing the draft is optional.
-4. **Make long tickets manageable.** Optional latest-five history, quoted-email controls and compact image previews reduce the amount on screen.
-5. **Choose the workspace colors.** Built-in or custom five-color themes, including optional Harvest styling.
-
-Use the authorized test ticket for edits and saves. Keep customer examples read-only and check that the audience is allowed to see them before presenting. Private demo links and measured results stay outside this public repository.
+This explains how **v0.7.12 source** changes Zendesk and where to find each implementation. It is for maintainers. Coworkers using the published **v0.7.8** Store build should start with the [team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899). The packaged [feature guide](../src/guide/guide.html) gives task instructions for its own version; the [code tour](CODE_TOUR.md) maps the files.
 
 ## How an extension changes Zendesk
 

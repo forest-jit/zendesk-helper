@@ -2,6 +2,8 @@
 
 ## Development handoff
 
+- Zendesk Helper documentation now starts with published v0.7.8 in the GitHub README and Notion team guide. The shorter in-app guide is source-only until a later Store update. The release hold remains in effect; see T83 in [TASKS.md](../TASKS.md).
+
 - The development baseline is `origin/main` at `96eb604`, the PR #2 handoff merge. T80 is done. The workflow and Ubuntu 24.04 browser-runner pin are merged, and both post-merge CI jobs passed, including all 17 packaged browser tests. [PR #1](https://github.com/forest-jit/zendesk-helper/pull/1) · [Post-merge CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47217136731)
 - Open `~/Zendesk Helper/zendesk-helper` in Orca. Read [AGENTS.md](../AGENTS.md), [WORKFLOW.md](WORKFLOW.md) and [TASKS.md](../TASKS.md) before editing. Keep one task in progress. The live presentation rehearsal is complete. See TASKS.md for the queue.
 - Use Node 24 and Python 3. Run `npm ci --ignore-scripts --omit=optional`, `npm run format:check` and `npm run check`. Follow the [development guide](DEVELOPMENT.md) for packaged browser checks. Verify the current Chrome install and drafts before resuming any live acceptance.
