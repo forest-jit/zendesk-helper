@@ -4,7 +4,7 @@
 
 ## In progress
 
-None.
+- [ ] **T71 — Reach Zendesk’s native context panels with Helper On.** On the active ticket, open and close every available native context panel with mouse and keyboard at default and narrow widths without turning Helper off. Keep the closed view compact. Preserve ticket values, reply drafts, native scrolling, and native iframe identity. Check Harvest when available and verify cleanup on Off and ticket navigation.
 
 ## Next — needs another person
 
@@ -25,8 +25,6 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
 
 - [ ] **T62 — HOLD: finish the v0.7.11 release.** Source commit a1331b2 and tag v0.7.11 pushed. Source CI 43389692281 and tagged build 43389694785 passed; the draft GitHub release has both ZIPs/checksums/notes. Downloaded tagged Store ZIP passes preflight and all 14 packaged macOS checks/snapshots. Google Package confirms Draft 0.7.11 / Published 0.7.8; generated description/changelog saved and retained after reload. New three customer-free listing images are ready/reviewed locally. Google’s Remove Image dialog says “This cannot be undone”; canceled without deleting, so owner confirmation is needed to replace the three old images. Then review release/consent gates, publish the GitHub draft and submit the Store update. Do not claim it is approved until verified in a fresh Store install. **Owner paused deployment and all Store/listing work on November 13; do not upload, replace images, tag a release or submit until ready.**
-
-- [ ] **T71 — Native context/app navigation, later.** Revisit how the two-column layout handles Customer context, Interaction history, Knowledge, Related/similar tickets, merge suggestions and Apps. Defer the redesign; remove the currently confusing layout-side preference in T67.
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 

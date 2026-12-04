@@ -4,9 +4,11 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 ## Unreleased
 
-Local v0.7.12; deployment and listing changes are on hold.
+Local v0.7.13; deployment and listing changes are on hold.
 
 ### Changed
+
+- Open and close Zendesk’s context panels from the native toolbar with Helper On. The toolbar stays visible when the panels are closed.
 
 - Export the current ticket directly from the toolbar popup. The request can finish after the popup closes; non-ticket pages disable the button. Settings keeps its target chooser for temporary previews and the manual title tool.
 - Quoted emails start open. A boundary explanation, Hide/Show quoted email button and hidden-section excerpt make the affected content clear. The helper does not identify duplicates; quotes may contain essential context.
