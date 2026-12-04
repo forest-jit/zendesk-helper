@@ -568,6 +568,91 @@ test('quoted email starts open, explains its boundary, and exports original hidd
   await page.close();
 });
 
+test('saving Status submits once with an empty reply and restores the rich draft', async () => {
+  await preferences({ enabled: true, theme: 'native', layout: true, autoTitle: false });
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('https://itjones.zendesk.com/agent/tickets/222');
+  const draft = '<p>Keep <strong>this unsent reply</strong>.</p><p><em>Second paragraph.</em></p>';
+  await page.evaluate((draft) => {
+    const original = document.querySelector('#reply');
+    const wrapper = document.createElement('div');
+    wrapper.dataset.testId = original.dataset.testId;
+    const editor = document.createElement('div');
+    editor.dataset.testId = 'omnicomposer-rich-text-ckeditor';
+    editor.contentEditable = 'true';
+    editor.innerHTML = draft;
+    editor.ckeditorInstance = {
+      getData: () => editor.innerHTML,
+      setData: (html) => (editor.innerHTML = html),
+      enableReadOnlyMode: () => (editor.contentEditable = 'false'),
+      disableReadOnlyMode: () => (editor.contentEditable = 'true'),
+      plugins: { has: () => false }
+    };
+    wrapper.append(editor);
+    original.replaceWith(wrapper);
+
+    const breadcrumb = document.createElement('div');
+    breadcrumb.dataset.testId = 'tabs-section-nav-item-ticket';
+    breadcrumb.innerHTML = 'Ticket #222 <span class="ticket_status_label">Open</span>';
+    document.body.prepend(breadcrumb);
+    const persistedStatus = breadcrumb.querySelector('.ticket_status_label');
+    const submit = document.querySelector('#save');
+    const pendingStatus = document.querySelector('[data-zdh-status]');
+    const submissions = [];
+    globalThis.__nativeSubmissions = submissions;
+
+    submit.addEventListener('click', () => {
+      submissions.push({
+        reply: editor.ckeditorInstance.getData(),
+        status: pendingStatus.textContent
+      });
+      submit.disabled = true;
+    });
+    // Keep the native request pending until the test has inspected its payload.
+    globalThis.__acknowledgeNativeSave = () => {
+      persistedStatus.textContent = submissions.at(-1).status;
+      submit.disabled = false;
+    };
+  }, draft);
+
+  const editor = page.locator('[data-test-id="omnicomposer-rich-text-ckeditor"]');
+  const status = page.getByRole('combobox', { name: 'Status', exact: true });
+  const save = page.getByRole('button', { name: 'Save changes', exact: true });
+  const persistedStatus = page.locator('.ticket_status_label');
+  const submissions = () => page.evaluate(() => globalThis.__nativeSubmissions);
+
+  await expect(editor).toHaveAttribute('data-zdh-draft-api', 'true');
+  await expect(status).toHaveText('Open');
+  await status.click();
+  await page.getByRole('option', { name: 'Pending', exact: true }).click();
+  await expect(page.locator('#save')).toHaveText('Submit as Open');
+  expect(await submissions()).toEqual([]);
+  await save.click();
+  await expect.poll(submissions).toEqual([{ reply: '', status: 'Pending' }]);
+  await expect(persistedStatus).toHaveText('Open');
+  await expect(editor).toBeEmpty();
+  await expect(editor).toHaveAttribute('contenteditable', 'false');
+  await expect(save).toBeDisabled();
+
+  await page.evaluate(() => globalThis.__acknowledgeNativeSave());
+  await expect(persistedStatus).toHaveText('Pending');
+  await expect(editor).toHaveAttribute('contenteditable', 'true');
+  expect(await editor.innerHTML()).toBe(draft);
+  await expect
+    .poll(() =>
+      worker.evaluate(async () =>
+        Object.keys(await chrome.storage.local.get(null)).filter((key) =>
+          key.startsWith('zdh-held-draft:/agent/tickets/222:')
+        )
+      )
+    )
+    .toEqual([]);
+  await expect(save).toBeDisabled();
+  expect(await submissions()).toEqual([{ reply: '', status: 'Pending' }]);
+  await page.close();
+});
+
 // A native Closed notice must beat stale Open controls and an old composer in the same workspace.
 test('closed ticket keeps an unsent draft and hides Send and Save', async () => {
   await preferences({ enabled: true, theme: 'purple', layout: true, autoTitle: false });

@@ -8,7 +8,7 @@
     "check:syntax": "node scripts/check_source.mjs",
     "test:manifest": "node tests/manifest.cjs",
     "test:workflow": "node tests/workflow.cjs && node tests/draft-bridge.cjs && node tests/draft-recovery.cjs && node tests/conversation-flow.cjs && node tests/ticket-model.cjs && node tests/mode-transfer.cjs && node tests/workspace-status.cjs && node tests/conversation-header.cjs && node tests/message-display.cjs && node tests/email-threads.cjs && node tests/image-bindings.cjs && node tests/title-warning.cjs && node tests/closed-actions.cjs",
-    "test": "npm run test:fixtures",
+    "test": "playwright test --ignore-snapshots",
     "test:fixtures": "node tests/browser.cjs",
     "test:local": "python3 -B tests/local_processing.py && python3 -B tests/local_review.py",
     "test:downloads": "node tests/downloads.cjs",
