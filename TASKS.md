@@ -16,7 +16,7 @@ None.
 
 ## Inbox
 
-- [ ] **T86 · Verify native ticket viewers.** Find a viewed ticket using the eye icon in All tickets. Hover the native viewer icon in the main ticket view and check whether its name appears with Helper on and off. The first three pages of All tickets and the My Recently Updated Tickets view showed no active viewer during the Chrome check. Keep this open until the hover behavior is observed.
+- [ ] **T86 · Verify native ticket viewer hover.** Find an active viewer using the eye icon in All tickets. With Helper Off, Chrome exposed the viewer’s name and Viewing status in the avatar’s accessible label. Verify the visible tooltip on hover with Helper Off and On.
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
 
