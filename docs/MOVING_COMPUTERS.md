@@ -7,7 +7,7 @@ The project should be recoverable without this Mac. A verified remote copy is re
 | Material | Destination | Current boundary |
 | --- | --- | --- |
 | Extension source, local AI scripts, tests, maintained docs and presentation runbook | GitHub repository | Commit and push all intended changes; verify the remote commit contains them. |
-| Team instructions, presentation notes and resume context | Existing Notion project pages | Preserve the deployment hold and distinguish source from published Store builds. |
+| Team instructions | [Notion team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) | Keep the published Store build distinct from source. |
 | Customer screenshots, raw exports, rich-draft backups, private audits and AI outputs | Not retained at the owner’s request | Owner said the testing artifacts are not needed. Do not upload them to public GitHub or shared Notion pages. Cleanup is separate from backup verification. |
 | Browser preferences, custom themes and unsent drafts | Explicit export or approved private backup | A Git clone does not restore these. Save current drafts before wiping or signing out. Each installation needs Harvest setup again. |
 | Downloadable tools, dependencies, models and build caches | Reinstall on the replacement computer | They do not need archival copies when their source/setup is documented. |
@@ -28,7 +28,7 @@ Follow [the installation guide](DISTRIBUTION.md) and [local AI setup](DOCUMENTAT
 ## Verify before erasing
 
 1. Confirm GitHub contains the latest source, presentation runbook, current state and task queue.
-2. Open the Notion presentation/handoff notes from another device or a signed-in browser.
+2. Open the Notion team guide from another device or a signed-in browser.
 3. Confirm that only the explicitly unwanted test artifacts are being discarded. Private screenshots, audit outputs and generated AI drafts are not included in the remote handoff.
 4. Save any current unsent drafts and export custom themes you want to retain. Historical test backups do not prove every current browser draft is backed up.
 5. Test access from the replacement computer, then use the company’s normal device-return/erase procedure. This document does not authorize wiping unrelated files, credentials or browser profiles.
@@ -45,9 +45,6 @@ Removing the project folder stops the unpacked extension and local reviewer on t
 
 ## Verified handoff
 
-The owner explicitly approved moving the old local project and disposable testing artifacts to Trash after remote verification. The original project/work/output/review paths are absent. The GitHub source and Notion notes are the restore points; private test files were not uploaded. Browser profiles, credentials, global tools/models and unrelated projects were not removed.
-
-- [Notion computer handoff](https://app.notion.com/p/41718a28418d8175ae05f197cefe5ad8)
-- [Notion presentation notes](https://app.notion.com/p/41718a28418d8149bdf2eed99b89fd41)
+The owner explicitly approved moving the old local project and disposable testing artifacts to Trash after remote verification. The original project/work/output/review paths are absent. The GitHub source and [team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) are the restore points; private test files were not uploaded. Browser profiles, credentials, global tools/models and unrelated projects were not removed.
 
 Trash remains on the old disk until the normal device-return/erase process is completed. This handoff does not certify secure erasure.
