@@ -2,9 +2,13 @@
 
 ## Current update
 
-**v0.7.13** is the candidate for the next Store review. The Store listing still shows **v0.7.8**. The last confirmed dashboard draft was **v0.7.11**. Use the v0.7.13 Store ZIP and generated description from the [GitHub release packet](https://github.com/forest-jit/zendesk-helper/releases/tag/v0.7.13). [Current Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
+**v0.7.13** is ready for Store review. The public listing shows **v0.7.8**. The last confirmed dashboard draft was **v0.7.11**. Google requested publisher reauthentication on December 3, 2026. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
 
-The owner resumed release preparation on December 3, 2026 and will submit the Store update. The November 13 hold is superseded for this preparation. Fresh Store-install verification follows approval.
+1. Sign in to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) and open the existing item.
+2. Under **Package**, upload `zendesk-helper-0.7.13-store.zip` from the [GitHub draft release](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-18ea1ac7b883641ad39e).
+3. Paste `store-description.txt` into **Store listing → Description**, save, and click **Submit for review**.
+
+The draft assets were built from tag `v0.7.13` at `56d99ac4cbb6b9e8d997810f0722eee6f07abe99`. Source checks and 22 packaged browser tests passed. Both ZIPs passed checksum verification after download from the draft. Fresh Store-install verification follows Google approval. [Source CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47242711582)
 
 ## Store listing
 

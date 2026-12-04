@@ -16,6 +16,8 @@ None.
 
 ## Inbox
 
+- [ ] **T87 — Restore tagged release builds.** The v0.7.13 workflow failed installing Chromium because `ubuntu-latest` selected Ubuntu 26.04, which Playwright 1.56.1 cannot use. Local branch `fix/release-runner-ubuntu-2404` pins the release build to Ubuntu 24.04, matching the passing source workflow. Pushing changes to workflow files needs GitHub's `workflow` scope. Verify the next tagged build creates its GitHub draft with both ZIPs and matching checksums. [Failed run](https://github.com/forest-jit/zendesk-helper/actions/runs/47243385447)
+
 - [ ] **T86 · Verify native ticket viewer hover.** Find an active viewer using the eye icon in All tickets. With Helper Off, Chrome exposed the viewer’s name and Viewing status in the avatar’s accessible label. Verify the visible tooltip on hover with Helper Off and On.
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
@@ -26,7 +28,7 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 - [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
 
-- [ ] **T62 — Submit and verify the v0.7.13 Store update.** The owner will upload the matching Store ZIP and description from the [v0.7.13 release packet](https://github.com/forest-jit/zendesk-helper/releases/tag/v0.7.13). The prior v0.7.11 package and draft remain in release history. After Google approval, install from the Store in a clean Chrome profile and verify the version, first-run settings, native context panels and Harvest permission setup.
+- [ ] **T62 — Submit and verify the v0.7.13 Store update.** The [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-18ea1ac7b883641ad39e) contains both verified ZIPs and the updated description. Publisher sign-in and Store submission remain open. After approval, check the version, first-run settings, native context panels and Harvest setup in a clean Store installation. [Submission steps](CHROMEWEBSTORE.md#current-update)
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
