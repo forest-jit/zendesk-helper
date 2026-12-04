@@ -238,10 +238,6 @@ test('segmented reply control follows native state and restores the original sel
     editor.dataset.testId = 'omnicomposer-rich-text-ckeditor';
     editor.textContent = 'Keep this unsent.';
     old.replaceWith(editor);
-    for (const choice of document.querySelectorAll(
-      '[data-test-id=omnichannel-channel-switcher-menu] button'
-    ))
-      choice.setAttribute('role', 'menuitemcheckbox');
   });
   const native = page.locator('[data-test-id=omnichannel-channel-switcher-button]');
   const publicChoice = page.getByRole('radio', { name: 'Public reply', exact: true });
@@ -831,3 +827,75 @@ test('popup exports the captured active ticket after the popup closes', async ()
   await other.close();
   await page.close();
 });
+
+for (const width of [999, 1100, 1280]) {
+  test(`ticket controls fit and work by keyboard at ${width}px`, async () => {
+    await preferences({
+      enabled: true,
+      theme: 'purple',
+      layout: true,
+      autoTitle: false,
+      carryDraft: false
+    });
+    const page = await context.newPage();
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('https://itjones.zendesk.com/agent/tickets/222');
+
+    const status = page.getByRole('combobox', { name: 'Status', exact: true });
+    const publicReply = page.getByRole('radio', { name: 'Public reply', exact: true });
+    const internalNote = page.getByRole('radio', { name: 'Internal note', exact: true });
+
+    for (const control of [status, publicReply]) {
+      await control.focus();
+      await expect(control).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      await expect(control).not.toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(control).toBeFocused();
+    }
+    await page.keyboard.press('ArrowRight');
+    await expect(internalNote).toHaveAttribute('aria-checked', 'true');
+    await expect(internalNote).toBeFocused();
+    await expect(
+      page.locator('[data-test-id="omnichannel-channel-switcher-button"]')
+    ).toHaveAttribute('aria-label', 'Internal note');
+
+    await status.focus();
+    await page.keyboard.press('ArrowDown');
+    const onHold = page.getByRole('option', { name: 'On-hold', exact: true });
+    await expect(page.getByRole('option', { name: 'Open', exact: true })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await expect(onHold).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveText('On-hold');
+    await expect(status).toBeFocused();
+    await expect(page.getByRole('listbox', { name: 'Status', exact: true })).toBeHidden();
+
+    for (const control of [status, publicReply, internalNote]) {
+      const layout = await control.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const label = document.createRange();
+        label.selectNodeContents(element);
+        const text = label.getBoundingClientRect();
+        return {
+          insideViewport: box.left >= 0 && box.right <= document.documentElement.clientWidth,
+          labelFits:
+            text.width > 0 &&
+            text.left >= box.left + parseFloat(style.paddingLeft) - 1 &&
+            text.right <= box.right - parseFloat(style.paddingRight) + 1 &&
+            text.top >= box.top - 1 &&
+            text.bottom <= box.bottom + 1
+        };
+      });
+      expect(layout, await control.innerText()).toEqual({ insideViewport: true, labelFits: true });
+    }
+    const horizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(horizontalOverflow).toBe(0);
+    expect(await page.evaluate(() => globalThis.__nativeActions.submitClicks)).toBe(0);
+    await page.close();
+  });
+}
