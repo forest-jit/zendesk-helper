@@ -16,6 +16,8 @@
 
 ## Inbox
 
+- [ ] **T86 · Verify native ticket viewers.** Find a viewed ticket using the eye icon in All tickets. Hover the native viewer icon in the main ticket view and check whether its name appears with Helper on and off. The first three pages of All tickets and the My Recently Updated Tickets view showed no active viewer during the Chrome check. Keep this open until the hover behavior is observed.
+
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
 
 Add a line: `- [ ] Short request — what should be different when it works.`
@@ -29,6 +31,10 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T85 · Document the v0.7.12 development build.** The Notion guide covers reading, replies, field saves, themes, Harvest, and ticket export using v0.7.12 control names. The published v0.7.8 steps are in a labeled toggle. Captured Settings from the locally packaged extension in isolated Chromium with sample data. Verified the saved text and screenshot in Notion. [Team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899)
+
+- [x] **T84 · Consolidate the Notion guides.** Merged setup, ticket actions, and optional tools into the v0.7.8 team page. Saved and read back the instructions before moving all three source guides to recoverable Trash. Verified that no child links remained. [Team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899)
 
 - [x] **T82 · Packaged draft-save regression.** `npm test` runs the packaged Playwright behavior checks. A synthetic Status save submits one empty reply and restores the exact rich draft after acknowledgement. All 18 browser cases passed with and without screenshot comparisons on macOS. Formatting and source checks passed. A test ZIP with restoration disabled failed at the draft comparison.
 
