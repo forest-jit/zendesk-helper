@@ -16,7 +16,7 @@ None.
 
 ## Inbox
 
-- [ ] **T87 — Restore tagged release builds.** The v0.7.13 workflow failed installing Chromium because `ubuntu-latest` selected Ubuntu 26.04, which Playwright 1.56.1 cannot use. Local branch `fix/release-runner-ubuntu-2404` pins the release build to Ubuntu 24.04, matching the passing source workflow. Pushing changes to workflow files needs GitHub's `workflow` scope. Verify the next tagged build creates its GitHub draft with both ZIPs and matching checksums. [Failed run](https://github.com/forest-jit/zendesk-helper/actions/runs/47243385447)
+- [ ] **T87 — Verify the repaired tagged release build.** PR #13 pins the release browser job to Ubuntu 24.04. Both source CI jobs passed on the PR head. The next release tag still needs to produce a GitHub draft with both ZIPs and matching checksums. [Runner fix](https://github.com/forest-jit/zendesk-helper/pull/13) · [Source CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47385863731)
 
 - [ ] **T86 · Verify native ticket viewer hover.** Find an active viewer using the eye icon in All tickets. With Helper Off, Chrome exposed the viewer’s name and Viewing status in the avatar’s accessible label. Verify the visible tooltip on hover with Helper Off and On.
 
