@@ -11,7 +11,7 @@ Follow [Change, test and release](../docs/WORKFLOW.md) and the [repository instr
 
 ## Install and check
 
-Use Node 24, Python 3 and the committed npm lockfile. The manifest and release notes report source version 0.7.12.
+Use Node 24, Python 3 and the committed npm lockfile. See the manifest for the current source version.
 
 ```sh
 npm ci --ignore-scripts --omit=optional
@@ -29,7 +29,7 @@ npm run test:visual
 
 ## Release and authority
 
-- The deployment and listing hold is active. A version tag prepares a draft GitHub release with checked ZIPs and checksums. An authorized Store publisher separately uploads the matching Store ZIP and submits it for review after the hold is lifted. Verify the approved revision and a fresh Store installation. GitHub Pages publication uses its own manual workflow. [Release guide](../docs/release/START_HERE.md)
+- A version tag prepares a draft GitHub release with checked ZIPs and checksums. The authorized Store publisher uploads the matching Store ZIP and submits it for review. Verify the approved revision and a fresh Store installation. GitHub Pages publication uses its own manual workflow. [Release guide](../docs/release/START_HERE.md)
 - For T80, Forest approved one Codex worker, pushing `setup/agentic-workflow` and opening a draft PR. The coordinator owns branch writes. The worker checks the committed setup in an isolated worktree with an empty write claim.
 - Merge, production, paid fallback, and additional dispatches require separate authority. Keep the one-item queue limit. Keep credentials on the project host under the approved account.
 

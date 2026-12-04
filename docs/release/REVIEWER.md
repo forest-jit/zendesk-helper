@@ -24,6 +24,8 @@ Fill in all three before submitting.
 
 Zendesk’s own activity indicators are unchanged; the helper adds no duplicate presence UI. Queue refresh uses Zendesk's native view action and pauses during interaction; it does not reload ticket pages.
 
+6. With Helper on, use the native right-side toolbar to open and close Customer context, Knowledge, Related tickets and Apps as available. Confirm the toolbar stays visible when the panels are closed.
+
 ## Separate local-AI utility
 
 The store ZIP does not include or execute the Python utility. The source/developer release provides Start Local Review.command, a loopback browser reviewer and `scripts/process_ticket.py`. This separate tool needs installed Ollama models and produces review drafts only. The extension's main workspace features do not depend on it.

@@ -2,7 +2,7 @@
 
 ## Supported Zendesk appearance
 
-The published v0.7.8 works best with Zendesk’s **Appearance → Light mode**. The current local v0.7.12 retains the earlier native Light/Dark fixes; it does not change Zendesk’s saved preference. Deployment is on hold. A source build and a Store update are different installations.
+The published v0.7.8 works best with Zendesk’s **Appearance → Light mode**. The v0.7.13 release candidate supports both Light and Dark and keeps Zendesk’s saved appearance preference.
 
 The versioned acceptance sections below describe their recorded build. Some historical controls have since changed; use [the feature walkthrough](FEATURE_WALKTHROUGH.md) and [email guide](READING_EMAIL.md) for current behavior.
 

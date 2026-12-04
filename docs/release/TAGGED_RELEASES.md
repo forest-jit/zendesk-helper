@@ -4,7 +4,7 @@ A **tag** is a name attached to one exact Git commit. Pushing a tag such as `v0.
 
 The workflow creates a **draft GitHub release** with a store ZIP, a development ZIP, checksums and release notes from CHANGELOG.md. It also builds store-update-notes.txt and store-description.txt for the dashboard. It does not submit to Chrome Web Store or deploy the privacy site. No Google credentials are needed for this stage.
 
-**Deployment is on hold.** Do not push a release tag or publish until the owner lifts the hold. The commands below describe the later release procedure.
+The owner authorized preparation of v0.7.13. Store submission is an owner step.
 
 ## First release
 

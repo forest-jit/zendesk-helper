@@ -33,7 +33,7 @@ Follow [the installation guide](DISTRIBUTION.md) and [local AI setup](DOCUMENTAT
 4. Save any current unsent drafts and export custom themes you want to retain. Historical test backups do not prove every current browser draft is backed up.
 5. Test access from the replacement computer, then use the company’s normal device-return/erase procedure. This document does not authorize wiping unrelated files, credentials or browser profiles.
 
-Deployment remains on hold. Moving source or backing up files does not publish a Store update.
+Moving source or backing up files does not publish a Store update.
 
 ## Writing rules and skills
 

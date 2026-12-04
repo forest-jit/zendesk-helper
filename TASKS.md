@@ -4,7 +4,7 @@
 
 ## In progress
 
-- [ ] **T71 — Reach Zendesk’s native context panels with Helper On.** On the active ticket, open and close every available native context panel with mouse and keyboard at default and narrow widths without turning Helper off. Keep the closed view compact. Preserve ticket values, reply drafts, native scrolling, and native iframe identity. Check Harvest when available and verify cleanup on Off and ticket navigation.
+None.
 
 ## Next — needs another person
 
@@ -26,11 +26,13 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 - [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
 
-- [ ] **T62 — HOLD: finish the v0.7.11 release.** Source commit a1331b2 and tag v0.7.11 pushed. Source CI 43389692281 and tagged build 43389694785 passed; the draft GitHub release has both ZIPs/checksums/notes. Downloaded tagged Store ZIP passes preflight and all 14 packaged macOS checks/snapshots. Google Package confirms Draft 0.7.11 / Published 0.7.8; generated description/changelog saved and retained after reload. New three customer-free listing images are ready/reviewed locally. Google’s Remove Image dialog says “This cannot be undone”; canceled without deleting, so owner confirmation is needed to replace the three old images. Then review release/consent gates, publish the GitHub draft and submit the Store update. Do not claim it is approved until verified in a fresh Store install. **Owner paused deployment and all Store/listing work on November 13; do not upload, replace images, tag a release or submit until ready.**
+- [ ] **T62 — Submit and verify the v0.7.13 Store update.** The owner will upload the matching Store ZIP and description from the [v0.7.13 release packet](https://github.com/forest-jit/zendesk-helper/releases/tag/v0.7.13). The prior v0.7.11 package and draft remain in release history. After Google approval, install from the Store in a clean Chrome profile and verify the version, first-run settings, native context panels and Harvest permission setup.
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T71 — Reach Zendesk’s native context panels with Helper On.** v0.7.13 keeps the native toolbar visible when panels are closed. Live unpacked Chrome opened Customer context, Knowledge, Related tickets, Apps and Harvest. At 125% zoom, checked keyboard activation, toolbar spacing, wrapping and panel scroll. Helper Off restored native layout controls. The packaged regression also checks draft and field preservation, narrow layout, navigation and Harvest iframe identity. [PR and verification](https://github.com/forest-jit/zendesk-helper/pull/10)
 
 - [x] **T85 · Document the v0.7.12 development build.** The Notion guide covers reading, replies, field saves, themes, Harvest, and ticket export using v0.7.12 control names. The published v0.7.8 steps are in a labeled toggle. Captured Settings from the locally packaged extension in isolated Chromium with sample data. Verified the saved text and screenshot in Notion. [Team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899)
 

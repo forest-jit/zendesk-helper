@@ -4,7 +4,7 @@
 
 - **Development build v0.7.13.** The [packaged feature guide](../src/guide/guide.html) shows how to open Zendesk’s native context panels. The [Notion team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) has development instructions and a v0.7.12 Settings screenshot with sample data.
 - **Store build v0.7.8.** Use the [README](../README.md) or the labeled Store instructions in Notion for this version.
-- **The release hold is active.** Leave the v0.7.11 Store and GitHub drafts in place. The [Store readiness record](../CHROMEWEBSTORE.md) has the listing and package status.
+- **Store update candidate v0.7.13.** Open the [release packet](https://github.com/forest-jit/zendesk-helper/releases/tag/v0.7.13) for the ZIP and description. The [Store readiness record](../CHROMEWEBSTORE.md) has the dashboard status.
 
 ## Resume work
 

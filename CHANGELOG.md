@@ -4,21 +4,25 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 ## Unreleased
 
-Local v0.7.13; deployment and listing changes are on hold.
+## 0.7.13 - 2026-12-03
 
-### Changed
+### Ticket workflow
 
-- Open and close Zendesk’s context panels from the native toolbar with Helper On. The toolbar stays visible when the panels are closed.
+- Open Zendesk’s Customer context, Knowledge, Related tickets and Apps from the native toolbar with Helper on. The toolbar stays visible when the panels are closed. When selected, pinned Harvest stays above the ticket fields.
+- Switch between Public reply and Internal note using the two-part control. Find draft sharing in Settings. Copy ticket copies a linked ticket number in one click.
+- Export the current ticket from the toolbar popup. The download can finish after the popup closes.
+- Expand the loaded conversation at the top of the history, or turn off the latest-five summary in Settings. Zendesk’s native viewing and editing indicators remain available.
 
-- Export the current ticket directly from the toolbar popup. The request can finish after the popup closes; non-ticket pages disable the button. Settings keeps its target chooser for temporary previews and the manual title tool.
-- Quoted emails start open. A boundary explanation, Hide/Show quoted email button and hidden-section excerpt make the affected content clear. The helper does not identify duplicates; quotes may contain essential context.
-- Removed Simplify email formatting. Resetting widths, table spacing and fills could make emails taller without improving readability.
-- Short banners, logos and wide, short screenshots stay inline. Only images taller than 320 CSS pixels at their normal displayed size become previews.
-- Added breathing room around the reply-mode control and a four-sided spacing/style acceptance checklist for future controls. Native See oldest/newest cleanup and removal of the column divider also cover Closed tickets without a composer.
+### Reading and appearance
 
-### Added
+- Quoted emails start open and can be folded manually. The Simplify email formatting option has been removed.
+- Short banners and wide, short screenshots stay inline. Images taller than 320 CSS pixels at their displayed size open as previews.
+- Settings includes the custom theme editor, theme import and export, reply preferences and the Feature guide. Helper themes support Zendesk Light and Dark.
+- Optional Harvest access finishes setting up after approval, even if the toolbar popup closes. Enable it under Settings → Harvest and reload the panel.
 
-- A separate local review app: choose an export, process it with downloaded Ollama models, then review a summary/conclusion, referenced actions, reported verification and reusable notes. Image observations remain unverified. No automatic Notion upload.
+### Development download
+
+- The separate local review app uses downloaded Ollama models to summarize exported tickets and flag notes for reuse. Review its output, including image observations, before sharing. The Store package contains the browser extension.
 
 ## 0.7.11 - 2026-11-12
 

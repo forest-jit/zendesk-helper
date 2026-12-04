@@ -2,7 +2,7 @@
 
 **Open Start Local Review.command**, choose a ticket JSON file, then click **Create summary**. The local app produces a summary, conclusion and notes for review. It does not publish to Notion.
 
-This describes local v0.7.12. The Chrome Web Store extension does not install the separate local reviewer or Ollama. Deployment is on hold.
+This describes the separate local reviewer introduced in v0.7.12.
 
 ## 1. Export the ticket
 
