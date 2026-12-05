@@ -4,7 +4,7 @@
 
 ## In progress
 
-None.
+- [ ] **T90 — Automate Chrome Web Store package uploads.** Actionlint, eight mocked Store tests, the source checks, and all 25 packaged browser tests passed. The GitHub `chrome-web-store` environment is restricted to `main` with Forest as required reviewer. The Store publisher has no linked service account. Google Cloud onboarding and maintainer review are pending before `check-access`. Live acceptance requires one approved future tag to appear as the exact dashboard draft with **Submit for review** available to Forest. Apply the standing description at that authorized update. [Pilot setup](docs/release/STORE_UPLOAD_DESIGN.md#configure-the-pilot)
 
 ## Next — needs another person
 
@@ -16,8 +16,6 @@ None.
 
 ## Inbox
 
-- [ ] **T87 — Verify the repaired tagged release build.** PR #13 pins the release browser job to Ubuntu 24.04. Both source CI jobs passed on the PR head. The next release tag still needs to produce a GitHub draft with both ZIPs and matching checksums. [Runner fix](https://github.com/forest-jit/zendesk-helper/pull/13) · [Source CI](https://github.com/forest-jit/zendesk-helper/actions/runs/47385863731)
-
 - [ ] **T86 · Verify native ticket viewer hover.** In Chrome with unpacked v0.7.12, keyboard focus showed the active agent's name and Editing status in the ticket-header tooltip with Helper Off and On in Midnight. An earlier Off check confirmed the Viewing accessibility label. Pointer hover is still unverified. macOS blocked programmatic pointer control, and Mouse Keys activation could not be confirmed.
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
@@ -28,11 +26,13 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 - [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
 
-- [ ] **T62 — Prepare, submit and verify the v0.7.15 Store update.** Review the source candidate and confirm the matching tagged build before uploading. T61 still needs live first-grant verification in Chrome and Arc. The publisher signs in, checks Distribution and submits. After publication, verify the version, Following avatars, native context panels and Harvest setup in a clean Store installation. [Submission steps](CHROMEWEBSTORE.md#current-update)
+- [ ] **T62 — Submit and verify the v0.7.15 Store update.** The [verified GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d) contains the Store ZIP and listing copy. The publisher authorized canceling the v0.7.13 review. Google re-enabled uploads and edits. The listing and reviewer steps were saved. The publisher reports submitting v0.7.15. The public listing still shows v0.7.8. T61 still needs live first-grant verification, and approved reviewer credentials were not present at the pre-submit check. After publication, verify the version, Following avatars, native context panels and Harvest setup in a clean Store installation. [Submission steps](CHROMEWEBSTORE.md#current-update)
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T87 — Verify the repaired tagged release build.** The v0.7.15 job passed on Ubuntu 24.04 and created the GitHub draft. Both downloaded ZIPs matched the tagged source and their SHA-256 checksums. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47426928135) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 
 - [x] **T89 · Show viewer names on Agent Home.** In live Chrome with unpacked v0.7.15, a second viewer’s photo appeared on the matching **Following** card while the ticket stayed open in the background. The owner verified the name and Viewing status on hover. Keyboard focus also displayed the tooltip. Closing the second viewer’s tab removed that avatar and kept the remaining viewer’s Idle avatar without a refresh. Helper Off removed the remaining badge. All 25 packaged tests and screenshot comparisons passed. The fresh Store-install check is pending publication.
 

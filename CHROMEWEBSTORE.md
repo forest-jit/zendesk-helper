@@ -2,14 +2,12 @@
 
 ## Current update
 
-**v0.7.15** is the release candidate. The public listing shows **v0.7.8**. The last confirmed dashboard draft was **v0.7.11**. Google requested publisher reauthentication on December 3, 2026. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
+**v0.7.15** has a verified [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d). The public listing shows **v0.7.8**. The publisher authorized canceling the v0.7.13 review on December 4, 2026. The dashboard returned to **Published · public** for v0.7.8 and re-enabled package uploads. The dashboard showed **Draft v0.7.15** after the listing copy and reviewer steps were saved and verified. The publisher then reported submitting v0.7.15 for review. The existing distribution is public. The reviewer username and password fields are empty. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
 
-1. Review and merge the source candidate, then tag that commit to create the GitHub draft with the release ZIP and matching listing copy.
-2. Complete the [fresh Harvest permission check](TASKS.md) in Arc and Chrome before submission. The publisher signs in to the [Developer Dashboard](https://chrome.google.com/webstore/devconsole) and opens the existing item.
-3. Under **Package**, upload `zendesk-helper-0.7.15-store.zip` from the matching GitHub draft. Paste `store-description.txt` into **Store listing → Description** and save. Review **Privacy practices** and **Distribution**, then submit for review.
-4. After approval and publication, install v0.7.15 from the Store in a clean profile and check the new avatar behavior and first-run setup.
+1. Check the review result in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole). The fresh Harvest permission check and company-approved reviewer access were open at submission.
+2. After approval and publication, install v0.7.15 from the Store in a clean profile and check the new avatar behavior and first-run setup.
 
-The local candidate includes the Store and development ZIPs, matching SHA-256 checksums, and the generated listing description. Source checks, Store package validation, and all 25 tests and screenshot comparisons passed against the exact Store ZIP.
+Tag `v0.7.15` points to merge commit `c6e4f83127a8388a14e82f7344c192d21c664361`. The tagged build passed package validation and all 25 browser tests. Both ZIPs downloaded from the draft matched their SHA-256 checksums and the tagged source. The draft includes the matching Store listing copy. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47426928135)
 
 The prior [v0.7.13 GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-18ea1ac7b883641ad39e) remains available for reference.
 
@@ -173,7 +171,7 @@ Current product name is Jones IT Zendesk Helper. Runtime-only v0.7.8 was uploade
 
 ## Update notes
 
-CHANGELOG.md supplies the user-facing notes. The tagged release generates store-update-notes.txt and store-description.txt; the latter includes the base description above plus the latest update. Copy that text into the dashboard description when preparing an update. GitHub does not sync it to the Store automatically. See docs/release/TAGGED_RELEASES.md.
+CHANGELOG.md supplies the version notes for GitHub. The next tagged release exports the **Detailed description** above as `store-description.txt`. At the next authorized Store update, replace the saved version-specific copy in **Store listing → Description** with this standing description and click **Save draft**. Update it again when the feature or disclosure copy changes. [Tagged releases](docs/release/TAGGED_RELEASES.md)
 
 ## Previous update — v0.7.11
 

@@ -18,7 +18,7 @@
     "format:check": "prettier --check 'src/**/*.{js,css,html}' 'local-review/*.{js,css,html}' 'tests/*.cjs' 'playwright.config.cjs' 'scripts/*.mjs' '*.mjs' 'manifest.json' 'package.json'",
     "lint": "eslint src local-review scripts/*.mjs eslint.config.mjs",
     "test:resources": "node tests/resources.cjs",
-    "test:release": "python3 -B tests/release_version.py && python3 -B tests/release_notes.py",
+    "test:release": "python3 -B tests/release_version.py && python3 -B tests/release_notes.py && python3 -B tests/store_upload.py",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
   },

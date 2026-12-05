@@ -2,7 +2,9 @@
 import importlib.util
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
@@ -23,9 +25,23 @@ class ReleaseNotesTests(unittest.TestCase):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 notes.entry_for_version(source, '1.2.3')
 
-    def test_store_copy_keeps_text_and_links_without_markdown(self):
-        self.assertEqual(notes.plain_text('### Fixed\n\n- **Draft** in `notes`.\n[Details](https://example.com)'),
-                         'Fixed\n\n- Draft in notes.\nDetails (https://example.com)')
+    def test_store_description_is_the_same_across_tags(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'CHANGELOG.md').write_text(
+                '## 1.2.4\n\n- Newer update.\n\n## 1.2.3\n\n- Older update.\n'
+            )
+            (root / 'CHROMEWEBSTORE.md').write_text(
+                '## Detailed description\n\nStanding copy.\n\n## Developer information\n'
+            )
+            with patch.object(notes, 'ROOT', root), patch.object(notes, 'release_version', lambda tag: tag[1:]):
+                for tag, update in [('v1.2.3', 'Older update.'), ('v1.2.4', 'Newer update.')]:
+                    with self.subTest(tag=tag):
+                        output = root / tag
+                        notes.build(tag, output)
+                        self.assertEqual((output / 'store-description.txt').read_text(), 'Standing copy.\n')
+                        self.assertTrue((output / 'release-notes.md').read_text().startswith(f'- {update}\n'))
+                        self.assertFalse((output / 'store-update-notes.txt').exists())
 
 
 if __name__ == '__main__':
