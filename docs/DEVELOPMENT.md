@@ -42,6 +42,8 @@ Current cases: Appearance radio-option labels/icons, checked and keyboard-focus 
 
 Twelve synthetic baselines live in `tests/visual-baselines/darwin/`. They were reviewed with Playwright 1.56.1 / Chromium 141.0.7390.37 on macOS 26.7.3, at a 900 × 720 viewport and default scale. Use the same environment when comparing pixels. The GitHub browser job runs the semantic checks on Linux with `--ignore-snapshots`; it does not claim Linux/macOS pixels are interchangeable.
 
+Test viewer avatars without a second agent with `npm test -- --grep "Ticket lists mirror open ticket viewers"`. The packaged test supplies native viewer data and switches between Agent Home tabs, Views, and ticket search results. For the live check, leave a test ticket open in your Zendesk workspace and ask another authorized agent to open it. Return to a list containing that ticket and check the avatar, its name on hover or Tab, and removal after the other agent leaves.
+
 To test a specific ZIP, set `ZDH_TEST_PACKAGE` to its absolute path. `ZDH_TEST_BROWSER` optionally selects an already-installed test Chromium executable. Both still use the disposable profile. Old behavior was checked against the new assertions: native theme roots, literal control schemes, disabled text/background pairs and fixed-gray dividers fail before their fixes. The current package passes.
 
 ## Source boundaries

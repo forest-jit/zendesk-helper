@@ -75,7 +75,7 @@ Turn Helper **Off** to restore Zendesk’s native table row spacing.
 
 Zendesk shows who's viewing or editing a ticket in **Also here**. The panel uses the selected Helper theme colors. Zendesk supplies the avatars and activity. Availability depends on the Zendesk plan. [Zendesk's agent collision guide](https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision)
 
-In **Agent Home → Following**, hover over a viewer’s avatar or press **Tab** to focus it and see their name and activity. The ticket must already be open in your Zendesk workspace. The avatar disappears when Zendesk clears that viewer.
+In **Agent Home**, **Views**, and ticket search results, hover over a viewer’s avatar or press **Tab** to focus it and see their name and activity. The ticket must already be open in your Zendesk workspace. The avatar disappears when Zendesk clears that viewer.
 
 ## Themes and settings
 

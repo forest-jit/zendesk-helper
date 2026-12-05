@@ -7,6 +7,7 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 - If **Copy Markdown** is blocked, Local Review shows the error beside **Download Notion draft**.
 - Open **Setup guide** in Local Review when Ollama or a required model is missing.
 - Turning Helper Off restores Zendesk’s native table spacing.
+- See viewer avatars across Agent Home, Views, and ticket search results when Zendesk shows viewers for an open ticket.
 
 - Local Review can open redacted ticket evidence when Ollama is unavailable. Save a review record or confirm a short draft before copying or downloading it.
 - Apple Vision can read beyond the first three images. **Media not analyzed** lists images it could not read or reach within the review’s time limit.

@@ -1,4 +1,4 @@
-/* Following avatars fit under the native title, with a tooltip outside the card's clipping box. */
+/* Viewer avatars sit below the ticket subject. The tooltip stays outside the list's clipping area. */
 [data-zdh-following-viewers] {
   display: flex;
   flex-wrap: wrap;

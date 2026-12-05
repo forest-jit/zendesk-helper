@@ -9,6 +9,8 @@
 
 ## Resume work
 
+- **Viewer avatars v0.7.17 review candidate.** T102 covers Agent Home, Views, and ticket search results. Live checks with two authorized agents and fresh Store-install verification are pending. [Review scope and acceptance](../TASKS.md#inbox)
+
 - The development ZIP offers **Review evidence manually** in Local Review, even with Ollama stopped. Mac Vision OCR is optional. The Store payload stays the same. Staff setup, reviewer effort and private Notion import remain open under T92. [Local Review guide](DOCUMENTATION_HANDOFF.md)
 
 - Start from the latest `main`. Read the [workflow](WORKFLOW.md) and use [TASKS.md](../TASKS.md) for the queue and acceptance evidence. The [Store upload workflow](../.github/workflows/store-upload.yml) verified publisher access with [a read-only GitHub run](https://github.com/forest-jit/zendesk-helper/actions/runs/47542573487/attempts/2). The first live upload awaits authorization for a future tag.

@@ -2,6 +2,8 @@
 
 ## Current update
 
+For the viewer-list update, describe avatars across Agent Home, Views, and ticket search results. Keep the open-ticket limit and the display-only disclosure. Verify the tagged package before changing the listing.
+
 The December 5, 2026 handoff recorded **v0.7.15** on the public listing. A later signed-out check redirected to the Store home page. The publisher reported submitting this update after canceling the v0.7.13 review. The submitted package and listing copy are in the verified GitHub draft. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 
 Install v0.7.15 from the Store in a clean Chrome profile. Check **Following**, the native context panels, and optional Harvest setup. Record the result under T62 in [TASKS.md](TASKS.md).
