@@ -59,6 +59,7 @@ function statements(id, entries, empty) {
   }
 }
 function renderDraft(result) {
+  $('copy-error').textContent = '';
   const draft = result.draft;
   $('draft-preview').hidden = !draft;
   $('legacy-draft').hidden = !!draft;
@@ -175,6 +176,7 @@ function renderEvidence(result) {
 function invalidatePreview() {
   preview = null;
   current = null;
+  $('copy-error').textContent = '';
   $('draft-preview').hidden = true;
   $('legacy-draft').hidden = true;
   $('draft-actions').hidden = true;
@@ -409,6 +411,8 @@ async function updateHealth() {
     ready = false;
     $('health').textContent = error.message;
   }
+  $('setup-link').hidden = ready;
+  $('model-setup').hidden = ready;
   controls();
 }
 $('return-auto').addEventListener('click', () =>
@@ -437,10 +441,15 @@ $('json').addEventListener('click', () => {
   if (current) download(JSON.stringify(current, null, 2), 'processed.json', 'application/json');
 });
 $('copy').addEventListener('click', async () => {
+  const draft = current;
+  if (!draft) return;
+  $('copy-error').textContent = '';
   try {
-    if (current) await navigator.clipboard.writeText(current.markdown);
+    await navigator.clipboard.writeText(draft.markdown);
   } catch {
-    fail('Copy was blocked. Use Download Notion draft instead.');
+    if (current === draft) {
+      $('copy-error').textContent = 'Copy was blocked. Use Download Notion draft.';
+    }
   }
 });
 (async () => {

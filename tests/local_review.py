@@ -445,6 +445,29 @@ class LocalServerChecks(unittest.TestCase):
             self.request(path + "/confirm", {**content, "preview": preview["preview"]})
         self.assertEqual(error.exception.code, 404)
 
+    def test_assisted_ocr_processes_more_than_three_images_within_its_budget(self):
+        ticket = {
+            "comments": [{"body": "No DHCP lease was offered."}],
+            "media": [{"dataUrl": "data:image/png;base64,AAAA"} for _ in range(5)],
+        }
+        with (
+            patch.object(self.server, "ocr_binary", return_value=Path("/fake/read-image")),
+            patch.object(local_review, "run_local", return_value=b"DHCP lease not offered") as ocr,
+        ):
+            key = json.load(self.request("/api/jobs", {"mode": "manual", "ticket": ticket}))["id"]
+            evidence = self.wait_for_review(key)["evidence"]
+            self.assertEqual(evidence["imagesAnalyzed"], 5)
+            self.assertEqual(ocr.call_count, 5)
+            self.assertEqual(evidence["missingMedia"], [])
+
+            with patch.object(local_review, "OCR_BUDGET_SECONDS", 0):
+                key = json.load(self.request("/api/jobs", {"mode": "manual", "ticket": ticket}))["id"]
+                evidence = self.wait_for_review(key)["evidence"]
+            self.assertEqual(ocr.call_count, 5)
+            self.assertEqual(evidence["imagesSkippedByChoice"], 0)
+            self.assertEqual(len(evidence["missingMedia"]), 5)
+            self.assertTrue(all("time limit" in image["reason"] for image in evidence["missingMedia"]))
+
     def test_assisted_cancel_releases_preparation_and_allows_retry(self):
         ticket = {"comments": [{"body": "No DHCP lease was offered."}],
                   "media": [{"dataUrl": "data:image/png;base64,AAAA"}]}

@@ -1,14 +1,20 @@
-// Mirror the live native viewer list onto its matching Following card.
+// Mirror the live native viewer list onto matching ticket cards and rows.
 // The retained Zendesk workspace owns presence. The workspace-wide announcement can stay stale.
 (() => {
   'use strict';
 
-  const route = '/agent/home/follow';
+  const homeRoute = /^\/agent\/home(?:\/|$)/;
   const titleSelector = '[data-test-id="nah-tasks-item-title"]';
+  const homeTitles = '[data-test-id="nah-tasks-list"] ' + titleSelector;
+  const tableSubjects =
+    '[data-test-id="generic-table-body"] td[data-test-id="ticket-table-cells-subject"]';
+  const ticketLink = /^\/(?:agent\/)?tickets\/(\d+)\/?$/;
   const avatarSelector = '#agentCollisionViewerList [data-test-id="collision-avatar"]';
   const tooltipSelector = '[data-test-id="collision-tooltip"]';
   const markers = '[elementtiming^="ticket_workspace/"]';
+  const visibilityAttributes = ['hidden', 'aria-hidden', 'style'];
   const mounted = new Map();
+  const visibilityAncestors = new Set();
   const tooltip = document.createElement('span');
   tooltip.className = 'zdh-following-tooltip';
   tooltip.setAttribute('aria-hidden', 'true');
@@ -84,6 +90,9 @@
     });
     button.addEventListener('focus', () => show(button));
     button.addEventListener('blur', dismissIfOutside);
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+    });
     button.addEventListener('click', (event) => {
       event.stopPropagation();
       show(button);
@@ -111,7 +120,11 @@
       group = { element, avatars: new Map() };
       mounted.set(title, group);
     }
-    if (title.nextElementSibling !== group.element) title.after(group.element);
+    if (title.matches(titleSelector)) {
+      if (title.nextElementSibling !== group.element) title.after(group.element);
+    } else if (group.element.parentElement !== title) {
+      title.append(group.element);
+    }
 
     for (const [source, avatar] of group.avatars) {
       if (viewers.has(source)) continue;
@@ -149,10 +162,15 @@
   const observer = new MutationObserver((records) => {
     if (
       frame ||
-      !records.some(({ target }) => {
+      !records.some(({ target, attributeName }) => {
         const element = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
+        const affectsVisibility = visibilityAncestors.has(element);
+        if (visibilityAttributes.includes(attributeName)) return affectsVisibility;
         return (
-          element?.closest(avatarSelector + ', ' + tooltipSelector + ', ' + titleSelector) ||
+          (attributeName === 'class' && affectsVisibility) ||
+          element?.closest(
+            `${avatarSelector}, ${tooltipSelector}, ${titleSelector}, ${tableSubjects}`
+          ) ||
           element?.matches('.workspace, ' + markers)
         );
       })
@@ -168,11 +186,16 @@
     observer.disconnect();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    visibilityAncestors.clear();
     for (const [title, group] of mounted) remove(title, group);
   }
 
   function sync() {
-    if (location.pathname.replace(/\/$/, '') !== route) {
+    const selector = homeRoute.test(location.pathname)
+      ? `${homeTitles}, ${tableSubjects}`
+      : tableSubjects;
+    const titles = document.querySelectorAll(selector);
+    if (!titles.length) {
       clear();
       return;
     }
@@ -182,7 +205,15 @@
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ['aria-labelledby', 'id', 'src', 'href', 'elementtiming', 'class']
+      attributeFilter: [
+        'aria-labelledby',
+        'id',
+        'src',
+        'href',
+        'elementtiming',
+        'class',
+        ...visibilityAttributes
+      ]
     });
 
     const byTicket = new Map();
@@ -199,13 +230,18 @@
     }
 
     const visibleTitles = new Set();
-    for (const title of document.querySelectorAll(
-      '[data-test-id="nah-tasks-list"] ' + titleSelector
-    )) {
+    visibilityAncestors.clear();
+    for (const title of titles) {
       const link = title.querySelector('a[href]');
-      const id = link?.pathname.match(/^\/(?:agent\/)?tickets\/(\d+)\/?$/)?.[1];
+      const id = link?.pathname.match(ticketLink)?.[1];
       const viewers = link?.origin === location.origin && byTicket.get(id);
-      if (!viewers || title.closest('[hidden]')) continue;
+      if (!viewers) continue;
+      // Retained cards and rows can reappear when an ancestor changes in place.
+      for (let node = title; node && !visibilityAncestors.has(node); node = node.parentElement) {
+        visibilityAncestors.add(node);
+      }
+      if (!title.getClientRects().length || title.closest('[hidden], [aria-hidden="true"]'))
+        continue;
       visibleTitles.add(title);
       render(title, viewers);
     }

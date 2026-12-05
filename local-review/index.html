@@ -12,6 +12,7 @@
         <h1>Turn a ticket export into a review</h1>
         <p>Choose an exported ticket to create a short draft for Notion.</p>
         <p id="health" role="status">Checking Ollama…</p>
+        <p id="setup-link" hidden><a href="#model-setup">Setup guide</a></p>
       </header>
       <section aria-labelledby="choose-heading">
         <h2 id="choose-heading">Choose the export</h2>
@@ -105,6 +106,7 @@
           <button id="markdown">Download Notion draft</button>
           <button id="copy" class="secondary-button">Copy Markdown</button>
         </div>
+        <p id="copy-error" role="alert"></p>
         <details id="review-evidence">
           <summary>Review evidence</summary>
           <div id="automatic-evidence">
@@ -159,6 +161,18 @@
           <p id="coverage" class="secondary"></p>
           <button id="json" class="secondary-button">Download review data</button>
         </details>
+      </section>
+      <section id="model-setup" aria-labelledby="model-setup-heading" tabindex="-1" hidden>
+        <h2 id="model-setup-heading">Set up automatic summaries</h2>
+        <ol>
+          <li>Install and start <a href="https://ollama.com/download">Ollama for macOS</a>.</li>
+          <li>
+            Open Terminal and run <code>ollama pull mistral</code> and
+            <code>ollama pull qwen2.5vl:3b</code>.
+          </li>
+          <li>Refresh this page and look for <strong>Local models ready.</strong></li>
+        </ol>
+        <p>Use <strong>Review evidence manually</strong> while Ollama or a model is unavailable.</p>
       </section>
       <footer>
         <p>

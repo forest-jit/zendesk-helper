@@ -2,9 +2,13 @@
 
 ## Current update
 
+For the viewer-list update, describe avatars across Agent Home, Views, and ticket search results. Keep the open-ticket limit and the display-only disclosure. Verify the tagged package before changing the listing.
+
 The December 5, 2026 handoff recorded **v0.7.15** on the public listing. A later signed-out check redirected to the Store home page. The publisher reported submitting this update after canceling the v0.7.13 review. The submitted package and listing copy are in the verified GitHub draft. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 
-Install v0.7.15 from the Store in a clean Chrome profile. Check **Following**, the native context panels, and optional Harvest setup. Record the result under T62 in [TASKS.md](TASKS.md).
+Fresh v0.7.15 installs in Chrome and Dia passed context-panel, draft retention and export checks. Chrome also passed Harvest first-grant and Midnight styling. T62 records the remaining checks. [Task queue](TASKS.md)
+
+**Next candidate v0.7.18.** Local Store and development ZIPs passed package validation. Forest approved merging after the viewer behavior comparison and packaged checks. Store release preparation and submission are separate steps.
 
 Tag `v0.7.15` points to merge commit `c6e4f83127a8388a14e82f7344c192d21c664361`. The tagged build passed package validation and all 25 browser tests. Both ZIPs downloaded from the draft matched their SHA-256 checksums and the tagged source. The draft includes the matching Store listing copy. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47426928135)
 
@@ -108,7 +112,7 @@ Pushing a version tag runs the automated checks, validates matching manifest/pac
 
 | Version | Date | Change | Store status |
 | --- | --- | --- | --- |
-|0.7.15|2026-12-05|Viewer avatars on Following, themed Also here panel, and native context panels accessible with Helper On|Public listing checked. Fresh install pending.|
+|0.7.15|2026-12-05|Viewer avatars on Following, themed Also here panel, and native context panels accessible with Helper On|Published. Partial fresh-install verification recorded in T62.|
 |0.7.8|2026-11-12|Renamed to Jones IT Zendesk Helper across extension, policy, guide and listing artwork; same scope and permissions|Published, owner confirmed|
 |0.7.7|2026-11-11|Feature-based src layout, readable control styles, lint/resource/CI checks, migrated Harvest registration paths; no new permissions|Draft|
 |0.7.6|2026-11-11|Removed desktop column divider; source pushed to GitHub|Not submitted|

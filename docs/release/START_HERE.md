@@ -2,7 +2,7 @@
 
 The owner reported publication on November 12, 2026. [Install Jones IT Zendesk Helper](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf). The first Store package prepared here was v0.7.8.
 
-**Next update:** use the [v0.7.13 release packet](https://github.com/forest-jit/zendesk-helper/releases/tag/v0.7.13). The owner submits the Store update.
+Check the [Store readiness record](../../CHROMEWEBSTORE.md#current-update) for the published version and next candidate. The owner submits the Store update.
 
 ## Files to use
 
@@ -15,7 +15,7 @@ The owner reported publication on November 12, 2026. [Install Jones IT Zendesk H
 | Icons, screenshot provenance and image sizes | ASSETS.md |
 | Company GitHub / Pages setup | GITHUB_HOSTING.md |
 
-Use the matching Store ZIP and checksum from the version-tagged GitHub release for an update. The published Store version is 0.7.8. Upload v0.7.13 to the existing item. The separate development ZIP also includes local-processing instructions/tooling. Store artwork and policy pages are outside the extension ZIP. The runtime icon files are inside it. `docs/CODE_TOUR.md` is the reading guide for the source.
+Use the matching Store ZIP and checksum from the version-tagged GitHub release to update the existing item. The separate development ZIP includes Local Review. Store artwork and policy pages are outside the extension ZIP. The runtime icons ship with the extension.
 
 ## What remains outside this release packet
 
@@ -25,7 +25,7 @@ Use the matching Store ZIP and checksum from the version-tagged GitHub release f
 
 ## Later updates
 
-[Tagged GitHub releases](TAGGED_RELEASES.md) explains how a version tag runs checks and prepares ZIPs in a draft release. This stage needs no Google credentials; Web Store submission is not connected yet.
+[Tagged GitHub releases](TAGGED_RELEASES.md) explains how a version tag runs checks and prepares ZIPs in a GitHub draft. See the [Store upload pilot](STORE_UPLOAD_DESIGN.md#configure-the-pilot) for the separately authorized upload.
 
 Keep the same store item. Test the change, increase the version, build the ZIP and submit an update for review. Chrome distributes approved updates automatically on its own schedule. A Zendesk tab can retain old page code until refreshed; protect drafts first. Do not force-refresh working tickets. A move between different extension IDs does not promise settings/recovery migration.
 

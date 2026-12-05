@@ -114,6 +114,12 @@ footer {
   color: #8c321c;
   margin-top: 16px;
 }
+#copy-error {
+  color: #8c321c;
+}
+#copy-error:empty {
+  margin: 0;
+}
 ul {
   padding-left: 24px;
 }

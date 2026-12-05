@@ -23,6 +23,8 @@ Exports contain original ticket information, all rendered comments including hid
 3. Choose the raw JSON file. Leave **Read included images too** checked when images matter.
 4. Click **Create summary** when local models are ready. If Ollama is stopped or a summary fails, click **Review evidence manually**.
 
+If Ollama or a required model is missing, open **Setup guide** in the reviewer for installation steps.
+
 Closing the browser tab does not cancel processing. Refreshing the same tab reconnects to its job during that browser session. Restarting the local server loses its in-memory job list; completed files remain on disk.
 
 The reviewer listens on `127.0.0.1` only and talks to downloaded Ollama models. It keeps the chosen raw input in memory rather than saving a second raw copy. Results are saved under:
@@ -36,7 +38,7 @@ Each review has its own folder containing `notion-draft.md` and `processed.json`
 ### Review evidence manually
 
 1. Open **Find supporting excerpts** to search the redacted messages. For a documented fix, copy an exact excerpt for the recorded action and another for the reported result. Both can come from the same message. Choose **Unresolved** for an open check, a limited workaround or an unclear outcome.
-2. If screenshots matter, check the originals through the Zendesk ticket link. Apple Vision can show unverified text from up to three included images on a Mac with configured Swift tools. Review the messages when OCR is unavailable or images could not be read. No tools or models are installed by this option.
+2. If screenshots matter, check the originals through the Zendesk ticket link. Apple Vision can show unverified text from embedded images on a Mac with configured Swift tools. After setup, it spends up to 20 seconds reading images per review. Open **Media not analyzed** for anything it could not read or reach in time.
 3. Click **Save review record** to keep evidence and notes locally without making a Notion draft. To export a draft, write a title and up to 120 words, select supporting evidence, and click **Preview draft**. Check that the wording follows from the evidence. Click **Confirm fix draft** or **Confirm unresolved draft** to enable copy and download. Changes require a fresh preview and confirmation.
 4. Use **Cancel manual review** while evidence is being prepared. **Back to automatic** leaves the file selected and closes the editor. Past saves stay in their review folders. A page refresh can reconnect to prepared evidence, but clears unsaved editor text.
 
@@ -56,7 +58,7 @@ Known identities and common contact patterns are scrubbed before and after text 
 
 ## 4. Add only the reviewed draft to Notion
 
-Choose **Download Notion draft** or **Copy Markdown**. Check for an existing article, then paste or import the Markdown into your intended page. Edit the advice and remove any remaining personal information before sharing. Verify that the linked Zendesk ticket ID opens the right ticket. Paste and import are still pending verification in a private Notion test page.
+Choose **Download Notion draft** or **Copy Markdown**. If the browser blocks copying, use the download button next to the error. Check for an existing article, then paste or import the Markdown into your intended page. Edit the advice and remove any remaining personal information before sharing. Verify that the linked Zendesk ticket ID opens the right ticket. Paste and import are still pending verification in a private Notion test page.
 
 A fictional example:
 

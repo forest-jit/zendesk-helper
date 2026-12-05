@@ -13,7 +13,7 @@ The helper reads the ticket details needed for its features: titles and ticket n
 
 The helper handles unsent public replies and internal notes, including their formatting. It uses local draft copies to protect field saves, recover interrupted operations and carry text between reply modes.
 
-In Agent Home → Following, the helper displays viewer names, avatars, and activity from Zendesk’s native viewer panel for tickets already open in your workspace. It matches the card by ticket number and keeps no viewer history.
+In Agent Home and ticket tables, the helper displays viewer names, avatars, and activity from Zendesk’s native viewer panel for tickets already open in your workspace. It matches the card by ticket number and keeps no viewer history.
 
 It reads the current agent-page URL to identify the ticket and direct your actions. It does not collect your general browsing history or independently track agents across tabs.
 
