@@ -4,7 +4,7 @@
 
 ## In progress
 
-- [ ] **T91 — Shorten the Notion draft.** Produce a concise, reusable knowledge-base note with the Zendesk ticket ID linked as its source. Keep supporting excerpts and uncertainty available during review, including when the record has no confirmed fix. Copy and download must agree on the draft and source link. Keep the Notion paste or import check open until observed. Review and CI are tracked in [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18).
+- [ ] **T97 — Keep keyboard focus in the ticket image preview.** Tab and Shift+Tab stay within the open preview. Escape returns focus to the thumbnail. Check Off cleanup and keyboard use at 1100×850 and 125% zoom. Regression: both tab directions keep keyboard focus inside the open preview. Escape and Close return focus to the invoking image. Verify no background ticket action.
 
 ## Next — needs another person
 
@@ -20,17 +20,13 @@
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
 
-- [ ] **T92 — Speed up local screenshot processing.** Benchmark the current pipeline, Apple Vision OCR, and small local vision models on a 24 GB M4 Pro. Ship the fastest configuration that preserves supported technical facts, including screenshots that contain the only useful evidence.
-
 - [ ] **T93 — Start local summary review from Zendesk.** From the active ticket, start a private review in one action after setup. Preserve raw export and the existing Solved save flow. Cover missing setup, cancellation, and interrupted handoff.
 
-- [ ] **T94 — Shorten browser testing feedback.** Measure packaged Chromium and live Chrome separately. Improve the slowest repeatable steps while preserving the packaged suite, screenshot checks, and live acceptance. Five synthetic runs per suite traced the cost to a missing composer editor in three width cases. A fixture-only experiment reduced the median behavior suite from 18.71 to 9.75 seconds and the visual suite from 19.37 to 10.52 seconds. Keep every assertion and verify that the native mode switch succeeds. Live Chrome timing remains open.
+- [ ] **T94 — Shorten browser testing feedback.** Measure packaged Chromium and live Chrome separately. Improve the slowest repeatable steps while preserving the packaged suite, screenshot checks, and live acceptance. Five synthetic runs per suite traced the cost to a missing composer editor in three width cases. A fixture-only experiment reduced the median behavior suite from 18.71 to 9.75 seconds and the visual suite from 19.37 to 10.52 seconds. Keep every assertion and verify that the native mode switch succeeds. Live Chrome timing remains open. [PR #20](https://github.com/forest-jit/zendesk-helper/pull/20) merged the fixture fix. Both PR CI jobs passed.
 
 - [ ] **T95 — Keep Following cards compact with viewer avatars.** Check long subjects, names, and previews, sparse and crowded cards, keyboard access, and native updates. Viewers stay discoverable without obscuring ticket text or adding extra rows on crowded cards. The bounded row added 36 CSS px with viewers and 0 without across 180 synthetic comparisons of two layouts. Crowded inline metadata gained a line. Live inventory found only one card per available Following tab. Representative live geometry remains open.
 
 - [ ] **T96 — Audit spacing and visual fit across Helper features.** Run the Impeccable audit against the package and authorized live samples. Record reproducible crowding, clipped controls, and accessibility issues. Queue each confirmed behavior change in its own item. The synthetic audit is complete. T97–T101 track follow-up changes. Signed-in layout, native controls and T86 pointer hover remain open.
-
-- [ ] **T97 — Keep keyboard focus in the ticket image preview.** Tab and Shift+Tab stay within the open preview. Escape returns focus to the thumbnail. Check Off cleanup and keyboard use at 1100×850 and 125% zoom.
 
 - [ ] **T98 — Restore native View row spacing with Helper Off.** Match the native row height and padding on the same View after turning Helper Off. Verify the row sizing on a signed-in View and keep auto-refresh working.
 
@@ -43,6 +39,16 @@
 Add a line: `- [ ] Short request — what should be different when it works.`
 
 ## Later — external rollout
+
+- [ ] **T92 — Speed up local screenshot processing.** Benchmark the current pipeline, Apple Vision OCR, and small local vision models on a 24 GB M4 Pro. Ship the fastest configuration that preserves supported technical facts, including screenshots that contain the only useful evidence. Use the locked T91 draft contract and synthetic cases. Run one workload at a time and record quality, elapsed time and memory before choosing a model. Three pinned models are staged. Inference waits for normal idle memory pressure on the Mac. The 20-minute watch logged 81 warning samples before any model load. Resume after five consecutive normal idle readings.
+  - [x] Freeze the synthetic corpus and scoring. Keep the six T91 cases fixed, record expected results, and reserve the holdout cases for evaluation.
+  - [ ] Verify the local test setup. Record the installed runtime, backend, model and projector digests, quantization, context and cloud-disabled loopback configuration. Capture offline smoke evidence.
+  - [ ] Measure the existing Mistral and Qwen2.5-VL 3B pipeline, then Apple Vision OCR with Qwen3.5 4B and conditional 4B vision. Save cold and warm timings, stage costs, edits and memory for each arm.
+  - [ ] Compare Qwen3.5 9B and Gemma 4 12B on the same difficult screenshots and ordinary controls. Use the pinned Gemma 4 E4B fallback if 12B fails the runtime or memory preflight. Test an MLX variant or Inkling 2 Mini only when the results identify a concrete gap, and record why each was tested or excluded.
+  - [ ] Select the candidate. Record material fact and exact-label recovery, unsupported claims, seeded data exposure, median and p95 latency, memory pressure and swap. Use the target of at least 90% material-fact recovery, zero invented resolutions or leaks, warm p95 within 15 seconds for ordinary text and 45 seconds for up to three images, and no sustained memory pressure or over 512 MiB swap growth. Note misses and keep the passing fallback.
+  - [ ] Implement and verify the selected path. Check offline operation, cancellation, retry, missing model, image timeout and text-only fallback. Run deterministic regressions and a smoke test on a second target-class Mac or staff setup. Link the final PR and scores.
+
+- [ ] **T91 — Verify the short Notion draft with a local model and Notion.** [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18) merged at `3c6693e`. Six fictional cases matched across preview, clipboard and download. All 25 packaged tests and macOS visual comparisons passed. Verify actual model output during T92 and check that the linked ticket ID survives paste or import on an authorized private Notion page.
 
 - [ ] **T90 — Automate Chrome Web Store package uploads.** [PR #16](https://github.com/forest-jit/zendesk-helper/pull/16) merged after source and packaged browser checks passed. Google Cloud federation is configured for the Store workflow on `main`, and the dashboard confirms the service account is linked. The [read-only check](https://github.com/forest-jit/zendesk-helper/actions/runs/47542573487/attempts/2) succeeded at `8dda7ec` after IAM propagation. GitHub skipped the upload step. Live acceptance still requires Forest to authorize a future tag and verify the exact draft with **Submit for review** available. Apply the standing description at that update. [Pilot setup](docs/release/STORE_UPLOAD_DESIGN.md#configure-the-pilot)
 
