@@ -9,15 +9,23 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 import local_review
 import process_ticket
 
+FIXTURES = Path(__file__).with_name("fixtures") / "local-review-eval.json"
+
 
 def sample_summary():
     return {
         "title": "A connection problem",
+        "draftNote": {
+            "text": "A restart did not restore the connection.",
+            "sources": ["C1"],
+            "evidence": "A restart did not help.",
+        },
         "summary": "A connection failed.",
         "conclusion": "No successful fix is recorded.",
         "resolutionStatus": "not_recorded",
@@ -30,7 +38,6 @@ def sample_summary():
         ],
         "verification": [],
         "conclusionSources": [],
-        "knowledge": [],
         "openQuestions": ["Was the certificate checked?"],
     }
 
@@ -76,16 +83,28 @@ class SummaryChecks(unittest.TestCase):
         checked = process_ticket.validate_summary(summary, refs, str)
         self.assertEqual(checked["actions"][0]["sources"], ["C2"])
         self.assertTrue(checked["actions"][0]["referenceCorrectedByExcerpt"])
+        self.assertEqual(checked["draftNote"]["sources"], ["C2"])
+        self.assertTrue(checked["draftNote"]["referenceCorrectedByExcerpt"])
+
+    def test_draft_guidance_needs_a_literal_excerpt(self):
+        summary = sample_summary()
+        summary["draftNote"]["evidence"] = "The connection was restored."
+        with self.assertRaisesRegex(ValueError, "excerpt does not match"):
+            process_ticket.validate_summary(
+                summary, [{"id": "C1", "text": "A restart did not help."}], str
+            )
 
     def test_future_followup_is_not_presented_as_verification(self):
         summary = sample_summary()
         summary["verification"] = [
             {
-                "text": "The requester will follow up tomorrow.",
+                "text": "The requester confirmed access.",
                 "sources": ["C1"],
                 "evidence": "The requester will follow up tomorrow.",
             }
         ]
+        summary["resolutionStatus"] = "partial"
+        summary["conclusionSources"] = ["C1"]
         refs = [
             {
                 "id": "C1",
@@ -95,15 +114,106 @@ class SummaryChecks(unittest.TestCase):
         checked = process_ticket.validate_summary(summary, refs, str)
         self.assertEqual(checked["verification"], [])
         self.assertIn("pending work", checked["reviewNotes"][0])
+        self.assertEqual(checked["resolutionStatus"], "partial")
+        draft = process_ticket.build_draft(checked, {})
+        self.assertNotIn("confirmed access", draft["body"])
 
-    def test_not_a_procedure_is_a_valid_useful_result(self):
+    def test_a_reported_result_without_a_recorded_action_is_not_a_fix(self):
+        summary = sample_summary()
+        summary["resolutionStatus"] = "documented"
+        summary["actions"] = []
+        summary["verification"] = [
+            {
+                "text": "Access was restored after reconnecting.",
+                "sources": ["C2"],
+                "evidence": "The connection works again.",
+            }
+        ]
+        summary["conclusionSources"] = ["C2"]
+        with self.assertRaisesRegex(ValueError, "model claimed a fix"):
+            process_ticket.validate_summary(
+                summary,
+                [
+                    {"id": "C1", "text": "A restart did not help."},
+                    {"id": "C2", "text": "The connection works again."},
+                ],
+                str,
+            )
+
+    def test_closure_for_no_reply_cannot_verify_a_fix(self):
+        closure = "Closing the ticket after no reply from the requester."
+        summary = sample_summary()
+        summary["resolutionStatus"] = "documented"
+        summary["conclusionSources"] = ["C2"]
+        summary["verification"] = [
+            {"text": "Access was restored.", "sources": ["C2"], "evidence": closure}
+        ]
+        with self.assertRaisesRegex(ValueError, "model claimed a fix"):
+            process_ticket.validate_summary(
+                summary,
+                [
+                    {"id": "C1", "text": "A restart did not help."},
+                    {"id": "C2", "text": closure},
+                ],
+                str,
+            )
+
+    def test_draft_rendering_keeps_prose_plain_and_removes_citations(self):
+        summary = sample_summary()
+        summary["draftNote"]["text"] = "Check *one* setting. [C1] (C2, C3)\n# Follow up."
         summary = process_ticket.validate_summary(
-            sample_summary(), [{"id": "C1", "text": "A restart did not help."}], str
+            summary, [{"id": "C1", "text": "A restart did not help."}], str
         )
-        markdown = process_ticket.review_markdown(summary, [], [])
-        self.assertIn("## Conclusion", markdown)
-        self.assertIn("No reusable procedure was established", markdown)
-        self.assertIn("C1", markdown)
+        draft = process_ticket.build_draft(summary, {})
+        self.assertEqual(draft["body"], "Check *one* setting. # Follow up.")
+        self.assertEqual(
+            process_ticket.review_markdown(draft),
+            "# A connection problem\n\nCheck \\*one\\* setting. \\# Follow up.\n",
+        )
+
+    def test_draft_word_limit_keeps_long_procedures_intact_or_asks_for_retry(self):
+        summary = sample_summary()
+        summary["draftNote"]["text"] = "word " * 120
+        self.assertEqual(len(process_ticket.build_draft(summary, {})["body"].split()), 120)
+        summary["draftNote"]["text"] += "limit"
+        with self.assertRaisesRegex(ValueError, "exceeded 120 words"):
+            process_ticket.build_draft(summary, {})
+
+    def test_synthetic_cases_render_a_short_note_with_separate_evidence(self):
+        for case in json.loads(FIXTURES.read_text())["cases"]:
+            with self.subTest(case=case["id"]), tempfile.TemporaryDirectory() as folder:
+                expected = case["expected"]
+                out = Path(folder)
+                with patch.object(process_ticket, "check_models"), patch.object(
+                    process_ticket, "generate", return_value=json.dumps(case["modelResponse"])
+                ):
+                    result = process_ticket.process(
+                        case["ticket"], out, "mistral:latest", "qwen2.5vl:3b"
+                    )
+                draft = result["draft"]
+                markdown = (out / "notion-draft.md").read_text()
+                self.assertEqual(result["schemaVersion"], 3)
+                self.assertEqual(json.loads((out / "processed.json").read_text()), result)
+                self.assertEqual(result["summary"]["resolutionStatus"], expected["resolutionStatus"])
+                self.assertEqual(draft["body"], expected["body"])
+                self.assertEqual(draft["title"], expected["title"])
+                self.assertEqual(result["markdown"], markdown)
+                lines = ["# " + expected["title"], "", expected["body"]]
+                if expected["source"]:
+                    self.assertIsNone(draft["sourceIssue"])
+                    self.assertEqual(draft["source"]["url"], expected["source"])
+                    label = expected["source"].rsplit("/", 1)[1]
+                    lines += ["", f"Source: [Zendesk #{label}]({expected['source']})"]
+                else:
+                    self.assertIsNone(draft["source"])
+                    self.assertTrue(draft["sourceIssue"])
+                self.assertEqual(markdown, "\n".join(lines) + "\n")
+                for unwanted in expected["mustOmit"]:
+                    self.assertNotIn(unwanted.casefold(), markdown.casefold())
+                self.assertTrue(result["summary"]["draftNote"]["evidence"])
+                self.assertTrue(result["sourceReferences"])
+                self.assertEqual(len(result["missingMedia"]), len(case["ticket"].get("media", [])))
+                self.assertNotIn("prairie@example.test", json.dumps(result))
 
 
 class LocalServerChecks(unittest.TestCase):
@@ -171,13 +281,7 @@ class LocalServerChecks(unittest.TestCase):
             self.request("/api/jobs", {"ticket": {"comments": [{"body": "Another"}]}})
         self.assertEqual(error.exception.code, 409)
         self.release.set()
-        deadline = time.monotonic() + 3
-        job = None
-        while time.monotonic() < deadline:
-            job = json.load(self.request("/api/jobs/" + key))
-            if job["state"] == "ready":
-                break
-            time.sleep(0.01)
+        job = self.wait_for_review(key)
         self.assertEqual(job["state"], "ready")
         self.assertEqual(
             self.request("/api/jobs/" + key + "/notion-draft.md").read(),
@@ -186,6 +290,50 @@ class LocalServerChecks(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError):
             self.request("/api/jobs/" + key + "/other-file")
         self.assertNotIn("ticket", job)
+
+    def wait_for_review(self, key):
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline:
+            job = json.load(self.request("/api/jobs/" + key))
+            if job["state"] != "running":
+                return job
+            time.sleep(0.01)
+        self.fail("The review did not finish.")
+
+    def test_contradictory_draft_is_never_exposed_for_copy_or_download(self):
+        closure = "Ticket closed for inactivity because we received no response."
+        model = sample_summary()
+        model.update(
+            title="Microsoft apps inaccessible",
+            draftNote={
+                "text": "Reassign the license to restore access. Access was restored.",
+                "sources": ["C1"],
+                "evidence": closure,
+            },
+            resolutionStatus="documented",
+            actions=[],
+            verification=[
+                {"text": "Access was restored.", "sources": ["C1"], "evidence": closure}
+            ],
+            conclusionSources=["C1"],
+        )
+        self.server.processor = process_ticket.process
+        with patch.object(process_ticket, "check_models"), patch.object(
+            process_ticket, "generate", return_value=json.dumps(model)
+        ):
+            response = json.load(
+                self.request("/api/jobs", {"ticket": {"comments": [{"body": closure}]}})
+            )
+            key = response["id"]
+            job = self.wait_for_review(key)
+        self.assertEqual(job["state"], "error")
+        self.assertIn("recorded action and reported result", job["error"])
+        self.assertIn("Create summary", job["error"])
+        self.assertNotIn("result", job)
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request("/api/jobs/" + key + "/notion-draft.md")
+        self.assertEqual(error.exception.code, 404)
+        self.assertEqual(list((Path(self.folder.name) / key).iterdir()), [])
 
 
 if __name__ == "__main__":

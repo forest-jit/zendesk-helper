@@ -45,10 +45,38 @@ function statements(id, entries, empty) {
     $(id).append(li);
   }
 }
+function renderDraft(result) {
+  const draft = result.draft;
+  $('draft-preview').hidden = !draft;
+  $('legacy-draft').hidden = !!draft;
+  if (!draft) {
+    $('legacy-draft').textContent = result.markdown;
+    return;
+  }
+  $('draft-title').textContent = draft.title;
+  $('draft-body').textContent = draft.body;
+  $('draft-source').hidden = !draft.source;
+  $('source-issue').hidden = !!draft.source;
+  const link = $('source-link');
+  if (draft.source) {
+    link.href = draft.source.url;
+    link.textContent = 'Zendesk #' + draft.source.ticketId;
+  } else {
+    link.removeAttribute('href');
+    link.textContent = '';
+    $('source-issue').textContent = 'Source unavailable. ' + draft.sourceIssue;
+  }
+}
 function render(result) {
   current = result;
   const s = result.summary;
-  $('result-title').textContent = s.title;
+  renderDraft(result);
+  for (const details of $('review').querySelectorAll('details')) details.open = false;
+  $('draft-evidence').hidden = !s.draftNote;
+  if (s.draftNote) {
+    $('draft-reference').textContent = s.draftNote.sources.join(', ');
+    $('draft-excerpt').textContent = s.draftNote.evidence;
+  }
   $('summary').textContent = s.summary;
   $('conclusion').textContent =
     s.conclusion + (s.conclusionSources.length ? ' (' + s.conclusionSources.join(', ') + ')' : '');
@@ -58,14 +86,9 @@ function render(result) {
   statements('verification', s.verification, 'No explicit verification was recorded.');
   list('review-notes', s.reviewNotes || []);
   $('review-checks').hidden = !s.reviewNotes?.length;
+  $('legacy-knowledge').hidden = !s.knowledge?.length;
   $('knowledge').replaceChildren();
-  if (!s.knowledge.length) {
-    const p = document.createElement('p');
-    p.textContent =
-      'No reusable procedure was established. The summary may still be useful as case context.';
-    $('knowledge').append(p);
-  }
-  for (const item of s.knowledge) {
+  for (const item of s.knowledge || []) {
     const h = document.createElement('h4'),
       p = document.createElement('p'),
       source = document.createElement('p');
@@ -77,12 +100,8 @@ function render(result) {
     quote.textContent = item.evidence;
     $('knowledge').append(h, p, source, quote);
   }
-  list(
-    'questions',
-    s.openQuestions.length
-      ? s.openQuestions
-      : ['No further questions were identified by the model. Check against the source.']
-  );
+  $('open-questions').hidden = !s.openQuestions.length;
+  list('questions', s.openQuestions);
   $('message-evidence').replaceChildren();
   for (const item of result.sourceReferences) {
     const h = document.createElement('h4'),
@@ -99,6 +118,11 @@ function render(result) {
     $('image-notes').append(p);
   }
   $('images').hidden = !result.imageObservations.length;
+  $('missing-images').hidden = !result.missingMedia.length;
+  list(
+    'missing-media',
+    result.missingMedia.map((item) => (item.id ? item.id + ': ' : '') + item.reason)
+  );
   $('coverage').textContent =
     result.sourceCommentCount +
     ' messages; ' +
@@ -107,7 +131,7 @@ function render(result) {
     result.missingMedia.length +
     ' unavailable; ' +
     result.imagesSkippedByChoice +
-    ' skipped by choice. C1 means the first exported message, C2 the second, and so on.';
+    ' skipped by choice.';
   $('review').hidden = false;
 }
 async function poll(id) {
