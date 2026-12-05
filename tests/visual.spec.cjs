@@ -472,6 +472,14 @@ test('Ticket lists mirror open ticket viewers and update hover and focus live', 
   await expect(rowViewers).toHaveCount(0);
   await table.evaluate((element) => element.classList.remove('closed-list'));
   await expect(rowViewers).toBeVisible();
+  await table.evaluate((element) => {
+    element.style.display = 'none';
+  });
+  await expect(rowViewers).toHaveCount(0);
+  await table.evaluate((element) => {
+    element.style.removeProperty('display');
+  });
+  await expect(rowViewers).toBeVisible();
   await expect(page.locator('#view-other').getByRole('group')).toHaveCount(0);
   await page.getByRole('link', { name: 'Matching view ticket' }).focus();
   await page.keyboard.press('Tab');
