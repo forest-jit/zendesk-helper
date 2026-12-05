@@ -8,7 +8,7 @@
 
 - [ ] **T102 — Show ticket viewers across Zendesk lists.** The packaged regression failed on the original v0.7.18 ZIP and passed on the candidate. A matching list can hide and reappear through inline styles without losing the viewer badge. In signed-in Chrome, verify hover, Tab, spacing and removal with a second authorized agent. Include CC when populated. Repeat on a fresh Store install after publication. [Candidate](https://github.com/forest-jit/zendesk-helper/pull/28)
 
-- [ ] **T61 — First Harvest grant in Arc/Chrome.** v0.7.11 starts optional permission approval from the authorized Settings click (the earlier popup path remains guarded) in the background, then saves/registers after approval even if the popup closes. New consent/closed-popup/denial/sender regressions, aggregate checks, formatting and packaged browser tests pass. Before release, test a fresh real permission prompt in Arc and Chrome, including cancellation, popup closure, reopening and permission removal. Existing Store access is already granted; do not claim the new path has had a live first-grant check.
+- [ ] **T61 — First Harvest grant in Arc/Chrome.** v0.7.11 starts optional permission approval from the authorized Settings click (the earlier popup path remains guarded) in the background, then saves/registers after approval even if the popup closes. Consent, closed-popup, denial and sender regressions pass. The fresh v0.7.18 unpacked Chrome candidate had no Harvest access. Check the real prompt in Arc and Chrome, including cancellation, popup closure, reopening and permission removal.
 
 - [ ] **T55 — Reporting rollout and store notes.** Shared Internal Tools page now uses a prominent Submit a ticket button that creates and opens a freeform card. New ticket template is default for all views, with Zendesk Helper/New defaults and optional behavior/screenshot prompts; seven unwanted tracking properties removed; behavior and screenshots go in the ticket body. Browser create/open and defaults passed; clearly labeled example card retained. Original form stays closed and is superseded. Internal Tools remains org view-only; database now allows view/create plus Created by → Can edit. Test creation, creator attribution, own-card editing and screenshot upload from a coworker account before rollout. Store update notes are generated, not saved/published in the dashboard.
 
@@ -28,10 +28,6 @@
 
 - [ ] **T96 — Audit spacing and visual fit across Helper features.** Run the Impeccable audit against the package and authorized live samples. Record reproducible crowding, clipped controls, and accessibility issues. Queue each confirmed behavior change in its own item. The synthetic audit is complete. T97–T101 track follow-up changes. Signed-in layout, native controls and T86 pointer hover remain open.
 
-- [ ] **T98 — Restore native View row spacing with Helper Off.** Implemented in v0.7.18. The packaged View preserved Helper On padding and auto-refresh controls, then restored native header and row padding on Off. Repeat on a signed-in unpacked candidate.
-
-- [ ] **T101 — Reduce repeated layout on received-image resize.** Signed-in Chrome v0.7.15 recorded 37 layout passes on one image-heavy ticket resize. v0.7.18 batches image measurements. The same packaged 24-image fixture dropped from 51 to 3 layout passes on each of six resizes. Preview eligibility still follows authored height and clears on Off. Repeat the signed-in resize on the unpacked candidate.
-
 - [ ] **T103 — Polish the Ticket updated banner.** An uncommitted styling draft is preserved in the original worktree. Check the actual notice in light and dark themes and at narrow width. Verify contrast, Show more, Close and native behavior with Helper Off.
 
 Add a line: `- [ ] Short request — what should be different when it works.`
@@ -43,10 +39,11 @@ Add a line: `- [ ] Short request — what should be different when it works.`
   - [x] Verify the development package with Ollama off, OCR available and unavailable, cancellation, retry, review-only export, confirmed copy and download, and automatic compatibility.
   - [x] Verify the launcher on a fresh ZIP and an occupied port. [PR #26](https://github.com/forest-jit/zendesk-helper/pull/26) fixed the crash and the rebuilt launcher picked a free loopback port. A synthetic review saved and downloaded Markdown.
   - [x] Run the v0.7.18 development package on a real ticket. Chrome exported 19 messages and 24 image entries, 22 embedded. With Ollama stopped, Apple Vision read 21 and flagged 3. Confirmed and read back the linked Markdown and its local evidence record. A synthetic draft kept the source link in a private Notion Markdown round trip.
+  - [x] Open the synthetic Markdown output in Notion Desktop. Its read-only preview rendered the heading and the clickable Zendesk source link.
   - [ ] Verify private Notion desktop file import. The desktop file picker was inaccessible during automation.
   - [ ] Repeat onboarding and review with a staff member. Broader model selection stays deferred until a candidate can improve delivered facts within the measured resource limits.
 
-- [ ] **T97 — Verify image-preview focus in signed-in Chrome and the published build.** [PR #22](https://github.com/forest-jit/zendesk-helper/pull/22) merged for v0.7.16. The keyboard regression failed on v0.7.15 and passed on v0.7.16. All 25 packaged cases and macOS visual comparisons passed. Verify both tab directions, focus return and Off cleanup at desktop and 1100×850 with 125% zoom on a signed-in candidate. Check a fresh Store installation after publication.
+- [ ] **T97 — Verify image-preview focus in the published build.** Unpacked v0.7.18 passed in signed-in Chrome at desktop width and in an emulated 1100×850 window at 125% browser zoom. Enter opened the preview, Tab and Shift+Tab stayed on Close image preview, Escape returned focus to the image, and Helper Off cleared the open dialog. The next Store-install check follows publication. [Original focus fix](https://github.com/forest-jit/zendesk-helper/pull/22)
 
 - [ ] **T91 — Verify the short Notion draft with a local model and Notion.** [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18) merged the short draft. Six fictional cases matched across preview, clipboard and download. A private synthetic Markdown draft in Notion retained the linked ticket ID when read back. A real assisted review also retained its source link. Automatic output still needs a local model quality check.
 
@@ -59,6 +56,10 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T98 — Restore native View row spacing with Helper Off.** Signed-in Chrome with unpacked v0.7.18. The same View row went from 32.5 px native to 44.5 px with Helper On and back to 32.5 px after Off. Header and cell padding returned to the exact native values. Chrome observed the idle refresh acknowledgement, and the native Refresh button stayed available with Helper Off.
+
+- [x] **T101 — Reduce repeated layout on received-image resize.** The same packaged 24-image fixture dropped from 51 to 3 layout passes on each of six resizes. Signed-in Chrome with unpacked v0.7.18 recorded 28–32 layout passes on an image-heavy ticket. Preview controls changed from 15 to 8 at the narrower width and returned to 15 at desktop width. Helper Off cleared the preview controls. The earlier single v0.7.15 live sample used a different set of rendered images.
 
 - [x] **T99 — Show clipboard errors beside Copy Markdown.** v0.7.18 development ZIP. Chromium rejected clipboard writes at 900 px and 320 px. The error appeared beside Download Notion draft with focus retained, Markdown downloaded with its source link, and editing cleared the error.
 
