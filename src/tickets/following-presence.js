@@ -12,6 +12,7 @@
   const avatarSelector = '#agentCollisionViewerList [data-test-id="collision-avatar"]';
   const tooltipSelector = '[data-test-id="collision-tooltip"]';
   const markers = '[elementtiming^="ticket_workspace/"]';
+  const visibilityAttributes = ['hidden', 'aria-hidden', 'style'];
   const mounted = new Map();
   const visibilityAncestors = new Set();
   const tooltip = document.createElement('span');
@@ -164,7 +165,7 @@
       !records.some(({ target, attributeName }) => {
         const element = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
         const affectsVisibility = visibilityAncestors.has(element);
-        if (attributeName === 'hidden' || attributeName === 'aria-hidden') return affectsVisibility;
+        if (visibilityAttributes.includes(attributeName)) return affectsVisibility;
         return (
           (attributeName === 'class' && affectsVisibility) ||
           element?.closest(
@@ -211,8 +212,7 @@
         'href',
         'elementtiming',
         'class',
-        'hidden',
-        'aria-hidden'
+        ...visibilityAttributes
       ]
     });
 
