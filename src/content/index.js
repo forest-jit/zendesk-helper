@@ -1318,29 +1318,29 @@
   const imageBindings = new Map();
   let imageMeasurements = new WeakMap();
   const imageHeightLimit = 320;
-  function inlineImageHeight(image) {
-    const body = image.closest('[data-test-id="omni-log-message-content"]');
-    const key = [
-      image.currentSrc || image.getAttribute('src'),
-      image.naturalWidth,
-      image.naturalHeight,
-      body?.clientWidth || image.parentElement?.clientWidth || 0,
-      image.getAttribute('width'),
-      image.getAttribute('height'),
-      image.getAttribute('style'),
-      image.className,
-      globalThis.innerWidth || 0
-    ].join('|');
-    const previous = imageMeasurements.get(image);
-    if (previous?.key === key) return previous.height;
-    // Measure the authored inline size, not our existing 84×56 thumbnail.
-    // Cache it until source, layout width or authored sizing changes.
-    const marked = image.dataset.zdhMessageImage === 'true';
-    if (marked) delete image.dataset.zdhMessageImage;
-    const height = image.getBoundingClientRect().height;
-    if (marked) image.dataset.zdhMessageImage = 'true';
-    imageMeasurements.set(image, { key, height });
-    return height;
+  function measureInlineImages(images) {
+    const changed = [];
+    for (const image of images) {
+      const body = image.closest('[data-test-id="omni-log-message-content"]');
+      const key = [
+        image.currentSrc || image.getAttribute('src'),
+        image.naturalWidth,
+        image.naturalHeight,
+        body?.clientWidth || image.parentElement?.clientWidth || 0,
+        image.getAttribute('width'),
+        image.getAttribute('height'),
+        image.getAttribute('style'),
+        image.className,
+        globalThis.innerWidth || 0
+      ].join('|');
+      if (imageMeasurements.get(image)?.key !== key)
+        changed.push({ image, key, marked: image.dataset.zdhMessageImage === 'true' });
+    }
+    // Measure the authored sizes together so each thumbnail does not force its own layout.
+    for (const { image, marked } of changed) if (marked) delete image.dataset.zdhMessageImage;
+    for (const { image, key } of changed)
+      imageMeasurements.set(image, { key, height: image.getBoundingClientRect().height });
+    for (const { image, marked } of changed) if (marked) image.dataset.zdhMessageImage = 'true';
   }
   function clearImageBindings() {
     for (const record of imageBindings.values()) record.restore();
@@ -1353,6 +1353,7 @@
         record.restore();
         imageBindings.delete(image);
       }
+    const visibleImages = [];
     for (const image of log.querySelectorAll(
       'article img,.message img,[data-zdh-conversation-entry] img'
     )) {
@@ -1367,8 +1368,11 @@
         continue;
       }
       // Hidden history is checked when opened; unloaded images are checked on load.
-      if (!image.getClientRects().length) continue;
-      if (inlineImageHeight(image) <= imageHeightLimit) {
+      if (image.getClientRects().length) visibleImages.push(image);
+    }
+    measureInlineImages(visibleImages);
+    for (const image of visibleImages) {
+      if (imageMeasurements.get(image).height <= imageHeightLimit) {
         imageBindings.get(image)?.restore();
         imageBindings.delete(image);
         continue;

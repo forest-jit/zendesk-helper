@@ -1,12 +1,12 @@
 # Install and update the team pilot
 
-The [Chrome Web Store](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) has published **v0.7.8**. The next Store update candidate is v0.7.13. The [team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899) is the installation and daily-use guide for coworkers.
+These steps apply to the published **v0.7.15** build. [Chrome Web Store](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [Team guide](https://app.notion.com/p/41618a28418d81e5a7e6c239ce3d3899)
 
 ## Install the published version
 
 1. Confirm that the person has a Jones IT Zendesk agent account and company approval to install the extension.
-2. Send the Store link above. Ask them to set Zendesk **Appearance → Light mode** while they use v0.7.8.
-3. Have them open a ticket, turn the helper **On**, and open **Help & feature guide** from its popup.
+2. Send the Store link above. v0.7.15 supports Zendesk Light and Dark modes.
+3. Have them open a ticket, turn Helper **On**, and choose **Settings → Ticket tools & help → Feature guide**.
 
 Chrome installs approved Store updates automatically. Before refreshing a Zendesk tab after an update, protect any unsent drafts. Check the version shown in Chrome; a GitHub push does not update the Store.
 

@@ -14,7 +14,7 @@
 
 ## Inbox
 
-- [ ] **T102 — Show ticket viewers across Zendesk lists.** v0.7.17 adds viewer avatars to Tickets, Following, Completed, CC, Views, and ticket search results for matching tickets open in the workspace. Verify name and activity on hover or Tab, narrow-width spacing, removal when the other agent leaves, and Helper Off in signed-in Chrome with two authorized agents. CC was empty during markup inspection. After publication, repeat on a fresh Store install and update the team guide. [Focused test and live steps](docs/DEVELOPMENT.md#packaged-browser-and-screenshot-checks)
+- [ ] **T102 — Show ticket viewers across Zendesk lists.** [PR #25](https://github.com/forest-jit/zendesk-helper/pull/25) adds viewer avatars to matching open tickets in Agent Home, Views and search. Packaged tests cover hover, Tab, departure, Helper Off and lists that reappear in place. Verify spacing and removal in signed-in Chrome with two authorized agents, including CC when populated. Repeat on a fresh Store install after publication.
 
 - [ ] **T86 · Verify native ticket viewer hover.** In Chrome with unpacked v0.7.12, keyboard focus showed the active agent's name and Editing status in the ticket-header tooltip with Helper Off and On in Midnight. An earlier Off check confirmed the Viewing accessibility label. Pointer hover is still unverified. macOS blocked programmatic pointer control, and Mouse Keys activation could not be confirmed.
 
@@ -22,19 +22,17 @@
 
 - [ ] **T93 — Start local summary review from Zendesk.** From the active ticket, start a private review in one action after setup. Preserve raw export and the existing Solved save flow. Cover missing setup, cancellation, and interrupted handoff.
 
-- [ ] **T94 — Shorten browser testing feedback.** Measure packaged Chromium and live Chrome separately. Improve the slowest repeatable steps while preserving the packaged suite, screenshot checks, and live acceptance. Five synthetic runs per suite traced the cost to a missing composer editor in three width cases. A fixture-only experiment reduced the median behavior suite from 18.71 to 9.75 seconds and the visual suite from 19.37 to 10.52 seconds. Keep every assertion and verify that the native mode switch succeeds. Live Chrome timing remains open. [PR #20](https://github.com/forest-jit/zendesk-helper/pull/20) merged the fixture fix. Both PR CI jobs passed.
+- [ ] **T94 — Shorten browser testing feedback.** [PR #20](https://github.com/forest-jit/zendesk-helper/pull/20) cut the median packaged behavior run from 18.71 to 9.75 seconds and the visual run from 19.37 to 10.52 seconds without dropping assertions. A signed-in Chrome v0.7.15 sample reached the Helper layout and loaded conversation in 3.54, 2.89 and 2.95 seconds on the designated test ticket. Profile that live path before changing it.
 
 - [ ] **T95 — Keep Following cards compact with viewer avatars.** Check long subjects, names, and previews, sparse and crowded cards, keyboard access, and native updates. Viewers stay discoverable without obscuring ticket text or adding extra rows on crowded cards. The bounded row added 36 CSS px with viewers and 0 without across 180 synthetic comparisons of two layouts. Crowded inline metadata gained a line. Live inventory found only one card per available Following tab. Representative live geometry remains open.
 
 - [ ] **T96 — Audit spacing and visual fit across Helper features.** Run the Impeccable audit against the package and authorized live samples. Record reproducible crowding, clipped controls, and accessibility issues. Queue each confirmed behavior change in its own item. The synthetic audit is complete. T97–T101 track follow-up changes. Signed-in layout, native controls and T86 pointer hover remain open.
 
-- [ ] **T98 — Restore native View row spacing with Helper Off.** Match the native row height and padding on the same View after turning Helper Off. Verify the row sizing on a signed-in View and keep auto-refresh working.
+- [ ] **T98 — Restore native View row spacing with Helper Off.** Implemented in v0.7.18. The packaged View preserved Helper On padding and auto-refresh controls, then restored native header and row padding on Off. Repeat on a signed-in unpacked candidate.
 
-- [ ] **T99 — Show clipboard errors beside Copy Markdown.** With clipboard write rejected, show the error and the download fallback together at desktop and 320 px. Keep focus on the copy control and announce the error.
+- [ ] **T101 — Reduce repeated layout on received-image resize.** Signed-in Chrome v0.7.15 recorded 37 layout passes on one image-heavy ticket resize. v0.7.18 batches image measurements. The same packaged 24-image fixture dropped from 51 to 3 layout passes on each of six resizes. Preview eligibility still follows authored height and clears on Off. Repeat the signed-in resize on the unpacked candidate.
 
-- [ ] **T100 — Link model setup from the reviewer.** When a required model is missing, the reviewer provides a keyboard-accessible Setup guide link. Check unavailable runtime, missing model and ready states.
-
-- [ ] **T101 — Reduce repeated layout on received-image resize.** Compare layout passes in the same 24-image fixture while preserving the height threshold for full-size preview. Check real resizing before prioritizing implementation.
+- [ ] **T103 — Polish the Ticket updated banner.** An uncommitted styling draft is preserved in the original worktree. Check the actual notice in light and dark themes and at narrow width. Verify contrast, Show more, Close and native behavior with Helper Off.
 
 Add a line: `- [ ] Short request — what should be different when it works.`
 
@@ -43,21 +41,26 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T92 — Verify evidence-assisted Local Review on a staff setup.** The development ZIP adds **Review evidence manually** with optional Apple Vision OCR. Automatic review remains available. The original and 4B pipelines hit memory limits on the test Mac. Qwen 0.8B and 2B fit but delivered 0/5 and 1/5 scored facts. The assisted comparison preserved 5/5 with scripted reviewer input, and the packaged workflow passed 13 synthetic cases. The Store ZIP payload is unchanged.
   - [x] Verify the model pins and compare resource use and draft quality on the 24 GB M4 Pro.
   - [x] Verify the development package with Ollama off, OCR available and unavailable, cancellation, retry, review-only export, confirmed copy and download, and automatic compatibility.
-  - [ ] Check real reviewer effort, staff setup, and private Notion paste or import. Record any remaining OCR and evidence gaps. Broader model selection stays deferred until a candidate can improve delivered facts within the measured resource limits.
+  - [x] Run the v0.7.18 development package on a real ticket. Chrome exported 19 messages and 24 image entries, 22 embedded. With Ollama stopped, Apple Vision read 21 and flagged 3. Confirmed and read back the linked Markdown and its local evidence record. A synthetic draft kept the source link in a private Notion Markdown round trip.
+  - [ ] Repeat onboarding and review with a staff member. Broader model selection stays deferred until a candidate can improve delivered facts within the measured resource limits.
 
 - [ ] **T97 — Verify image-preview focus in signed-in Chrome and the published build.** [PR #22](https://github.com/forest-jit/zendesk-helper/pull/22) merged for v0.7.16. The keyboard regression failed on v0.7.15 and passed on v0.7.16. All 25 packaged cases and macOS visual comparisons passed. Verify both tab directions, focus return and Off cleanup at desktop and 1100×850 with 125% zoom on a signed-in candidate. Check a fresh Store installation after publication.
 
-- [ ] **T91 — Verify the short Notion draft with a local model and Notion.** [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18) merged at `3c6693e`. Six fictional cases matched across preview, clipboard and download. All 25 packaged tests and macOS visual comparisons passed. Verify actual model output during T92 and check that the linked ticket ID survives paste or import on an authorized private Notion page.
+- [ ] **T91 — Verify the short Notion draft with a local model and Notion.** [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18) merged the short draft. Six fictional cases matched across preview, clipboard and download. A private synthetic Markdown draft in Notion retained the linked ticket ID when read back. A real assisted review also retained its source link. Automatic output still needs a local model quality check.
 
 - [ ] **T90 — Automate Chrome Web Store package uploads.** [PR #16](https://github.com/forest-jit/zendesk-helper/pull/16) merged after source and packaged browser checks passed. Google Cloud federation is configured for the Store workflow on `main`, and the dashboard confirms the service account is linked. The [read-only check](https://github.com/forest-jit/zendesk-helper/actions/runs/47542573487/attempts/2) succeeded at `8dda7ec` after IAM propagation. GitHub skipped the upload step. Live acceptance still requires Forest to authorize a future tag and verify the exact draft with **Submit for review** available. Apply the standing description at that update. [Pilot setup](docs/release/STORE_UPLOAD_DESIGN.md#configure-the-pilot)
 
-- [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
+- [ ] **T77 — Browser-specific export filename.** The owner’s Chrome profile still renames the requested timestamped export to download.json or a numbered copy. The image-heavy export retained its ticket ID, 19 messages and 22 embedded images and opened in Local Review. A synthetic direct downloads API call reproduces the rename outside Helper. The isolated browser and Dia retain the requested name. Investigate without changing managed policy or other extensions.
 
-- [ ] **T62 — Verify the published v0.7.15 Store build.** The December 5 handoff recorded v0.7.15 on the public listing. The signed-out recheck redirected to the Store home page. Verify listing access and the installed version, Following avatars, native context panels, and Harvest setup in a clean Store installation. T61 still needs live first-grant verification. Update the Notion team guide to lead with the published controls once checked. [Store readiness](CHROMEWEBSTORE.md#current-update)
+- [ ] **T62 — Verify the published v0.7.15 Store build.** Fresh Store copies in Chrome and Dia opened native context panels, retained a public draft through a field save and exported valid ticket JSON. Chrome passed Harvest first-grant and Midnight styling. Dia passed draft switching and preview dismissal, but its Midnight Harvest capture was blank. Rechecked the installed Chrome version and exported an image-heavy ticket. Two-agent Following and the team guide update remain open. [Store readiness](CHROMEWEBSTORE.md#current-update)
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T99 — Show clipboard errors beside Copy Markdown.** v0.7.18 development ZIP. Chromium rejected clipboard writes at 900 px and 320 px. The error appeared beside Download Notion draft with focus retained, Markdown downloaded with its source link, and editing cleared the error.
+
+- [x] **T100 — Link model setup from the reviewer.** v0.7.18 development ZIP. At 320 px, Enter on Setup guide moved focus to the instructions with Ollama unavailable and with a model missing. The link was hidden in the ready state. Missing and ready responses were simulated.
 
 - [x] **T87 — Verify the repaired tagged release build.** The v0.7.15 job passed on Ubuntu 24.04 and created the GitHub draft. Both downloaded ZIPs matched the tagged source and their SHA-256 checksums. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47426928135) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 

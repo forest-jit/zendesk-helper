@@ -14,6 +14,7 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 - Local Review creates a short Notion draft with a linked Zendesk ticket ID when the export has a valid source. Open **Review evidence** to check excerpts, open questions, and missing images.
 - Tab stays inside an open ticket image preview. Use **Close image preview** or **Escape** to return focus to the thumbnail.
+- Images in long conversations require fewer layout passes when you resize the ticket.
 
 ## 0.7.15 - 2026-12-04
 

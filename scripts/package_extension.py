@@ -48,8 +48,7 @@ choose Load unpacked, and select this folder. Refresh Zendesk once.
 Open the toolbar popup. The On / Off switch controls the helper; other settings save
 automatically. Settings > Feature guide explains each feature. You can also open src/guide/guide.html.
 
-This build supports both native Zendesk appearances. Earlier Store v0.7.8 works best with
-Zendesk profile picture > Appearance > Light mode.
+This build supports Zendesk Light and Dark modes.
 
 Harvest styling is OFF by default. Open the popup > Settings > Harvest > Match Harvest to theme > allow
 platform.harvestapp.com > check Harvest theme on > reload the Harvest panel.
