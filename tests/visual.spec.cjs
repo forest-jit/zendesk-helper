@@ -271,7 +271,7 @@ test('native agent activity remains untouched without duplicate helper indicator
   await page.close();
 });
 
-test('Following mirrors only open ticket viewers and updates hover and focus live', async () => {
+test('Ticket lists mirror open ticket viewers and update hover and focus live', async () => {
   await preferences({ enabled: true, theme: 'midnight', autoTitle: false });
   const page = await context.newPage();
   await page.setViewportSize({ width: 360, height: 580 });
@@ -383,8 +383,19 @@ test('Following mirrors only open ticket viewers and updates hover and focus liv
 
   await addViewers();
   await expect(group).toBeVisible();
+  for (const tab of ['tickets', 'completed', 'cc', 'another-home-list']) {
+    await page.evaluate((tab) => {
+      history.pushState({}, '', '/agent/home/' + tab);
+      const card = document.querySelector('#match');
+      const replacement = card.cloneNode(true);
+      replacement.querySelector('[data-zdh-following-viewers]').remove();
+      card.replaceWith(replacement);
+    }, tab);
+    await expect(group).toHaveCount(1);
+    await expect(editing).toBeVisible();
+  }
   await page.evaluate(() => {
-    history.pushState({}, '', '/agent/home/tickets');
+    history.pushState({}, '', '/agent/tickets/222');
     document.querySelector('main').append(document.createElement('div'));
   });
   await expect(group).toHaveCount(0);
@@ -393,6 +404,47 @@ test('Following mirrors only open ticket viewers and updates hover and focus liv
     document.querySelector('main').lastElementChild.remove();
   });
   await expect(group).toBeVisible();
+  await page.evaluate(() => {
+    history.pushState({}, '', '/agent/filters/42');
+    document.querySelector('main').insertAdjacentHTML(
+      'beforeend',
+      `<table><tbody data-test-id="generic-table-body">
+        <tr id="view-match" tabindex="0"><td data-test-id="ticket-table-cells-subject">
+          <div><a href="/agent/tickets/222">Matching view ticket</a></div>
+        </td></tr>
+        <tr id="view-other"><td data-test-id="ticket-table-cells-subject">
+          <div><a href="/agent/tickets/333">Unrelated view ticket</a></div>
+        </td></tr>
+      </tbody></table>`
+    );
+    const row = document.querySelector('#view-match');
+    row.addEventListener('click', () => row.setAttribute('data-activated', 'true'));
+    row.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') row.setAttribute('data-activated', 'true');
+    });
+  });
+  await expect(page.locator('#match').getByRole('group')).toHaveCount(0);
+  const row = page.locator('#view-match');
+  await expect(row.getByRole('group')).toHaveCount(1);
+  await expect(page.locator('#view-other').getByRole('group')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Matching view ticket' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(editing).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(tooltip).toHaveText('Morgan Rivera - Editing');
+  await expect(row).not.toHaveAttribute('data-activated', 'true');
+  await row.locator('a').evaluate((link) => link.setAttribute('href', '/agent/tickets/444'));
+  await expect(group).toHaveCount(0);
+  await row.locator('a').evaluate((link) => link.setAttribute('href', '/agent/tickets/222'));
+  await expect(group).toHaveCount(1);
+  await page.evaluate(() => {
+    history.pushState({}, '', '/agent/search/1');
+    const table = document.querySelector('table');
+    const replacement = table.cloneNode(true);
+    replacement.querySelector('[data-zdh-following-viewers]').remove();
+    table.replaceWith(replacement);
+  });
+  await expect(row.getByRole('group')).toHaveCount(1);
   await preferences({ enabled: false });
   await expect(group).toHaveCount(0);
   await expect(page.locator('.workspace [data-test-id=collision-avatar]')).toHaveCount(3);

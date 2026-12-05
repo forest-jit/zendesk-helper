@@ -14,6 +14,8 @@
 
 ## Inbox
 
+- [ ] **T102 — Show ticket viewers across Zendesk lists.** v0.7.17 adds viewer avatars to Tickets, Following, Completed, CC, Views, and ticket search results for matching tickets open in the workspace. Verify name and activity on hover or Tab, narrow-width spacing, removal when the other agent leaves, and Helper Off in signed-in Chrome with two authorized agents. CC was empty during markup inspection. After publication, repeat on a fresh Store install and update the team guide. [Focused test and live steps](docs/DEVELOPMENT.md#packaged-browser-and-screenshot-checks)
+
 - [ ] **T86 · Verify native ticket viewer hover.** In Chrome with unpacked v0.7.12, keyboard focus showed the active agent's name and Editing status in the ticket-header tooltip with Helper Off and On in Midnight. An earlier Off check confirmed the Viewing accessibility label. Pointer hover is still unverified. macOS blocked programmatic pointer control, and Mouse Keys activation could not be confirmed.
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
