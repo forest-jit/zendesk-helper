@@ -9,6 +9,7 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 - Turning Helper Off restores Zendesk’s native table spacing.
 
 - Local Review can open redacted ticket evidence when Ollama is unavailable. Save a review record or confirm a short draft before copying or downloading it.
+- Apple Vision can read beyond the first three images. **Media not analyzed** lists images it could not read or reach within the review’s time limit.
 
 - Local Review creates a short Notion draft with a linked Zendesk ticket ID when the export has a valid source. Open **Review evidence** to check excerpts, open questions, and missing images.
 - Tab stays inside an open ticket image preview. Use **Close image preview** or **Escape** to return focus to the thumbnail.

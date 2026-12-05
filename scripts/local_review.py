@@ -43,7 +43,7 @@ MAX_UPLOAD = 64 * 1024 * 1024
 MAX_MANUAL_JOBS = 6
 MAX_ACTION = 32 * 1024
 MAX_EVIDENCE = 1024 * 1024
-MAX_IMAGES = 3
+OCR_BUDGET_SECONDS = 20
 MEDIA_SECRET = re.compile(r"(?im)^(\s*(?:access |refresh |auth )?token\s*[:=]\s*)\S+")
 
 
@@ -292,20 +292,25 @@ class ReviewServer(ThreadingHTTPServer):
             media = ticket.get("media", [])
             has_embedded_images = any(isinstance(item.get("dataUrl"), str) and
                                       item["dataUrl"].startswith("data:image/")
-                                      for item in media[:MAX_IMAGES])
+                                      for item in media)
             binary = self.ocr_binary(cancel) if read_images and has_embedded_images else None
+            deadline = time.monotonic() + OCR_BUDGET_SECONDS
             if read_images:
-                for index, item in enumerate(media[:MAX_IMAGES], 1):
+                for index, item in enumerate(media, 1):
                     if cancel.is_set():
                         raise ReviewCanceled
                     image_id = "image-" + str(index).zfill(3)
                     reason = "Apple Vision OCR unavailable. Check the original screenshot."
+                    remaining = deadline - time.monotonic()
+                    if binary and remaining <= 0:
+                        missing.append({"id": image_id, "reason": "OCR time limit reached. Check the original screenshot."})
+                        continue
                     try:
                         if not isinstance(item.get("dataUrl", ""), str):
                             raise ValueError("Image bytes unavailable")
                         raw = base64.b64decode(image_bytes(item, None, False), validate=True)
                         if binary:
-                            result = run_local([str(binary)], cancel, 5, raw)
+                            result = run_local([str(binary)], cancel, min(5, remaining), raw)
                             notes = scrub(result.decode()).strip()
                             if notes:
                                 observations.append({"id": image_id, "notes": notes, "verified": False})
