@@ -25,7 +25,7 @@ Keep Zendesk’s native state authoritative. Do not change customer tickets to t
 | Real Zendesk browser checks | Current selectors, layout, menus, dialogs, scrolling and actual Harvest embedding | Every possible ticket or another agent’s permissions/session |
 | Fresh Store-install check | First-run defaults, permission prompts, packaged paths and persistence with the published extension ID | That an unpacked-only change has already reached users |
 
-For each UI change, exercise the normal state, the changed state and cleanup. Check keyboard use and a smaller viewport. Theme changes need a light and a dark helper palette; check public reply and internal note separately. Native Light/Dark acceptance passed in T57; keep checking both when changing theme boundaries. The published v0.7.8 still needs its Light-mode setup advice until users receive the update.
+For each UI change, exercise the normal state, the changed state and cleanup. Check keyboard use and a smaller viewport. Theme changes need a light and a dark helper palette; check public reply and internal note separately. Native Light/Dark acceptance passed in T57. Keep checking both when changing theme boundaries.
 
 ### Spacing and style acceptance
 

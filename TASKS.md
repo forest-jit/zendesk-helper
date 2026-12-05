@@ -4,7 +4,7 @@
 
 ## In progress
 
-- [ ] **T90 — Automate Chrome Web Store package uploads.** Actionlint, eight mocked Store tests, the source checks, and all 25 packaged browser tests passed. The GitHub `chrome-web-store` environment is restricted to `main` with Forest as required reviewer. The Store publisher has no linked service account. Google Cloud onboarding and maintainer review are pending before `check-access`. Live acceptance requires one approved future tag to appear as the exact dashboard draft with **Submit for review** available to Forest. Apply the standing description at that authorized update. [Pilot setup](docs/release/STORE_UPLOAD_DESIGN.md#configure-the-pilot)
+- [ ] **T91 — Shorten the Notion draft.** Produce a concise, reusable knowledge-base note with the Zendesk ticket ID linked as its source. Keep supporting excerpts and uncertainty available during review, including when the record has no confirmed fix. Copy and download must agree on the draft and source link. Keep the Notion paste or import check open until observed.
 
 ## Next — needs another person
 
@@ -20,13 +20,25 @@
 
 - [ ] **T60 — Arc popup changes browser focus.** Owner reports Arc’s toolbar popup switches to Chrome. With both browsers open, two clicks on Arc’s actual toolbar icon opened the Store-ID popup in Arc and stayed there. Its original hidden-toolbar setting was restored. Extensions-menu opening also stayed in Arc. Source contains no Chrome-launch command. The local AeroSpace rule moving new Arc windows to workspace 1 remains a possible cause, not a diagnosis; no configuration changed. Keep open for an intermittent reproduction with the owner’s exact window/workspace state.
 
+- [ ] **T92 — Speed up local screenshot processing.** Benchmark the current pipeline, Apple Vision OCR, and small local vision models on a 24 GB M4 Pro. Ship the fastest configuration that preserves supported technical facts, including screenshots that contain the only useful evidence.
+
+- [ ] **T93 — Start local summary review from Zendesk.** From the active ticket, start a private review in one action after setup. Preserve raw export and the existing Solved save flow. Cover missing setup, cancellation, and interrupted handoff.
+
+- [ ] **T94 — Shorten browser testing feedback.** Measure packaged Chromium and live Chrome separately. Improve the slowest repeatable steps while preserving the packaged suite, screenshot checks, and live acceptance.
+
+- [ ] **T95 — Keep Following cards compact with viewer avatars.** Check long subjects, names, and previews, sparse and crowded cards, keyboard access, and native updates. Viewers stay discoverable without obscuring ticket text or adding extra rows on crowded cards.
+
+- [ ] **T96 — Audit spacing and visual fit across Helper features.** Run the Impeccable audit against the package and authorized live samples. Record reproducible crowding, clipped controls, and accessibility issues. Queue each confirmed behavior change in its own item.
+
 Add a line: `- [ ] Short request — what should be different when it works.`
 
 ## Later — external rollout
 
+- [ ] **T90 — Automate Chrome Web Store package uploads.** [PR #16](https://github.com/forest-jit/zendesk-helper/pull/16) merged after source and packaged browser checks passed. Google Cloud federation is configured for the Store workflow on `main`, and the dashboard confirms the service account is linked. The [read-only check](https://github.com/forest-jit/zendesk-helper/actions/runs/47542573487/attempts/2) succeeded at `8dda7ec` after IAM propagation. GitHub skipped the upload step. Live acceptance still requires Forest to authorize a future tag and verify the exact draft with **Submit for review** available. Apply the standing description at that update. [Pilot setup](docs/release/STORE_UPLOAD_DESIGN.md#configure-the-pilot)
+
 - [ ] **T77 — Browser-specific export filename.** In the owner’s Chrome profile, the requested timestamped export name becomes download.json/a numbered copy. A synthetic direct downloads API call reproduces it outside helper export logic; the isolated packaged browser keeps the requested name. Raw file contents/ticket ID are correct and the local reviewer accepts the file. Instructions cover the renamed download. Investigate the profile/browser cause without changing managed policy or other extensions; this is not a reason to broaden permissions.
 
-- [ ] **T62 — Submit and verify the v0.7.15 Store update.** The [verified GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d) contains the Store ZIP and listing copy. The publisher authorized canceling the v0.7.13 review. Google re-enabled uploads and edits. The listing and reviewer steps were saved. The publisher reports submitting v0.7.15. The public listing still shows v0.7.8. T61 still needs live first-grant verification, and approved reviewer credentials were not present at the pre-submit check. After publication, verify the version, Following avatars, native context panels and Harvest setup in a clean Store installation. [Submission steps](CHROMEWEBSTORE.md#current-update)
+- [ ] **T62 — Verify the published v0.7.15 Store build.** The December 5 handoff recorded v0.7.15 on the public listing. The signed-out recheck redirected to the Store home page. Verify listing access and the installed version, Following avatars, native context panels, and Harvest setup in a clean Store installation. T61 still needs live first-grant verification. Update the Notion team guide to lead with the published controls once checked. [Store readiness](CHROMEWEBSTORE.md#current-update)
 
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 

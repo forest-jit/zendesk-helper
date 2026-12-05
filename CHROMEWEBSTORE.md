@@ -2,10 +2,9 @@
 
 ## Current update
 
-**v0.7.15** has a verified [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d). The public listing shows **v0.7.8**. The publisher authorized canceling the v0.7.13 review on December 4, 2026. The dashboard returned to **Published · public** for v0.7.8 and re-enabled package uploads. The dashboard showed **Draft v0.7.15** after the listing copy and reviewer steps were saved and verified. The publisher then reported submitting v0.7.15 for review. The existing distribution is public. The reviewer username and password fields are empty. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf)
+The December 5, 2026 handoff recorded **v0.7.15** on the public listing. A later signed-out check redirected to the Store home page. The publisher reported submitting this update after canceling the v0.7.13 review. The submitted package and listing copy are in the verified GitHub draft. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 
-1. Check the review result in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole). The fresh Harvest permission check and company-approved reviewer access were open at submission.
-2. After approval and publication, install v0.7.15 from the Store in a clean profile and check the new avatar behavior and first-run setup.
+Install v0.7.15 from the Store in a clean Chrome profile. Check **Following**, the native context panels, and optional Harvest setup. Record the result under T62 in [TASKS.md](TASKS.md).
 
 Tag `v0.7.15` points to merge commit `c6e4f83127a8388a14e82f7344c192d21c664361`. The tagged build passed package validation and all 25 browser tests. Both ZIPs downloaded from the draft matched their SHA-256 checksums and the tagged source. The draft includes the matching Store listing copy. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47426928135)
 
@@ -95,7 +94,7 @@ The reviewed policy source is [PRIVACY.md](docs/release/PRIVACY.md). Hosting out
 
 ## Distribution
 
-The pilot is intended for designated testers. The v0.7.8 listing is publicly reachable. Before submission, the publisher needs to verify the existing item’s Distribution setting against the intended audience. An unlisted URL alone does not restrict who can install the extension.
+The December 5 handoff recorded a public v0.7.15 listing. The pilot is intended for designated testers. Verify the item’s Distribution setting against the intended audience before changing rollout. An unlisted URL alone does not restrict who can install the extension.
 
 ## Graphics
 
@@ -103,12 +102,13 @@ The pilot is intended for designated testers. The v0.7.8 listing is publicly rea
 
 ## Release automation
 
-Pushing a version tag runs the automated checks, validates matching manifest/package/lockfile versions, builds store/development ZIPs and checksums, then creates a draft GitHub release. See [tagged release instructions](docs/release/TAGGED_RELEASES.md). The first v0.7.7 tagged build passed on GitHub and its draft contains both ZIPs and checksums. No Chrome Web Store upload/submission credentials are configured. The first store item now exists. Future API submission still needs authorized credentials and completion of the required dashboard fields.
+Pushing a version tag runs the automated checks, validates matching manifest/package/lockfile versions, builds Store and development ZIPs and checksums, then creates a draft GitHub release. The separate Store workflow passed its read-only access check. The first automated draft upload awaits an authorized future tag under T90. [Tagged release instructions](docs/release/TAGGED_RELEASES.md) · [Upload pilot](docs/release/STORE_UPLOAD_DESIGN.md)
 
 ## Version history
 
 | Version | Date | Change | Store status |
 | --- | --- | --- | --- |
+|0.7.15|2026-12-05|Viewer avatars on Following, themed Also here panel, and native context panels accessible with Helper On|Public listing checked. Fresh install pending.|
 |0.7.8|2026-11-12|Renamed to Jones IT Zendesk Helper across extension, policy, guide and listing artwork; same scope and permissions|Published, owner confirmed|
 |0.7.7|2026-11-11|Feature-based src layout, readable control styles, lint/resource/CI checks, migrated Harvest registration paths; no new permissions|Draft|
 |0.7.6|2026-11-11|Removed desktop column divider; source pushed to GitHub|Not submitted|
