@@ -1,8 +1,8 @@
 # Turn an export into reviewed notes
 
-**Open Start Local Review.command**, choose a ticket JSON file, then click **Create summary**. The local app produces a summary, conclusion and notes for review. It does not publish to Notion.
+**Open Start Local Review.command**, choose a ticket JSON file, then click **Create summary**. The local app writes a short knowledge-base draft for you to review before adding it to Notion.
 
-This describes the separate local reviewer introduced in v0.7.12.
+The local reviewer comes with the development ZIP.
 
 ## 1. Export the ticket
 
@@ -35,22 +35,25 @@ Each review has its own folder containing `notion-draft.md` and `processed.json`
 
 ## 3. Check the result
 
-The review separates:
+1. Read the **Notion draft** and check the linked Zendesk ticket. If the export has no usable ticket source, the review explains why and the draft omits the link.
+2. Open **Review evidence** to see supporting excerpts, recorded actions, reported results and open questions. Expand **Check cited messages** to compare the excerpt with the redacted message. **C3** means the third exported message.
+3. Check **Image observations to verify** against the originals. Look for gaps under **Media not analyzed**. The vision model has previously confused Pending with Active. Raw image pixels reach the local model before text redaction.
 
-- **Summary and conclusion:** what the ticket reports and what remains uncertain.
-- **Actions and reported verification:** recorded work and the requester’s follow-up.
-- **Notes worth documenting:** reusable facts or procedures supported by the messages.
-- **Image observations:** interpretations that still need checking against the originals.
-
-References such as **C3** mean the third exported message. Each action, verification and documentation candidate includes a supporting excerpt. The processor checks that excerpt against the redacted original; it corrects a shifted number only when the excerpt has one unique match, and rejects an unmatched quote. Open **Check cited messages** in the app to compare the originals. An exact quote still does not prove the model’s interpretation follows from it. Statements about pending work are left out of reported verification and flagged under **Check during review**. A documented resolution means the record contains an action and a reported result, not independent proof or a permanent guarantee.
-
-Check the conclusion against the ticket. Remove unsupported claims and remaining personal information. Confirm image interpretations, especially status labels and small text. The tested vision model has previously confused Pending with Active. Raw image pixels reach the local model before text redaction; they are not automatically anonymized.
+The reviewer checks excerpts against the redacted messages and corrects a shifted reference only when one message matches. Check that the excerpt supports the advice. A reported fix needs a recorded action and result. Review any pending work under **Check during review**.
 
 Known identities and common contact patterns are scrubbed before and after text inference. This can miss names, identifiers and context clues. Neither the app nor its output is an anonymization guarantee.
 
 ## 4. Add only the reviewed draft to Notion
 
-Choose **Download Notion draft** or **Copy Markdown**. Check for an existing article, then paste/import into the intended page. Nothing is uploaded automatically.
+Choose **Download Notion draft** or **Copy Markdown**. Check for an existing article, then paste or import the Markdown into your intended page. Edit the advice and remove any remaining personal information before sharing. Verify that the linked Zendesk ticket ID opens the right ticket. Paste and import are still pending verification in a private Notion test page.
+
+A fictional example:
+
+> **Microsoft apps inaccessible after an email change**
+>
+> If someone loses access to Microsoft apps after changing their email address, check whether their license is still assigned to the old account in the Microsoft 365 admin center.
+
+The draft ends with a **Source** line linking the Zendesk ticket ID when the export has a valid source. The review keeps the supporting excerpts and open questions available separately.
 
 A useful request for Notion AI after review:
 
@@ -84,3 +87,9 @@ python3 scripts/process_ticket.py "/absolute/path/to/ticket.raw.json" \
 Use `--text-only` to skip images. For inaccessible images, place local copies named `image-001.png`, etc. in a folder and pass `--media-dir "/absolute/path/to/images"`. `--fetch-public-media` explicitly opts into public HTTPS downloads without browser cookies; private authenticated attachments may remain unavailable.
 
 If review finds another identifying term, rerun with `--redact-term "Term to remove"`; repeat as needed. Raw inputs stay unchanged. Review the new output again before sharing.
+
+## Synthetic draft checks
+
+Use [the fictional fixture set](../tests/fixtures/local-review-eval.json) for the draft regression and later model comparisons. Each case includes a raw `ticket`, a `modelResponse` for offline tests and `expected` draft wording, source URL, resolution status and claims to omit. Compare actual model wording against the facts in `expected.body`. The offline test uses exact text to catch rendering changes.
+
+`processed.json` schema 3 stores the shareable `draft` as `title`, `body`, `source` and `sourceIssue`. The source includes `ticketId` and a canonical agent ticket URL on the configured tenant. The reviewer retains the `markdown` and `summary` fields for downloads and keeps `draftNote` and its excerpt in `summary`. Older raw exports still work, and the review screen can display the saved Markdown from earlier review results.

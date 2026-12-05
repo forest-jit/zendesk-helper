@@ -92,5 +92,60 @@ class PrivacyChecks(unittest.TestCase):
             processor.image_bytes({"id": "../../private"}, Path("/tmp"), False)
 
 
+class TicketSourceChecks(unittest.TestCase):
+    url = "https://itjones.zendesk.com/agent/tickets/12345"
+
+    def test_legacy_fields_and_canonical_source(self):
+        for ticket in (
+            {"ticketId": 12345},
+            {"ticketId": "12345", "sourceUrl": self.url + "/?filter=test#comment-2"},
+            {"sourceUrl": self.url},
+            {"sourceUrl": self.url.replace(".com/", ".com:443/")},
+        ):
+            with self.subTest(ticket=ticket):
+                self.assertEqual(
+                    processor.ticket_source(ticket),
+                    ({"ticketId": "12345", "url": self.url}, None),
+                )
+
+    def test_invalid_supplied_metadata_is_never_replaced_by_the_other_field(self):
+        for ticket_id in ("12345 ", "１２３４５", "12345/", 0, -1, True, 12345.0):
+            with self.subTest(ticket_id=ticket_id):
+                source, reason = processor.ticket_source(
+                    {"ticketId": ticket_id, "sourceUrl": self.url}
+                )
+                self.assertIsNone(source)
+                self.assertIn("invalid ticket ID", reason)
+        for url in (
+            self.url.replace("https://", "http://"),
+            self.url.replace("itjones", "other"),
+            self.url.replace(".com/", ".com.example/"),
+            self.url.replace(".com/", ".com:444/"),
+            self.url.replace("itjones", "user@itjones"),
+            self.url.replace("/agent/", "/hc/"),
+            self.url + "/related",
+            self.url.replace("/12345", "/%31%32%33%34%35"),
+            self.url.replace("/tickets", "/tick\nets"),
+            self.url.replace("itjones", "[itjones"),
+            False,
+            [],
+        ):
+            with self.subTest(url=url):
+                source, reason = processor.ticket_source({"ticketId": "12345", "sourceUrl": url})
+                self.assertIsNone(source)
+                self.assertIn("outside the configured", reason)
+
+    def test_missing_and_mismatched_sources_are_explained(self):
+        for ticket, expected in (
+            ({"ticketId": "54321", "sourceUrl": self.url}, "different tickets"),
+            ({}, "no ticket ID or source URL"),
+            ({"ticketId": "", "sourceUrl": ""}, "no ticket ID or source URL"),
+        ):
+            with self.subTest(ticket=ticket):
+                source, reason = processor.ticket_source(ticket)
+                self.assertIsNone(source)
+                self.assertIn(expected, reason)
+
+
 if __name__ == "__main__":
     unittest.main()

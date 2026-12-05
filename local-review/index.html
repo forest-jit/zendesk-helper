@@ -10,10 +10,7 @@
     <main>
       <header>
         <h1>Turn a ticket export into a review</h1>
-        <p>
-          Choose an exported ticket. Local models create a summary, conclusion and notes you can
-          review for Notion.
-        </p>
+        <p>Choose an exported ticket to create a short draft for Notion.</p>
         <p id="health" role="status">Checking Ollama…</p>
       </header>
       <section aria-labelledby="choose-heading">
@@ -32,51 +29,70 @@
         <p id="error" role="alert" hidden></p>
       </section>
       <section id="review" aria-labelledby="review-heading" hidden>
-        <h2 id="review-heading">Review the result</h2>
+        <h2 id="review-heading">Notion draft</h2>
         <p class="review-note">
-          This is an AI draft. Check the conclusion, image interpretations and remaining personal
-          information before sharing it.
+          Check the advice, source and any remaining personal information before sharing.
         </p>
-        <h3 id="result-title"></h3>
-        <h4>Summary</h4>
-        <p id="summary"></p>
-        <h4>Conclusion</h4>
-        <p id="conclusion"></p>
-        <p id="resolution" class="secondary"></p>
-        <h4>What the messages show</h4>
-        <ul id="actions"></ul>
-        <h4>Reported verification</h4>
-        <ul id="verification"></ul>
-        <div id="review-checks" hidden>
-          <h4>Check during review</h4>
-          <ul id="review-notes"></ul>
-        </div>
-        <h4>Notes worth documenting</h4>
-        <div id="knowledge"></div>
-        <h4>Questions still open</h4>
-        <ul id="questions"></ul>
-        <details id="source-messages">
-          <summary>Check cited messages</summary>
-          <p class="secondary">
-            These are redacted copies of the exported messages. Check excerpts and interpretations
-            before sharing.
+        <div id="draft-preview" hidden>
+          <h3 id="draft-title"></h3>
+          <p id="draft-body"></p>
+          <p id="draft-source">
+            Source: <a id="source-link" target="_blank" rel="noopener noreferrer"></a>
           </p>
-          <div id="message-evidence"></div>
-        </details>
-        <details id="images">
-          <summary>Image observations to verify</summary>
-          <div id="image-notes"></div>
-        </details>
-        <p id="coverage" class="secondary"></p>
+          <p id="source-issue" class="secondary" hidden></p>
+        </div>
+        <p id="legacy-draft" class="source-message" hidden></p>
         <div class="actions">
           <button id="markdown">Download Notion draft</button>
           <button id="copy" class="secondary-button">Copy Markdown</button>
-          <button id="json" class="secondary-button">Download review data</button>
         </div>
-        <p class="secondary">
-          Download or copy the draft after reviewing it, then import it into your chosen Notion
-          page. Nothing is uploaded to Notion automatically.
-        </p>
+        <details id="review-evidence">
+          <summary>Review evidence</summary>
+          <div id="draft-evidence" hidden>
+            <h4>Excerpt supporting the draft</h4>
+            <p id="draft-reference" class="secondary"></p>
+            <blockquote id="draft-excerpt"></blockquote>
+          </div>
+          <h4>Summary</h4>
+          <p id="summary"></p>
+          <h4>Conclusion</h4>
+          <p id="conclusion"></p>
+          <p id="resolution" class="secondary"></p>
+          <h4>What the messages show</h4>
+          <ul id="actions"></ul>
+          <h4>Reported verification</h4>
+          <ul id="verification"></ul>
+          <div id="review-checks" hidden>
+            <h4>Check during review</h4>
+            <ul id="review-notes"></ul>
+          </div>
+          <div id="legacy-knowledge" hidden>
+            <h4>Notes worth documenting</h4>
+            <div id="knowledge"></div>
+          </div>
+          <div id="open-questions" hidden>
+            <h4>Questions still open</h4>
+            <ul id="questions"></ul>
+          </div>
+          <details id="source-messages">
+            <summary>Check cited messages</summary>
+            <p class="secondary">
+              These are redacted copies of the exported messages. C1 means the first exported
+              message.
+            </p>
+            <div id="message-evidence"></div>
+          </details>
+          <details id="images" hidden>
+            <summary>Image observations to verify</summary>
+            <div id="image-notes"></div>
+          </details>
+          <details id="missing-images" hidden>
+            <summary>Media not analyzed</summary>
+            <ul id="missing-media"></ul>
+          </details>
+          <p id="coverage" class="secondary"></p>
+          <button id="json" class="secondary-button">Download review data</button>
+        </details>
       </section>
       <footer>
         <p>

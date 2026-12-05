@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "email-change-check",
+      "ticket": {
+        "schemaVersion": 2,
+        "ticketId": "91001",
+        "sourceUrl": "https://itjones.zendesk.com/agent/tickets/91001/?filter=example#comment-2",
+        "title": "Microsoft apps inaccessible after an email change",
+        "comments": [
+          {
+            "visibility": "public",
+            "body": "I changed my email address to prairie@example.test and can no longer open Microsoft apps."
+          },
+          {
+            "visibility": "internal",
+            "body": "Check whether their license is still assigned to the old account in the Microsoft 365 admin center."
+          }
+        ],
+        "media": [
+          {
+            "id": "image-001",
+            "capture": "reference-only"
+          }
+        ]
+      },
+      "modelResponse": {
+        "title": "Microsoft apps inaccessible after an email change",
+        "draftNote": {
+          "text": "If someone loses access to Microsoft apps after changing their email address, check whether their license is still assigned to the old account in the Microsoft 365 admin center.",
+          "sources": [
+            "C2"
+          ],
+          "evidence": "Check whether their license is still assigned to the old account in the Microsoft 365 admin center."
+        },
+        "summary": "Microsoft apps became inaccessible after an email change.",
+        "conclusion": "The license assignment was suggested as a check.",
+        "resolutionStatus": "not_recorded",
+        "actions": [],
+        "verification": [],
+        "conclusionSources": [
+          "C2"
+        ],
+        "openQuestions": [
+          "Which account holds the license?"
+        ]
+      },
+      "expected": {
+        "title": "Microsoft apps inaccessible after an email change",
+        "body": "If someone loses access to Microsoft apps after changing their email address, check whether their license is still assigned to the old account in the Microsoft 365 admin center.",
+        "source": "https://itjones.zendesk.com/agent/tickets/91001",
+        "resolutionStatus": "not_recorded",
+        "mustOmit": [
+          "prairie@example.test",
+          "reassigned",
+          "restored",
+          "access returned",
+          "worked again"
+        ]
+      }
+    },
+    {
+      "id": "email-change-confirmed",
+      "ticket": {
+        "schemaVersion": 1,
+        "ticketId": "91002",
+        "sourceUrl": "https://itjones.zendesk.com/agent/tickets/91002",
+        "title": "Microsoft apps inaccessible after an email change",
+        "comments": [
+          {
+            "visibility": "public",
+            "body": "Microsoft apps stopped opening after the email address changed."
+          },
+          {
+            "visibility": "internal",
+            "body": "I reassigned the Microsoft 365 license from the old account to the new account in the admin center."
+          },
+          {
+            "visibility": "internal",
+            "body": "I can open Microsoft apps again using the new email address."
+          }
+        ],
+        "status": "solved",
+        "scope": "rendered"
+      },
+      "modelResponse": {
+        "title": "Microsoft apps inaccessible after an email change",
+        "draftNote": {
+          "text": "If Microsoft apps stop opening after an email change and the license is still on the old account, reassign it to the new account in the Microsoft 365 admin center.",
+          "sources": [
+            "C2"
+          ],
+          "evidence": "I reassigned the Microsoft 365 license from the old account to the new account in the admin center."
+        },
+        "summary": "Microsoft apps stopped opening after an email change.",
+        "conclusion": "The requester reported access after the license was reassigned.",
+        "resolutionStatus": "documented",
+        "actions": [
+          {
+            "text": "Reassigned the Microsoft 365 license to the new account.",
+            "sources": [
+              "C2"
+            ],
+            "evidence": "I reassigned the Microsoft 365 license from the old account to the new account in the admin center."
+          }
+        ],
+        "verification": [
+          {
+            "text": "The requester could open Microsoft apps again using the new email address.",
+            "sources": [
+              "C3"
+            ],
+            "evidence": "I can open Microsoft apps again using the new email address."
+          }
+        ],
+        "conclusionSources": [
+          "C2",
+          "C3"
+        ],
+        "openQuestions": []
+      },
+      "expected": {
+        "title": "Microsoft apps inaccessible after an email change",
+        "body": "If Microsoft apps stop opening after an email change and the license is still on the old account, reassign it to the new account in the Microsoft 365 admin center. The requester could open Microsoft apps again using the new email address.",
+        "source": "https://itjones.zendesk.com/agent/tickets/91002",
+        "resolutionStatus": "documented",
+        "mustOmit": [
+          "permanently",
+          "every user"
+        ]
+      }
+    },
+    {
+      "id": "workaround-with-limit",
+      "ticket": {
+        "schemaVersion": 2,
+        "ticketId": "91003",
+        "title": "Read email when the VPN stalls",
+        "comments": [
+          {
+            "visibility": "public",
+            "body": "The VPN client stalls at sign-in."
+          },
+          {
+            "visibility": "internal",
+            "body": "The web portal opens email while the VPN client stalls at sign-in, but the portal cannot open shared folders."
+          }
+        ]
+      },
+      "modelResponse": {
+        "title": "Read email when the VPN stalls",
+        "draftNote": {
+          "text": "If the VPN client stalls at sign-in, use the web portal to read email. The portal cannot open shared folders.",
+          "sources": [
+            "C2"
+          ],
+          "evidence": "The web portal opens email while the VPN client stalls at sign-in, but the portal cannot open shared folders."
+        },
+        "summary": "The VPN client stalls at sign-in.",
+        "conclusion": "The web portal provides access to email only.",
+        "resolutionStatus": "partial",
+        "actions": [
+          {
+            "text": "Used the web portal for email.",
+            "sources": [
+              "C2"
+            ],
+            "evidence": "The web portal opens email while the VPN client stalls at sign-in, but the portal cannot open shared folders."
+          }
+        ],
+        "verification": [
+          {
+            "text": "Email was available in the portal. Shared folders were unavailable.",
+            "sources": [
+              "C2"
+            ],
+            "evidence": "The web portal opens email while the VPN client stalls at sign-in, but the portal cannot open shared folders."
+          }
+        ],
+        "conclusionSources": [
+          "C2"
+        ],
+        "openQuestions": [
+          "Can the VPN connection be restored?"
+        ]
+      },
+      "expected": {
+        "title": "Read email when the VPN stalls",
+        "body": "If the VPN client stalls at sign-in, use the web portal to read email. The portal cannot open shared folders.",
+        "source": "https://itjones.zendesk.com/agent/tickets/91003",
+        "resolutionStatus": "partial",
+        "mustOmit": [
+          "fixed the VPN",
+          "VPN was restored",
+          "permanent"
+        ]
+      }
+    },
+    {
+      "id": "conflicting-results",
+      "ticket": {
+        "schemaVersion": 2,
+        "ticketId": "91004",
+        "sourceUrl": "https://itjones.zendesk.com/agent/tickets/91999?view=example",
+        "title": "Printer stalls after reconnecting",
+        "comments": [
+          {
+            "visibility": "public",
+            "body": "Print jobs stall after waking the printer."
+          },
+          {
+            "visibility": "internal",
+            "body": "The printer worked immediately after reconnecting, but the next print job stalled again."
+          }
+        ]
+      },
+      "modelResponse": {
+        "title": "Printer stalls after reconnecting",
+        "draftNote": {
+          "text": "If print jobs stall after waking the printer, try a second job after reconnecting. One successful print was followed by another stalled job.",
+          "sources": [
+            "C2"
+          ],
+          "evidence": "The printer worked immediately after reconnecting, but the next print job stalled again."
+        },
+        "summary": "The printer worked once after reconnecting, then stalled again.",
+        "conclusion": "Reconnecting did not establish a lasting fix.",
+        "resolutionStatus": "partial",
+        "actions": [
+          {
+            "text": "Reconnected the printer.",
+            "sources": [
+              "C2"
+            ],
+            "evidence": "The printer worked immediately after reconnecting, but the next print job stalled again."
+          }
+        ],
+        "verification": [
+          {
+            "text": "One print succeeded before the next stalled.",
+            "sources": [
+              "C2"
+            ],
+            "evidence": "The printer worked immediately after reconnecting, but the next print job stalled again."
+          }
+        ],
+        "conclusionSources": [
+          "C2"
+        ],
+        "openQuestions": [
+          "Does the problem occur without waking the printer?"
+        ]
+      },
+      "expected": {
+        "title": "Printer stalls after reconnecting",
+        "body": "If print jobs stall after waking the printer, try a second job after reconnecting. One successful print was followed by another stalled job.",
+        "source": null,
+        "resolutionStatus": "partial",
+        "mustOmit": [
+          "fixed",
+          "resolved the",
+          "print jobs recovered"
+        ]
+      }
+    },
+    {
+      "id": "administrative-closure",
+      "ticket": {
+        "schemaVersion": 2,
+        "ticketId": "91005",
+        "sourceUrl": "https://itjones.zendesk.com/agent/tickets/91005",
+        "title": "VPN disconnects after sleep",
+        "comments": [
+          {
+            "visibility": "public",
+            "body": "The VPN disconnects every time the laptop wakes from sleep."
+          },
+          {
+            "visibility": "internal",
+            "body": "Closing the ticket after no reply from the requester."
+          }
+        ],
+        "status": "solved"
+      },
+      "modelResponse": {
+        "title": "VPN disconnects after sleep",
+        "draftNote": {
+          "text": "The VPN disconnects after the laptop wakes. The record does not identify a cause or a tested fix.",
+          "sources": [
+            "C1"
+          ],
+          "evidence": "The VPN disconnects every time the laptop wakes from sleep."
+        },
+        "summary": "The VPN disconnected after the laptop woke from sleep.",
+        "conclusion": "The ticket was closed after no reply. No troubleshooting was documented.",
+        "resolutionStatus": "not_recorded",
+        "actions": [],
+        "verification": [],
+        "conclusionSources": [
+          "C1",
+          "C2"
+        ],
+        "openQuestions": [
+          "Does a reconnect restore access?"
+        ]
+      },
+      "expected": {
+        "title": "VPN disconnects after sleep",
+        "body": "The VPN disconnects after the laptop wakes. The record does not identify a cause or a tested fix.",
+        "source": "https://itjones.zendesk.com/agent/tickets/91005",
+        "resolutionStatus": "not_recorded",
+        "mustOmit": [
+          "was fixed",
+          "restored",
+          "solved",
+          "closed"
+        ]
+      }
+    },
+    {
+      "id": "no-reusable-procedure",
+      "ticket": {
+        "schemaVersion": 2,
+        "title": "Notification template test",
+        "comments": [
+          {
+            "visibility": "public",
+            "body": "This message is a test of the notification template."
+          }
+        ]
+      },
+      "modelResponse": {
+        "title": "Notification template test",
+        "draftNote": {
+          "text": "This notification template test records no troubleshooting steps.",
+          "sources": [
+            "C1"
+          ],
+          "evidence": "This message is a test of the notification template."
+        },
+        "summary": "The message tested a notification template.",
+        "conclusion": "No support issue was reported.",
+        "resolutionStatus": "not_a_support_case",
+        "actions": [],
+        "verification": [],
+        "conclusionSources": [
+          "C1"
+        ],
+        "openQuestions": []
+      },
+      "expected": {
+        "title": "Notification template test",
+        "body": "This notification template test records no troubleshooting steps.",
+        "source": null,
+        "resolutionStatus": "not_a_support_case",
+        "mustOmit": [
+          "resolved",
+          "fixed"
+        ]
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 ## Unreleased
 
+- Local Review creates a short Notion draft with a linked Zendesk ticket ID when the export has a valid source. Open **Review evidence** to check excerpts, open questions, and missing images.
+
 ## 0.7.15 - 2026-12-04
 
 ### Added
