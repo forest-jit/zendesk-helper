@@ -439,7 +439,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
                         "message": (
                             "Local models ready."
                             if ready
-                            else "A required model is missing. See the setup guide."
+                            else "A required model is missing."
                         ),
                     },
                 )

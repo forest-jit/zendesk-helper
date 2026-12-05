@@ -411,6 +411,8 @@ async function updateHealth() {
     ready = false;
     $('health').textContent = error.message;
   }
+  $('setup-link').hidden = ready;
+  $('model-setup').hidden = ready;
   controls();
 }
 $('return-auto').addEventListener('click', () =>

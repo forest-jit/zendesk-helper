@@ -23,6 +23,8 @@ Exports contain original ticket information, all rendered comments including hid
 3. Choose the raw JSON file. Leave **Read included images too** checked when images matter.
 4. Click **Create summary** when local models are ready. If Ollama is stopped or a summary fails, click **Review evidence manually**.
 
+If Ollama or a required model is missing, open **Setup guide** in the reviewer for installation steps.
+
 Closing the browser tab does not cancel processing. Refreshing the same tab reconnects to its job during that browser session. Restarting the local server loses its in-memory job list; completed files remain on disk.
 
 The reviewer listens on `127.0.0.1` only and talks to downloaded Ollama models. It keeps the chosen raw input in memory rather than saving a second raw copy. Results are saved under:
