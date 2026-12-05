@@ -528,9 +528,10 @@ def validate_summary(value, refs, scrub):
     if value["resolutionStatus"] == "documented" and not (
         value["actions"] and verified and value["conclusionSources"]
     ):
-        value["resolutionStatus"] = "partial" if value["actions"] else "not_recorded"
-        review_notes.append(
-            "The draft omits the claimed fix. Check for a recorded action and reported result."
+        # The draft prose can repeat the claimed fix even if verification was removed.
+        raise ValueError(
+            "The model claimed a fix without enough evidence. Check the ticket for a "
+            "recorded action and reported result, then click Create summary to try again."
         )
     value["reviewNotes"] = review_notes
     return value

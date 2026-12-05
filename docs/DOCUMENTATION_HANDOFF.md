@@ -41,6 +41,8 @@ Each review has its own folder containing `notion-draft.md` and `processed.json`
 
 The reviewer checks excerpts against the redacted messages and corrects a shifted reference only when one message matches. Check that the excerpt supports the advice. A reported fix needs a recorded action and result. Review any pending work under **Check during review**.
 
+If review stops because the model claimed a fix without enough evidence, check the ticket for a recorded action and reported result. Click **Create summary** to try again.
+
 Known identities and common contact patterns are scrubbed before and after text inference. This can miss names, identifiers and context clues. Neither the app nor its output is an anonymization guarantee.
 
 ## 4. Add only the reviewed draft to Notion
