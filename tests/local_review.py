@@ -1,6 +1,7 @@
 """Offline reviewer checks: local request boundaries, job lifetime and useful output shape."""
 
 import json
+import socket
 import sys
 import tempfile
 import threading
@@ -225,6 +226,29 @@ class NativeInputChecks(unittest.TestCase):
             threading.Event(), 3, data,
         )
         self.assertEqual(result, data)
+
+
+class LauncherChecks(unittest.TestCase):
+    def test_occupied_port_falls_back_to_an_available_loopback_port(self):
+        with tempfile.TemporaryDirectory() as folder, socket.socket() as occupied:
+            occupied.bind(("127.0.0.1", 0))
+            occupied.listen()
+            port = occupied.getsockname()[1]
+            output = Path(folder) / "Reviews"
+            argv = ["local_review.py", "--port", str(port), "--open"]
+            with patch.object(local_review, "default_output", return_value=output):
+                with patch.object(sys, "argv", argv):
+                    with patch.object(
+                        local_review.ReviewServer, "serve_forever", autospec=True
+                    ) as serve, patch.object(local_review.webbrowser, "open") as open_page:
+                        local_review.main()
+            serve.assert_called_once()
+            server = serve.call_args.args[0]
+            self.assertEqual(server.server_address[0], "127.0.0.1")
+            self.assertNotEqual(server.server_port, port)
+            self.assertGreater(server.server_port, 0)
+            open_page.assert_called_once_with(server.origin)
+            self.assertFalse((Path(folder) / ".review-server.json").exists())
 
 
 class LocalServerChecks(unittest.TestCase):

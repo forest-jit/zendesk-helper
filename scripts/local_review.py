@@ -173,13 +173,14 @@ class ReviewServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, address, output, processor=process):
+        # A bind failure can call server_close during base initialization.
+        self.ocr_workspace = None
         super().__init__(address, ReviewHandler)
         self.token = secrets.token_urlsafe(32)
         self.output = output
         self.processor = processor
         self.jobs = {}
         self.job_lock = threading.Lock()
-        self.ocr_workspace = None
 
     def server_close(self):
         super().server_close()
