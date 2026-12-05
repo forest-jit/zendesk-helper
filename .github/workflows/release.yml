@@ -57,7 +57,7 @@ jobs:
             dist/*.zip
             dist/*.sha256
             dist/release-notes.md
-            dist/store-*.txt
+            dist/store-description.txt
           if-no-files-found: error
           retention-days: 14
 
@@ -79,4 +79,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" dist/*.zip dist/*.sha256 dist/store-*.txt --verify-tag --draft --title "Jones IT Zendesk Helper $RELEASE_TAG" --notes-file dist/release-notes.md
+          gh release create "$RELEASE_TAG" dist/*.zip dist/*.sha256 dist/store-description.txt --verify-tag --draft --title "Jones IT Zendesk Helper $RELEASE_TAG" --notes-file dist/release-notes.md

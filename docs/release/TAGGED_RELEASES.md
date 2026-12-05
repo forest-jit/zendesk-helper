@@ -2,7 +2,7 @@
 
 A **tag** is a name attached to one exact Git commit. Pushing a tag such as `v0.7.12` asks GitHub to package that exact commit as version `0.7.12`.
 
-The workflow creates a **draft GitHub release** with a store ZIP, a development ZIP, checksums and release notes from CHANGELOG.md. It also builds store-update-notes.txt and store-description.txt for the dashboard. It does not submit to Chrome Web Store or deploy the privacy site. No Google credentials are needed for this stage.
+The workflow creates a **draft GitHub release** with a Store ZIP, a development ZIP, checksums and release notes from CHANGELOG.md. It exports the standing description as `store-description.txt`. No Google credentials are needed for this stage.
 
 The owner authorized preparation of v0.7.13. Store submission is an owner step.
 
@@ -40,7 +40,7 @@ The workflow is `.github/workflows/release.yml`. Normal branch pushes run checks
 
 ## Connect the Chrome Web Store later
 
-Google requires the first item to be created in its dashboard. Once it exists, we can add a separate submission workflow using the store item/publisher IDs and authorized API credentials stored securely in GitHub. The official API supports uploading and submitting later versions for review. This connection is not configured yet.
+Use the [prepare-store-release skill](../../.agents/skills/prepare-store-release/SKILL.md) to fetch and verify the tagged ZIP. The [upload pilot](STORE_UPLOAD_DESIGN.md) uses that ZIP once publisher access is configured and verified. If the Actions artifact expired, use the Store ZIP and matching checksum from the GitHub draft for the tag. Confirm its provenance against the successful tagged run before uploading manually. Forest clicks **Submit for review**.
 
 Chrome automatically distributes approved store updates on its own schedule, subject to organization policy. A local unpacked installation does not turn into the store installation or promise settings/draft migration.
 
@@ -50,8 +50,8 @@ References: [GitHub tag triggers](https://docs.github.com/en/actions/reference/w
 
 CHANGELOG.md is the source for user-facing release notes. Keep each group to five bullets when practical. Say what the user will notice; avoid commit IDs, internal implementation details, vague “improvements” and unsupported claims. Put a fix under Fixed, a new capability under Added, and a change to existing behavior under Changed. Include known limits that affect use. Do not invent empty sections.
 
-Every tag extracts only its matching entry. GitHub gets formatted notes; the store gets plain text appended to the base description from CHROMEWEBSTORE.md. Paste store-description.txt into Store Listing → Description when preparing the next store update, then Save draft. The store uses the long description for update logs; do not assume a separate release-notes field or automatic GitHub synchronization.
+Every tag puts its matching changelog entry in the GitHub release notes. At the next authorized Store update, paste the standing `store-description.txt` into **Store listing → Description** and click **Save draft**. Edit it again when the feature or disclosure copy changes. Use the [Store readiness record](../../CHROMEWEBSTORE.md#detailed-description) for the standing copy if preparing a tag built before this change.
 
-A normal source push runs checks. A version tag prepares a draft release. Publish that GitHub draft when the notes/assets are ready for users. Upload the store ZIP to the existing store item and submit each new version for Google review, even for a small code or CSS change. Google may automate parts of review; it does not promise instant approval. Batch related fixes into one tested release when practical. API automation can upload/submit future updates, but cannot bypass review; it is not configured here.
+A normal source push runs checks. A version tag prepares a draft release. Publish that GitHub draft when the notes and assets are ready for users. Upload the Store ZIP to the existing item. Forest submits each new version for Google review.
 
 The owner reported the first Chrome Web Store publication on November 12, 2026. Current listing: https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf. Do not treat a later GitHub release as confirmation of a later store approval.

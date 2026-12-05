@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn one reviewed changelog entry into GitHub notes and store copy.
+"""Export versioned GitHub notes and the standing Store description.
 
 Never infer changes from commits or copy private bug reports into public notes.
 Missing or duplicate version entries stop the release before publication.
@@ -27,18 +27,11 @@ def entry_for_version(changelog, version):
     return body
 
 
-def plain_text(markdown):
-    text = re.sub(r'^#{1,6}\s+', '', markdown, flags=re.MULTILINE)
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1 (\2)', text)
-    return text.replace('**', '').replace('`', '').strip()
-
-
 def build(tag, output):
     version = release_version(tag)
     body = entry_for_version((ROOT / 'CHANGELOG.md').read_text(), version)
     record = (ROOT / 'CHROMEWEBSTORE.md').read_text()
     description = record.split('## Detailed description\n\n', 1)[1].split('\n## Developer information', 1)[0].strip()
-    update = f"WHAT'S NEW IN {version}\n\n{plain_text(body)}\n"
     downloads = '''
 
 ## Downloads
@@ -51,8 +44,7 @@ These files come from the tagged source after automated checks. A GitHub release
 '''
     output.mkdir(parents=True, exist_ok=True)
     (output / 'release-notes.md').write_text(body + downloads)
-    (output / 'store-update-notes.txt').write_text(update)
-    (output / 'store-description.txt').write_text(description + '\n\n' + update)
+    (output / 'store-description.txt').write_text(description + '\n')
     print(f'Built GitHub release notes and store copy for {version}.')
 
 
