@@ -4,7 +4,7 @@ A Chrome extension for working in Jones IT Zendesk. It runs on `itjones.zendesk.
 
 ## Use the published extension
 
-The Chrome Web Store currently has **v0.7.15**.
+These instructions apply to **v0.7.15**, the version recorded in the December 5, 2026 Store check.
 
 1. [Install Jones IT Zendesk Helper](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf).
 2. Open a ticket, click the extension icon in Chrome, and turn the helper **On**.

@@ -2,7 +2,7 @@
 
 ## Current update
 
-The public listing shows **v0.7.15**, updated December 5, 2026. The publisher reported submitting this update after canceling the v0.7.13 review. The submitted package and listing copy are in the verified GitHub draft. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
+The December 5, 2026 handoff recorded **v0.7.15** on the public listing. A later signed-out check redirected to the Store home page. The publisher reported submitting this update after canceling the v0.7.13 review. The submitted package and listing copy are in the verified GitHub draft. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 
 Install v0.7.15 from the Store in a clean Chrome profile. Check **Following**, the native context panels, and optional Harvest setup. Record the result under T62 in [TASKS.md](TASKS.md).
 
@@ -94,7 +94,7 @@ The reviewed policy source is [PRIVACY.md](docs/release/PRIVACY.md). Hosting out
 
 ## Distribution
 
-The v0.7.15 listing is publicly reachable. The pilot is intended for designated testers. Verify the item’s Distribution setting against the intended audience before changing rollout. An unlisted URL alone does not restrict who can install the extension.
+The December 5 handoff recorded a public v0.7.15 listing. The pilot is intended for designated testers. Verify the item’s Distribution setting against the intended audience before changing rollout. An unlisted URL alone does not restrict who can install the extension.
 
 ## Graphics
 
