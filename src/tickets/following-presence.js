@@ -13,6 +13,7 @@
   const tooltipSelector = '[data-test-id="collision-tooltip"]';
   const markers = '[elementtiming^="ticket_workspace/"]';
   const mounted = new Map();
+  const visibilityAncestors = new Set();
   const tooltip = document.createElement('span');
   tooltip.className = 'zdh-following-tooltip';
   tooltip.setAttribute('aria-hidden', 'true');
@@ -160,12 +161,16 @@
   const observer = new MutationObserver((records) => {
     if (
       frame ||
-      !records.some(({ target }) => {
+      !records.some(({ target, attributeName }) => {
         const element = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
+        const affectsVisibility = visibilityAncestors.has(element);
+        if (attributeName === 'hidden' || attributeName === 'aria-hidden') return affectsVisibility;
         return (
+          (attributeName === 'class' && affectsVisibility) ||
           element?.closest(
             `${avatarSelector}, ${tooltipSelector}, ${titleSelector}, ${tableSubjects}`
-          ) || element?.matches('.workspace, ' + markers)
+          ) ||
+          element?.matches('.workspace, ' + markers)
         );
       })
     )
@@ -180,6 +185,7 @@
     observer.disconnect();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    visibilityAncestors.clear();
     for (const [title, group] of mounted) remove(title, group);
   }
 
@@ -198,7 +204,16 @@
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ['aria-labelledby', 'id', 'src', 'href', 'elementtiming', 'class']
+      attributeFilter: [
+        'aria-labelledby',
+        'id',
+        'src',
+        'href',
+        'elementtiming',
+        'class',
+        'hidden',
+        'aria-hidden'
+      ]
     });
 
     const byTicket = new Map();
@@ -215,15 +230,17 @@
     }
 
     const visibleTitles = new Set();
+    visibilityAncestors.clear();
     for (const title of titles) {
       const link = title.querySelector('a[href]');
       const id = link?.pathname.match(ticketLink)?.[1];
       const viewers = link?.origin === location.origin && byTicket.get(id);
-      if (
-        !viewers ||
-        !title.getClientRects().length ||
-        title.closest('[hidden], [aria-hidden="true"]')
-      )
+      if (!viewers) continue;
+      // Retained cards and rows can reappear when an ancestor changes in place.
+      for (let node = title; node && !visibilityAncestors.has(node); node = node.parentElement) {
+        visibilityAncestors.add(node);
+      }
+      if (!title.getClientRects().length || title.closest('[hidden], [aria-hidden="true"]'))
         continue;
       visibleTitles.add(title);
       render(title, viewers);

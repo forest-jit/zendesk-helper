@@ -293,6 +293,7 @@ test('Ticket lists mirror open ticket viewers and update hover and focus live', 
           body { font: 16px system-ui; margin: 8px }
           [data-test-id=nah-tasks-list] { margin: 0; padding: 0; list-style: none }
           [data-test-id=nah-tasks-list] > li { padding: 12px; overflow: hidden; border: 1px solid }
+          .closed-list { display: none }
         </style>
         <main data-test-id="nah-main">
           <ul data-test-id="nah-tasks-list">
@@ -408,7 +409,7 @@ test('Ticket lists mirror open ticket viewers and update hover and focus live', 
     history.pushState({}, '', '/agent/filters/42');
     document.querySelector('main').insertAdjacentHTML(
       'beforeend',
-      `<table><tbody data-test-id="generic-table-body">
+      `<table id="view-table" hidden><tbody data-test-id="generic-table-body">
         <tr id="view-match" tabindex="0"><td data-test-id="ticket-table-cells-subject">
           <div><a href="/agent/tickets/222">Matching view ticket</a></div>
         </td></tr>
@@ -423,9 +424,21 @@ test('Ticket lists mirror open ticket viewers and update hover and focus live', 
       if (event.key === 'Enter') row.setAttribute('data-activated', 'true');
     });
   });
-  await expect(page.locator('#match').getByRole('group')).toHaveCount(0);
+  await expect(page.locator('#match [data-zdh-following-viewers]')).toHaveCount(0);
+  const table = page.locator('#view-table');
   const row = page.locator('#view-match');
-  await expect(row.getByRole('group')).toHaveCount(1);
+  const rowViewers = row.locator('[data-zdh-following-viewers]');
+  await expect(rowViewers).toHaveCount(0);
+  await table.evaluate((element) => element.removeAttribute('hidden'));
+  await expect(rowViewers).toBeVisible();
+  await table.evaluate((element) => element.setAttribute('aria-hidden', 'true'));
+  await expect(rowViewers).toHaveCount(0);
+  await table.evaluate((element) => element.setAttribute('aria-hidden', 'false'));
+  await expect(rowViewers).toBeVisible();
+  await table.evaluate((element) => element.classList.add('closed-list'));
+  await expect(rowViewers).toHaveCount(0);
+  await table.evaluate((element) => element.classList.remove('closed-list'));
+  await expect(rowViewers).toBeVisible();
   await expect(page.locator('#view-other').getByRole('group')).toHaveCount(0);
   await page.getByRole('link', { name: 'Matching view ticket' }).focus();
   await page.keyboard.press('Tab');
