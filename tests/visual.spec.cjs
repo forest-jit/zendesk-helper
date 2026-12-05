@@ -730,7 +730,7 @@ test('Settings does not guess a preview target when multiple Zendesk tabs are op
   await second.close();
 });
 
-test('short email images stay inline; tall images preview and restore after source changes', async () => {
+test('short email images stay inline; tall images preview and restore after source changes', async ({}, testInfo) => {
   await preferences({
     enabled: true,
     layout: true,
@@ -771,6 +771,7 @@ test('short email images stay inline; tall images preview and restore after sour
     expect((await page.locator('#' + id).boundingBox()).width).toBeGreaterThan(100);
   }
   await expect(page.locator('#portrait-screen')).toHaveAttribute('data-zdh-message-image', 'true');
+  const portraitSource = await page.locator('#portrait-screen').getAttribute('src');
   // A portrait thumbnail itself can be smaller than 64×64. Recheck its authored size,
   // rather than mistaking our thumbnail for a native icon during reconciliation.
   await page.locator('#portrait-screen').evaluate((e) => {
@@ -792,16 +793,131 @@ test('short email images stay inline; tall images preview and restore after sour
   });
   await expect(page.locator('#portrait-screen')).not.toHaveAttribute('data-zdh-message-image');
   await expect(page.locator('#portrait-screen')).not.toHaveAttribute('role', 'button');
-  await page.locator('#tall-screen').click();
-  await expect(page.locator('[data-zdh-image-lightbox]')).toBeVisible();
+  const tall = page.locator('#tall-screen');
+  const dialog = page.getByRole('dialog', { name: 'tall-screen' });
+  const close = dialog.getByRole('button', { name: 'Close image preview' });
+  await tall.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
+  for (const key of ['Tab', 'Tab', 'Shift+Tab', 'Shift+Tab']) {
+    await page.keyboard.press(key);
+    await expect(close).toBeFocused({ timeout: 1000 });
+  }
   await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(tall).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toHaveCount(0);
+  await expect(tall).toBeFocused();
   await page
     .locator('#tall-screen')
     .evaluate((e) => (e.src = document.querySelector('#short-banner').src));
   await expect(page.locator('#tall-screen')).not.toHaveAttribute('data-zdh-message-image');
   await expect(page.locator('#tall-screen')).not.toHaveAttribute('role', 'button');
+
+  // Exercise focus return to a native trigger, which remains focusable when Helper is Off.
+  const portrait = page.locator('#portrait-screen');
+  await portrait.evaluate((image, source) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Native image button');
+    button.style.width = 'min(100%, 180px)';
+    image.before(button);
+    button.append(image);
+    image.style.width = '100%';
+    image.style.height = 'auto';
+    image.src = source;
+  }, portraitSource);
+  const nativeTrigger = page.getByRole('button', { name: 'Native image button' });
+  await expect(nativeTrigger).toHaveAttribute('data-zdh-preview-trigger', 'true');
+  const nativeDialog = page.getByRole('dialog', { name: 'portrait-screen' });
+  const nativeClose = nativeDialog.getByRole('button', { name: 'Close image preview' });
+  const zoom = (factor) =>
+    worker.evaluate(
+      async ({ url, factor }) => {
+        const [tab] = await chrome.tabs.query({ url });
+        await chrome.tabs.setZoomSettings(tab.id, { mode: 'automatic', scope: 'per-tab' });
+        await chrome.tabs.setZoom(tab.id, factor);
+        return chrome.tabs.getZoom(tab.id);
+      },
+      { url: page.url(), factor }
+    );
+  const geometry = [];
+  for (const [width, factor, theme, forcedColors] of [
+    [1280, 1, 'midnight', 'none'],
+    [1100, 1, 'daylight', 'none'],
+    [1100, 1.25, 'midnight', 'none'],
+    [1100, 1.25, 'daylight', 'none'],
+    [1100, 1.25, 'midnight', 'active']
+  ]) {
+    await preferences({ theme });
+    await expect(page.locator('html')).toHaveAttribute('data-zdh-theme', theme);
+    await page.setViewportSize({ width, height: 850 });
+    expect(await zoom(factor)).toBe(factor);
+    await page.emulateMedia({ forcedColors });
+    await nativeTrigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(nativeClose).toBeFocused();
+    const full = nativeDialog.getByRole('img', { name: 'portrait-screen' });
+    await expect(full).toHaveAttribute('src', portraitSource);
+    const dimensions = await nativeClose.evaluate((button) => {
+      const close = button.getBoundingClientRect();
+      const image = button.nextElementSibling.getBoundingClientRect();
+      const style = getComputedStyle(button);
+      return {
+        viewport: [innerWidth, innerHeight],
+        closeInsets: [close.top, innerWidth - close.right, innerHeight - close.bottom, close.left],
+        imageInsets: [image.top, innerWidth - image.right, innerHeight - image.bottom, image.left],
+        closePadding: [
+          style.paddingTop,
+          style.paddingRight,
+          style.paddingBottom,
+          style.paddingLeft
+        ],
+        height: close.height,
+        gap: image.top - close.bottom,
+        focus: button.matches(':focus-visible') && style.outlineStyle === 'solid',
+        colors: [style.color, style.backgroundColor, style.outlineColor]
+      };
+    });
+    expect(dimensions.closeInsets.every((inset) => inset >= 15)).toBe(true);
+    expect(dimensions.imageInsets.every((inset) => inset >= 15)).toBe(true);
+    expect(dimensions.closePadding).toEqual(['6px', '12px', '6px', '12px']);
+    expect(dimensions.height).toBeGreaterThanOrEqual(35);
+    expect(dimensions.gap).toBeGreaterThanOrEqual(11);
+    expect(dimensions.focus).toBe(true);
+    geometry.push({ width, factor, theme, forcedColors, ...dimensions });
+    if (process.env.ZDH_T97_EVIDENCE) {
+      await page.screenshot({
+        path: testInfo.outputPath(`preview-${width}-${factor}-${theme}-${forcedColors}.png`)
+      });
+    }
+    await page.mouse.click(4, 4);
+    await expect(nativeDialog).toHaveCount(0);
+    await expect(nativeTrigger).toBeFocused();
+  }
+  if (process.env.ZDH_T97_EVIDENCE) {
+    await fs.writeFile(
+      testInfo.outputPath('preview-geometry.json'),
+      JSON.stringify(geometry, null, 2)
+    );
+  }
+  await nativeTrigger.focus();
+  await page.keyboard.press('Enter');
+  await expect(nativeClose).toBeFocused();
   await preferences({ enabled: false });
+  await expect(nativeDialog).toHaveCount(0);
   await expect(page.locator('[data-zdh-image-preview]')).toHaveCount(0);
+  await expect(nativeTrigger).not.toHaveAttribute('data-zdh-preview-trigger');
+  await expect(portrait).not.toHaveAttribute('data-zdh-message-image');
+  await expect(portrait).toHaveAttribute('src', portraitSource);
+  const requester = page.getByRole('textbox', { name: 'Requester' });
+  await requester.focus();
+  await expect(requester).toBeFocused();
+  const previousFieldValue = await requester.inputValue();
+  expect(previousFieldValue).toBe('Taylor Baxter');
   expect(await page.evaluate(() => globalThis.__nativeActions.submitClicks)).toBe(0);
   await page.close();
 });

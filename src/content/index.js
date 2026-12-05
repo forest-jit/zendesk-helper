@@ -1273,36 +1273,47 @@
   function closeImageLightbox() {
     const lightbox = document.querySelector('[data-zdh-image-lightbox]');
     if (!lightbox) return;
-    const returnId = lightbox.dataset.returnId;
+    lightbox.close();
     lightbox.remove();
-    if (returnId)
-      document
-        .querySelector(`[data-zdh-preview-trigger][data-zdh-preview-id="${CSS.escape(returnId)}"]`)
-        ?.focus();
   }
-  function openImageLightbox(image) {
+  function openImageLightbox(image, trigger) {
     closeImageLightbox();
-    const lightbox = document.createElement('div');
+    const lightbox = document.createElement('dialog');
     lightbox.dataset.zdhImageLightbox = 'true';
-    lightbox.dataset.returnId = image.dataset.zdhPreviewId;
-    lightbox.tabIndex = -1;
-    lightbox.setAttribute('role', 'dialog');
-    lightbox.setAttribute('aria-modal', 'true');
     lightbox.setAttribute('aria-label', image.alt || 'Image preview');
-    const backdrop = document.createElement('button');
-    backdrop.type = 'button';
-    backdrop.dataset.zdhImageBackdrop = 'true';
-    backdrop.setAttribute('aria-label', 'Close image preview');
-    backdrop.addEventListener('click', closeImageLightbox);
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.autofocus = true;
+    closeButton.textContent = 'Close image preview';
+    const dismiss = () => {
+      closeImageLightbox();
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    };
+    closeButton.addEventListener('click', dismiss);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) dismiss();
+    });
+    lightbox.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      dismiss();
+    });
+    lightbox.addEventListener('keydown', (event) => {
+      // Close is the sole tab stop. Keep Tab from cycling into the browser chrome.
+      if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    });
     const full = image.cloneNode();
     full.removeAttribute('id');
     full.removeAttribute('data-zdh-message-image');
     full.removeAttribute('data-zdh-preview-id');
+    full.removeAttribute('data-zdh-preview-trigger');
     full.removeAttribute('tabindex');
     full.removeAttribute('role');
-    lightbox.append(backdrop, full);
+    lightbox.append(closeButton, full);
     document.body.append(lightbox);
-    lightbox.focus();
+    lightbox.showModal();
   }
   const imageBindings = new Map();
   let imageMeasurements = new WeakMap();
@@ -1406,7 +1417,7 @@
         (event) => {
           if (!enabled || !layout) return;
           event.preventDefault();
-          openImageLightbox(image);
+          openImageLightbox(image, trigger);
         },
         { signal: abort.signal }
       );
@@ -1415,7 +1426,7 @@
         (event) => {
           if (enabled && layout && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault();
-            openImageLightbox(image);
+            openImageLightbox(image, trigger);
           }
         },
         { signal: abort.signal }
@@ -1923,7 +1934,7 @@
       if (!image) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      openImageLightbox(image);
+      openImageLightbox(image, image.closest('[data-zdh-preview-trigger]'));
     },
     true
   );
@@ -1934,8 +1945,8 @@
       if (image && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        openImageLightbox(image);
-      } else if (event.key === 'Escape') closeImageLightbox();
+        openImageLightbox(image, image.closest('[data-zdh-preview-trigger]'));
+      }
     },
     true
   );

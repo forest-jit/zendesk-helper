@@ -183,31 +183,53 @@ table[data-test-id='generic-table'] :is(th, td) {
 
 [data-zdh-image-lightbox] {
   position: fixed;
-  z-index: 2147483647;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 56px;
-  background: var(--zdh-lightbox-scrim);
-}
-
-[data-zdh-image-lightbox] img {
-  position: relative;
-  z-index: 1;
-  max-width: min(1100px, 92vw);
-  max-height: 82vh;
-  border-radius: 12px;
-  box-shadow: 0 24px 64px var(--zdh-lightbox-shadow);
-}
-[data-zdh-image-backdrop] {
-  position: absolute;
-  inset: 0;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  padding: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
   border: 0;
   background: transparent;
-  cursor: zoom-out;
+}
+[data-zdh-image-lightbox][open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 12px;
+  place-items: center;
+}
+[data-zdh-image-lightbox]::backdrop {
+  background: var(--zdh-lightbox-scrim);
+}
+[data-zdh-image-lightbox] > button {
+  justify-self: end;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--zdh-theme-control-border, ButtonText);
+  border-radius: 4px;
+  background: var(--zdh-theme-surface, ButtonFace);
+  color: var(--zdh-theme-text, ButtonText);
+  font: 600 13px/20px system-ui;
+  text-align: center;
+  cursor: pointer;
+}
+[data-zdh-image-lightbox] > button:hover {
+  background: var(--zdh-theme-hover, ButtonFace);
+}
+[data-zdh-image-lightbox] > button:focus-visible {
+  outline: 2px solid var(--zdh-theme-focus, Highlight);
+  outline-offset: 2px;
+}
+[data-zdh-image-lightbox] img {
+  max-inline-size: min(1100px, 100%);
+  max-block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px var(--zdh-lightbox-shadow);
 }
 [data-zdh-conversation-disclosure]:active {
   filter: brightness(0.92);
