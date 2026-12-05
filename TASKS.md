@@ -6,8 +6,6 @@
 
 ## Next — needs another person
 
-- [ ] **T102 — Show ticket viewers across Zendesk lists.** The packaged regression failed on the original v0.7.18 ZIP and passed on the candidate. A matching list can hide and reappear through inline styles without losing the viewer badge. In signed-in Chrome, verify hover, Tab, spacing and removal with a second authorized agent. Include CC when populated. Repeat on a fresh Store install after publication. [Candidate](https://github.com/forest-jit/zendesk-helper/pull/28)
-
 - [ ] **T61 — First Harvest grant in Arc/Chrome.** v0.7.11 starts optional permission approval from the authorized Settings click (the earlier popup path remains guarded) in the background, then saves/registers after approval even if the popup closes. Consent, closed-popup, denial and sender regressions pass. The fresh v0.7.18 unpacked Chrome candidate had no Harvest access. Check the real prompt in Arc and Chrome, including cancellation, popup closure, reopening and permission removal.
 
 - [ ] **T55 — Reporting rollout and store notes.** Shared Internal Tools page now uses a prominent Submit a ticket button that creates and opens a freeform card. New ticket template is default for all views, with Zendesk Helper/New defaults and optional behavior/screenshot prompts; seven unwanted tracking properties removed; behavior and screenshots go in the ticket body. Browser create/open and defaults passed; clearly labeled example card retained. Original form stays closed and is superseded. Internal Tools remains org view-only; database now allows view/create plus Created by → Can edit. Test creation, creator attribution, own-card editing and screenshot upload from a coworker account before rollout. Store update notes are generated, not saved/published in the dashboard.
@@ -33,6 +31,8 @@
 Add a line: `- [ ] Short request — what should be different when it works.`
 
 ## Later — external rollout
+
+- [ ] **T102 — Check expanded viewer lists on the published build.** Forest approved merging v0.7.18 using the live v0.7.15 Following check in T89 and packaged coverage for the expanded lists. Both versions use the same native presence source, tooltip and departure logic. The inline-style regression failed on the original v0.7.18 ZIP and passed on the candidate. Check the expanded lists, including CC when populated, on a fresh Store install after publication. [PR #28](https://github.com/forest-jit/zendesk-helper/pull/28)
 
 - [ ] **T92 — Verify evidence-assisted Local Review on a staff setup.** The development ZIP adds **Review evidence manually** with optional Apple Vision OCR. Automatic review remains available. The original and 4B pipelines hit memory limits on the test Mac. Qwen 0.8B and 2B fit but delivered 0/5 and 1/5 scored facts. The assisted comparison preserved 5/5 with scripted reviewer input, and the packaged workflow passed 13 synthetic cases. The Store ZIP payload is unchanged.
   - [x] Verify the model pins and compare resource use and draft quality on the 24 GB M4 Pro.
