@@ -135,7 +135,7 @@
   }
 }
 /* Preserve list spacing without recoloring native tables. */
-table[data-test-id='generic-table'] :is(th, td) {
+html[data-zdh-enabled] table[data-test-id='generic-table'] :is(th, td) {
   padding: 12px 16px !important;
 }
 

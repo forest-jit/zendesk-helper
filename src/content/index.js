@@ -1826,6 +1826,7 @@
   globalThis.zdTitleHelper = {
     configure(options) {
       enabled = true;
+      document.documentElement.setAttribute('data-zdh-enabled', '');
       layout = Boolean(options.layout);
       context = Boolean(options.context);
       armed = Boolean(options.manual);
@@ -1850,6 +1851,7 @@
     },
     setEnabled(value) {
       if (value) return this.configure({ layout: false, context: false, manual: true });
+      document.documentElement.removeAttribute('data-zdh-enabled');
       globalThis.zdhThemePage.apply(selectedTheme, false);
       globalThis.zdhTicketTools?.clear();
       globalThis.zdhFollowingPresence?.clear();

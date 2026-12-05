@@ -127,6 +127,39 @@ test.afterAll(async () => {
   if (profile) await fs.rm(profile, { recursive: true, force: true });
 });
 
+test('Views keep native row spacing with Helper Off', async () => {
+  await preferences({ enabled: false, theme: 'native', queueRefresh: 15 });
+  const page = await context.newPage();
+  const view = 'https://itjones.zendesk.com/agent/filters/222';
+  await page.route(view, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><style>th,td {padding: 2px 7px}</style>
+        <button data-test-id="views_views-list_header-refresh">Refresh</button>
+        <span data-test-id="views_views-header-last-refreshed">Updated just now</span>
+        <table data-test-id="generic-table"><thead><tr><th scope="col">Subject</th></tr></thead>
+          <tbody><tr><td>Example ticket</td></tr></tbody></table>`
+    })
+  );
+  await page.goto(view);
+  const cell = page.getByRole('cell', { name: 'Example ticket' });
+  const header = page.getByRole('columnheader', { name: 'Subject' });
+  const queueStatus = page.locator('[data-zdh-queue-status]');
+  await expect(cell).toHaveCSS('padding', '2px 7px');
+  await expect(header).toHaveCSS('padding', '2px 7px');
+
+  await preferences({ enabled: true });
+  await expect(queueStatus).toHaveText(/Refresh every 15s|Auto-refresh paused/);
+  await expect(cell).toHaveCSS('padding', '12px 16px');
+  await expect(header).toHaveCSS('padding', '12px 16px');
+
+  await preferences({ enabled: false });
+  await expect(queueStatus).toHaveCount(0);
+  await expect(header).toHaveCSS('padding', '2px 7px');
+  await expect(cell).toHaveCSS('padding', '2px 7px');
+  await page.close();
+});
+
 for (const theme of ['midnight', 'daylight']) {
   test(`${theme}: presence well follows theme and restores native colors`, async () => {
     await preferences({ enabled: true, theme });

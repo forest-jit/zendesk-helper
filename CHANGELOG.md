@@ -6,6 +6,7 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 - If **Copy Markdown** is blocked, Local Review shows the error beside **Download Notion draft**.
 - Open **Setup guide** in Local Review when Ollama or a required model is missing.
+- Turning Helper Off restores Zendesk’s native table spacing.
 
 - Local Review can open redacted ticket evidence when Ollama is unavailable. Save a review record or confirm a short draft before copying or downloading it.
 

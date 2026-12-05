@@ -71,6 +71,8 @@ This is protection around helper operations, **not continuous backup of everythi
 | Idle queue refresh | Views refresh at 10/15/30/60 seconds, or Off | [`tools.js → syncQueue`](../src/tickets/tools.js) clicks the existing view Refresh action. It pauses around typing, selections, menus, recent interaction, offline state and hidden tabs. It never reloads a ticket page. Default: 15 seconds. |
 | Quiet feedback | Success does not add a toast | Visible results—changed mode, restored draft, clipboard paste or download—carry the confirmation. Errors, conflicts, recovery instructions, progress and title Undo remain visible. |
 
+Turn Helper **Off** to restore Zendesk’s native table row spacing.
+
 Zendesk shows who's viewing or editing a ticket in **Also here**. The panel uses the selected Helper theme colors. Zendesk supplies the avatars and activity. Availability depends on the Zendesk plan. [Zendesk's agent collision guide](https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision)
 
 In **Agent Home → Following**, hover over a viewer’s avatar or press **Tab** to focus it and see their name and activity. The ticket must already be open in your Zendesk workspace. The avatar disappears when Zendesk clears that viewer.
