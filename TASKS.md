@@ -6,6 +6,8 @@
 
 ## Next — needs another person
 
+- [ ] **T102 — Show ticket viewers across Zendesk lists.** The packaged regression failed on the original v0.7.18 ZIP and passed on the candidate. A matching list can hide and reappear through inline styles without losing the viewer badge. In signed-in Chrome, verify hover, Tab, spacing and removal with a second authorized agent. Include CC when populated. Repeat on a fresh Store install after publication. [Candidate](https://github.com/forest-jit/zendesk-helper/pull/28)
+
 - [ ] **T61 — First Harvest grant in Arc/Chrome.** v0.7.11 starts optional permission approval from the authorized Settings click (the earlier popup path remains guarded) in the background, then saves/registers after approval even if the popup closes. New consent/closed-popup/denial/sender regressions, aggregate checks, formatting and packaged browser tests pass. Before release, test a fresh real permission prompt in Arc and Chrome, including cancellation, popup closure, reopening and permission removal. Existing Store access is already granted; do not claim the new path has had a live first-grant check.
 
 - [ ] **T55 — Reporting rollout and store notes.** Shared Internal Tools page now uses a prominent Submit a ticket button that creates and opens a freeform card. New ticket template is default for all views, with Zendesk Helper/New defaults and optional behavior/screenshot prompts; seven unwanted tracking properties removed; behavior and screenshots go in the ticket body. Browser create/open and defaults passed; clearly labeled example card retained. Original form stays closed and is superseded. Internal Tools remains org view-only; database now allows view/create plus Created by → Can edit. Test creation, creator attribution, own-card editing and screenshot upload from a coworker account before rollout. Store update notes are generated, not saved/published in the dashboard.
@@ -13,8 +15,6 @@
 - [ ] **T05 — Screen-reader walkthrough.** Keyboard controls, widths/zoom, forced-colors and native merge required-field feedback checked. Desktop native column handles are hidden while the fixed helper layout is active and return with Off. A screen-reader user still needs to check reading order, announcements and focus. No accessibility certification claimed.
 
 ## Inbox
-
-- [ ] **T102 — Show ticket viewers across Zendesk lists.** [PR #25](https://github.com/forest-jit/zendesk-helper/pull/25) adds viewer avatars to matching open tickets in Agent Home, Views and search. Packaged tests cover hover, Tab, departure, Helper Off and lists that reappear in place. Verify spacing and removal in signed-in Chrome with two authorized agents, including CC when populated. Repeat on a fresh Store install after publication.
 
 - [ ] **T86 · Verify native ticket viewer hover.** In Chrome with unpacked v0.7.12, keyboard focus showed the active agent's name and Editing status in the ticket-header tooltip with Helper Off and On in Midnight. An earlier Off check confirmed the Viewing accessibility label. Pointer hover is still unverified. macOS blocked programmatic pointer control, and Mouse Keys activation could not be confirmed.
 
