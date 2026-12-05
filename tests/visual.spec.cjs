@@ -1125,6 +1125,19 @@ for (const width of [999, 1100, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('https://itjones.zendesk.com/agent/tickets/222');
 
+    // The mode switch waits for the native rich-text editor after the selector changes.
+    await page.locator('#reply').evaluate((textarea) => {
+      const wrapper = document.createElement('div');
+      wrapper.dataset.testId = textarea.dataset.testId;
+      const editor = document.createElement('div');
+      editor.id = textarea.id;
+      editor.dataset.testId = 'omnicomposer-rich-text-ckeditor';
+      editor.contentEditable = 'true';
+      editor.setAttribute('aria-label', textarea.getAttribute('aria-label'));
+      wrapper.append(editor);
+      textarea.replaceWith(wrapper);
+    });
+
     const status = page.getByRole('combobox', { name: 'Status', exact: true });
     const publicReply = page.getByRole('radio', { name: 'Public reply', exact: true });
     const internalNote = page.getByRole('radio', { name: 'Internal note', exact: true });
@@ -1140,6 +1153,7 @@ for (const width of [999, 1100, 1280]) {
     await page.keyboard.press('ArrowRight');
     await expect(internalNote).toHaveAttribute('aria-checked', 'true');
     await expect(internalNote).toBeFocused();
+    await expect(page.locator('[data-mode-notice]')).toBeEmpty();
     await expect(
       page.locator('[data-test-id="omnichannel-channel-switcher-button"]')
     ).toHaveAttribute('aria-label', 'Internal note');
