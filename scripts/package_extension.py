@@ -12,6 +12,7 @@ RUNTIME_SUFFIXES = {".js", ".css", ".html"}
 DEVELOPMENT_FILES = [
     "scripts/process_ticket.py",
     "scripts/local_review.py",
+    "scripts/local_review_ocr.swift",
     "Start Local Review.command",
     "local-review/index.html",
     "local-review/app.js",

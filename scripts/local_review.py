@@ -1,25 +1,168 @@
 #!/usr/bin/env python3
-"""Run the local export reviewer. Only loopback and downloaded Ollama models are used.
+"""Run automatic and manual reviews of ticket exports over loopback.
 
 The browser sends a chosen JSON file to this process. Raw input stays in memory;
 review files go to a private local folder. Nothing is published to Notion.
 """
 import argparse
+import base64
 import json
 import secrets
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import time
 import threading
 import uuid
 import webbrowser
 import os
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from process_ticket import local_models, process
+from process_ticket import (
+    build_draft,
+    evidence_chunks,
+    image_bytes,
+    local_models,
+    process,
+    redactor,
+    review_markdown,
+    ticket_source,
+    validate_summary,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_UPLOAD = 64 * 1024 * 1024
+
+
+MAX_MANUAL_JOBS = 6
+MAX_ACTION = 32 * 1024
+MAX_EVIDENCE = 1024 * 1024
+MAX_IMAGES = 3
+MEDIA_SECRET = re.compile(r"(?im)^(\s*(?:access |refresh |auth )?token\s*[:=]\s*)\S+")
+
+
+class ReviewConflict(ValueError):
+    pass
+
+
+class ReviewCanceled(Exception):
+    pass
+
+
+def run_local(command, cancel, timeout, data=None):
+    """Give cancellation and timeouts ownership of the native subprocess tree."""
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(
+        command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL, start_new_session=True,
+    ) as child, ThreadPoolExecutor(max_workers=1) as io:
+        # Communicate once so a slow child startup cannot strand a partially written image
+        # in the input pipe. Cancellation kills the process group and unblocks that call.
+        exchange = io.submit(child.communicate, data)
+        while not cancel.is_set() and time.monotonic() < deadline:
+            try:
+                output, _ = exchange.result(timeout=0.1)
+                if child.returncode:
+                    raise subprocess.CalledProcessError(child.returncode, command)
+                return output
+            except FutureTimeout:
+                continue
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        if cancel.is_set():
+            raise ReviewCanceled
+        raise subprocess.TimeoutExpired(command, timeout)
+
+
+def manual_record(evidence, scrub, data):
+    title, body, state = (data.get(name, "") for name in ("title", "body", "state"))
+    if (
+        not isinstance(title, str) or len(title) > 160
+        or not isinstance(body, str) or len(body) > 2400
+        or len(body.split()) > 120
+        or state not in ("unresolved", "documented")
+    ):
+        raise ValueError("Choose a review state and keep the draft within 120 words.")
+    originals = {item["id"]: item["text"] for item in evidence["sourceReferences"]}
+
+    def literal(role):
+        selection = data.get(role)
+        if selection is None:
+            return None
+        if not isinstance(selection, dict):
+            raise ValueError("Choose a message and its literal excerpt.")
+        key, excerpt = selection.get("id"), selection.get("excerpt")
+        if (
+            not isinstance(key, str) or not isinstance(excerpt, str)
+            or not 16 <= len(excerpt.strip()) <= 2000
+            or excerpt.strip() not in originals.get(key, "")
+        ):
+            raise ValueError("Copy a literal excerpt of at least 16 characters from the selected message.")
+        return {"sources": [key], "evidence": excerpt.strip(), "text": excerpt.strip()}
+
+    support, action, outcome = (literal(role) for role in ("support", "action", "outcome"))
+    if state == "documented":
+        if not action or not outcome:
+            raise ValueError("Select evidence for both the recorded action and the reported result.")
+        # Same-message roles are valid. The T91 checks cover literal support and known
+        # closure/pending patterns. The reviewer is responsible for semantic agreement.
+        try:
+            validate_summary({
+                "title": "Recorded fix", "summary": action["text"], "conclusion": outcome["text"],
+                "draftNote": dict(action), "resolutionStatus": "documented", "actions": [action],
+                "verification": [outcome], "conclusionSources": list(dict.fromkeys(
+                    action["sources"] + outcome["sources"]
+                )), "openQuestions": [],
+            }, evidence["sourceReferences"], scrub)
+        except ValueError as error:
+            raise ValueError("Choose an actual completed action and a reported technical result.") from error
+
+    visual = data.get("visual", False)
+    if not isinstance(visual, bool) or (
+        visual and not (evidence["imageObservations"] or evidence["missingMedia"] or evidence["imagesSkippedByChoice"])
+    ):
+        raise ValueError("Check the original screenshot before confirming an observation.")
+    return {
+        "authoredBy": "reviewer", "state": state, "title": scrub(title), "body": scrub(body),
+        "support": support, "action": action, "outcome": outcome, "originalImageChecked": visual,
+        "source": evidence["source"], "sourceIssue": evidence["sourceIssue"],
+        "imageObservations": evidence["imageObservations"], "missingMedia": evidence["missingMedia"],
+    }
+
+
+def manual_draft(record):
+    if not any(record[role] for role in ("support", "action", "outcome", "originalImageChecked")):
+        raise ValueError("Select supporting evidence or check the original screenshot before previewing.")
+    if not record["title"].strip() or not record["body"].strip():
+        raise ValueError("Enter a title and a short draft before previewing.")
+    # Keep the reviewer-authored prose as entered. T91's automatic path can append
+    # a verification sentence from the model, which manual review does not need.
+    draft = build_draft({
+        "title": record["title"], "draftNote": {"text": record["body"]},
+        "resolutionStatus": "not_recorded",
+    }, {})
+    draft.update(source=record["source"], sourceIssue=record["sourceIssue"])
+    return draft
+
+
+def write_private(folder, name, text):
+    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(text)
+            stream.close()
+            temporary.replace(folder / name)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def default_output():
@@ -36,24 +179,37 @@ class ReviewServer(ThreadingHTTPServer):
         self.processor = processor
         self.jobs = {}
         self.job_lock = threading.Lock()
+        self.ocr_workspace = None
+
+    def server_close(self):
+        super().server_close()
+        if self.ocr_workspace:
+            self.ocr_workspace.cleanup()
 
     @property
     def origin(self):
         return "http://127.0.0.1:" + str(self.server_port)
 
-    def start_review(self, ticket, read_images):
+    def start_review(self, ticket, read_images, mode="automatic"):
         with self.job_lock:
-            if any(job["state"] == "running" for job in self.jobs.values()):
+            if any(job["state"] in ("running", "canceling") for job in self.jobs.values()):
                 return None
+            if mode == "manual":
+                # Keep automatic results available for the lifetime of the server.
+                manual_keys = [key for key, job in self.jobs.items() if job["mode"] == "manual"]
+                if len(manual_keys) >= MAX_MANUAL_JOBS:
+                    self.jobs.pop(manual_keys[0])
             key = uuid.uuid4().hex
             self.jobs[key] = {
                 "id": key,
                 "state": "running",
-                "stage": "Checking local models",
+                "stage": "Preparing evidence" if mode == "manual" else "Checking local models",
+                "mode": mode,
             }
-        thread = threading.Thread(
-            target=self.run_review, args=(key, ticket, read_images), daemon=True
-        )
+            if mode == "manual":
+                self.jobs[key]["_cancel"] = threading.Event()
+        worker = self.prepare_manual if mode == "manual" else self.run_review
+        thread = threading.Thread(target=worker, args=(key, ticket, read_images), daemon=True)
         thread.start()
         return key
 
@@ -87,6 +243,128 @@ class ReviewServer(ThreadingHTTPServer):
                 self.jobs[key].update(
                     state="error", stage="Review stopped", error=str(error)
                 )
+
+
+    def ocr_binary(self, cancel):
+        if sys.platform != "darwin":
+            return None
+        # Use the configured tools directly. Invoking the system swiftc shim on a
+        # Mac without tools can open an installer prompt.
+        try:
+            developer = run_local(["/usr/bin/xcode-select", "-p"], cancel, 2).decode().strip()
+            compiler = Path(developer) / "usr/bin/swiftc"
+            if not developer or not compiler.is_file():
+                return None
+            if not self.ocr_workspace:
+                self.ocr_workspace = tempfile.TemporaryDirectory(prefix="local-review-ocr-")
+            binary = Path(self.ocr_workspace.name) / "read-image"
+            if not binary.is_file():
+                pending = binary.with_suffix(".building")
+                try:
+                    sdk = run_local(["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"],
+                                    cancel, 5).decode().strip()
+                    run_local([str(compiler), "-sdk", sdk, "-O",
+                               str(ROOT / "scripts/local_review_ocr.swift"),
+                               "-o", str(pending)], cancel, 35)
+                    pending.replace(binary)
+                finally:
+                    pending.unlink(missing_ok=True)
+            return binary
+        except (OSError, subprocess.SubprocessError, UnicodeError):
+            return None
+
+    def prepare_manual(self, key, ticket, read_images):
+        cancel = self.jobs[key]["_cancel"]
+        try:
+            scrub_ticket = redactor(ticket)
+
+            def scrub(text):
+                return scrub_ticket(MEDIA_SECRET.sub(r"\1[SECRET]", text))
+
+            references = []
+            if any(comment.get("body", "").strip() for comment in ticket["comments"]):
+                _, references = evidence_chunks(ticket, scrub)
+            if sum(len(row["text"]) for row in references) > MAX_EVIDENCE:
+                raise ValueError("This message history is too large for manual review. Choose a smaller export.")
+            source, issue = ticket_source(ticket)
+            observations, missing = [], []
+            media = ticket.get("media", [])
+            has_embedded_images = any(isinstance(item.get("dataUrl"), str) and
+                                      item["dataUrl"].startswith("data:image/")
+                                      for item in media[:MAX_IMAGES])
+            binary = self.ocr_binary(cancel) if read_images and has_embedded_images else None
+            if read_images:
+                for index, item in enumerate(media[:MAX_IMAGES], 1):
+                    if cancel.is_set():
+                        raise ReviewCanceled
+                    image_id = "image-" + str(index).zfill(3)
+                    reason = "Apple Vision OCR unavailable. Check the original screenshot."
+                    try:
+                        if not isinstance(item.get("dataUrl", ""), str):
+                            raise ValueError("Image bytes unavailable")
+                        raw = base64.b64decode(image_bytes(item, None, False), validate=True)
+                        if binary:
+                            result = run_local([str(binary)], cancel, 5, raw)
+                            notes = scrub(result.decode()).strip()
+                            if notes:
+                                observations.append({"id": image_id, "notes": notes, "verified": False})
+                                continue
+                            reason = "No readable text. Check the original screenshot."
+                    except (ValueError, OSError, subprocess.SubprocessError):
+                        reason = "Image unavailable, unreadable or timed out. Check the original screenshot."
+                    missing.append({"id": image_id, "reason": reason})
+            skipped = len(media) - len(observations) - len(missing)
+            prepared = {
+                "source": source, "sourceIssue": issue, "sourceReferences": references,
+                "imageObservations": observations, "missingMedia": missing,
+                "sourceCommentCount": len(ticket["comments"]), "imagesAnalyzed": len(observations),
+                "imagesSkippedByChoice": skipped,
+            }
+            with self.job_lock:
+                if cancel.is_set():
+                    raise ReviewCanceled
+                self.jobs[key].update(state="prepared", stage="Evidence ready",
+                                      evidence=prepared, _scrub=scrub)
+        except ReviewCanceled:
+            with self.job_lock:
+                self.jobs[key].update(state="canceled", stage="Review canceled")
+        except Exception as error:
+            message = str(error) if isinstance(error, ValueError) else "Evidence could not be prepared."
+            with self.job_lock:
+                self.jobs[key].update(state="error", stage="Review stopped", error=message)
+
+    def assisted_action(self, key, action, data):
+        with self.job_lock:
+            job = self.jobs.get(key, {})
+            if job.get("mode") != "manual":
+                raise LookupError
+            if action == "cancel":
+                if job["state"] in ("running", "canceling"):
+                    job["_cancel"].set()
+                    job.update(state="canceling", stage="Canceling review")
+                else:
+                    self.jobs.pop(key)
+                return {"state": self.jobs.get(key, {}).get("state", "canceled")}
+            if job["state"] != "prepared":
+                raise ReviewConflict("Prepare the evidence before continuing.")
+            record = manual_record(job["evidence"], job["_scrub"], data)
+            folder = self.output / key
+            if action == "record":
+                write_private(folder, "review-record.json", json.dumps(record, indent=2) + "\n")
+                return {"saved": True}
+            draft = manual_draft(record)
+            if action == "preview":
+                nonce = secrets.token_urlsafe(24)
+                job["_preview"] = (nonce, data)
+                return {"preview": nonce, "draft": draft}
+            nonce = data.pop("preview", None)
+            if (nonce, data) != job.get("_preview"):
+                raise ReviewConflict("Preview the current draft before confirming.")
+            markdown = review_markdown(draft)
+            if nonce != job.get("_confirmed"):
+                write_private(folder, "notion-draft.md", markdown)
+                job["_confirmed"] = nonce
+            return {"draft": draft, "markdown": markdown}
 
 
 class ReviewHandler(BaseHTTPRequestHandler):
@@ -185,7 +463,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 )
             if len(parts) == 3:
                 return self.send(
-                    200, {key: value for key, value in job.items() if key != "folder"}
+                    200, {key: value for key, value in job.items() if key != "folder" and not key.startswith("_")}
                 )
             name = parts[3]
             if job["state"] == "ready" and name in [
@@ -210,17 +488,27 @@ class ReviewHandler(BaseHTTPRequestHandler):
             return self.send(
                 403, {"error": "The request did not come from this local review page."}
             )
-        if urlsplit(self.path).path != "/api/jobs":
+        path = urlsplit(self.path).path
+        match = re.fullmatch(r"/api/jobs/([a-f0-9]{32})/(record|preview|confirm|cancel)", path)
+        if path != "/api/jobs" and not match:
             return self.send(404, {"error": "Not found."})
+        if match:
+            self.connection.settimeout(15)
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= MAX_UPLOAD:
+            if not 0 < length <= (MAX_ACTION if match else MAX_UPLOAD):
                 return self.send(
                     413, {"error": "Choose a ticket export smaller than 64 MB."}
                 )
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError("Unsupported request structure")
+            if match:
+                result = self.server.assisted_action(*match.groups(), data)
+                return self.send(200, result)
+            mode = data.get("mode", "automatic")
+            if mode not in ("automatic", "manual"):
+                raise ValueError("Choose a review mode.")
             ticket = data.get("ticket")
             if (
                 not isinstance(ticket, dict)
@@ -240,14 +528,30 @@ class ReviewHandler(BaseHTTPRequestHandler):
             read_images = data.get("readImages", True)
             if not isinstance(read_images, bool):
                 raise ValueError("Choose whether to read images.")
-        except (ValueError, TypeError, RecursionError):
+            if mode == "manual" and (
+                not isinstance(ticket.get("media", []), list)
+                or any(not isinstance(item, dict) for item in ticket.get("media", []))
+                or not isinstance(ticket.get("title", ""), str)
+                or any(not isinstance(ticket.get(field, ""), str) for field in ("organization", "requester"))
+                or sum(len(c.get("body", "")) for c in ticket["comments"]) > MAX_EVIDENCE
+            ):
+                raise ValueError("Unsupported export or oversized history.")
+        except LookupError:
+            return self.send(404, {"error": "This manual review is no longer available."})
+        except ReviewConflict as error:
+            return self.send(409, {"error": str(error)})
+        except (ValueError, TypeError, RecursionError) as error:
+            if match:
+                return self.send(400, {"error": str(error)})
             return self.send(
                 400,
                 {
                     "error": "Choose a valid raw ticket JSON export. The file was not changed."
                 },
             )
-        key = self.server.start_review(ticket, read_images)
+        except OSError:
+            return self.send(500, {"error": "Could not read or save the review. Try again."})
+        key = self.server.start_review(ticket, read_images, mode)
         if key is None:
             return self.send(
                 409,

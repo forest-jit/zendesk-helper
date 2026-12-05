@@ -4,6 +4,8 @@ Changes to Jones IT Zendesk Helper, written for the people using it.
 
 ## Unreleased
 
+- Local Review can open redacted ticket evidence when Ollama is unavailable. Save a review record or confirm a short draft before copying or downloading it.
+
 - Local Review creates a short Notion draft with a linked Zendesk ticket ID when the export has a valid source. Open **Review evidence** to check excerpts, open questions, and missing images.
 - Tab stays inside an open ticket image preview. Use **Close image preview** or **Escape** to return focus to the thumbnail.
 

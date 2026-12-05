@@ -19,9 +19,9 @@ Exports contain original ticket information, all rendered comments including hid
 ## 2. Open the local reviewer
 
 1. In the project folder, double-click **Start Local Review.command**. Keep its terminal window open.
-2. The review page opens in your usual browser. Check that it says **Local models ready**.
+2. The review page opens in your usual browser.
 3. Choose the raw JSON file. Leave **Read included images too** checked when images matter.
-4. Click **Create summary**. Progress shows the current stage.
+4. Click **Create summary** when local models are ready. If Ollama is stopped or a summary fails, click **Review evidence manually**.
 
 Closing the browser tab does not cancel processing. Refreshing the same tab reconnects to its job during that browser session. Restarting the local server loses its in-memory job list; completed files remain on disk.
 
@@ -32,6 +32,15 @@ The reviewer listens on `127.0.0.1` only and talks to downloaded Ollama models. 
 ```
 
 Each review has its own folder containing `notion-draft.md` and `processed.json`. Downloads create another copy where your browser normally saves files. Stop the local server with Control–C when finished.
+
+### Review evidence manually
+
+1. Open **Find supporting excerpts** to search the redacted messages. For a documented fix, copy an exact excerpt for the recorded action and another for the reported result. Both can come from the same message. Choose **Unresolved** for an open check, a limited workaround or an unclear outcome.
+2. If screenshots matter, check the originals through the Zendesk ticket link. Apple Vision can show unverified text from up to three included images on a Mac with configured Swift tools. Review the messages when OCR is unavailable or images could not be read. No tools or models are installed by this option.
+3. Click **Save review record** to keep evidence and notes locally without making a Notion draft. To export a draft, write a title and up to 120 words, select supporting evidence, and click **Preview draft**. Check that the wording follows from the evidence. Click **Confirm fix draft** or **Confirm unresolved draft** to enable copy and download. Changes require a fresh preview and confirmation.
+4. Use **Cancel manual review** while evidence is being prepared. **Back to automatic** leaves the file selected and closes the editor. Past saves stay in their review folders. A page refresh can reconnect to prepared evidence, but clears unsaved editor text.
+
+A manual review can save `review-record.json` and `notion-draft.md` independently. The app never saves a second copy of the raw export.
 
 ## 3. Check the result
 
