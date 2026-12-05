@@ -5,6 +5,12 @@
 ## In progress
 
 - [ ] **T92 — Speed up local screenshot processing.** Benchmark the current pipeline, Apple Vision OCR, and small local vision models on a 24 GB M4 Pro. Ship the fastest configuration that preserves supported technical facts, including screenshots that contain the only useful evidence. Use the locked T91 draft contract and synthetic cases. Run one workload at a time and record quality, elapsed time and memory before choosing a model.
+  - [ ] Freeze the synthetic corpus and scoring. Keep the six T91 cases fixed, record expected results, and reserve the holdout cases for evaluation.
+  - [ ] Verify the local test setup. Record the installed runtime, backend, model and projector digests, quantization, context and cloud-disabled loopback configuration. Capture offline smoke evidence.
+  - [ ] Measure the existing Mistral and Qwen2.5-VL 3B pipeline, then Apple Vision OCR with Qwen3.5 4B and conditional 4B vision. Save cold and warm timings, stage costs, edits and memory for each arm.
+  - [ ] Compare Qwen3.5 9B and Gemma 4 12B on the same difficult screenshots and ordinary controls. Use the pinned Gemma 4 E4B fallback if 12B fails the runtime or memory preflight. Test an MLX variant or Inkling 2 Mini only when the results identify a concrete gap, and record why each was tested or excluded.
+  - [ ] Select the candidate. Record material fact and exact-label recovery, unsupported claims, seeded data exposure, median and p95 latency, memory pressure and swap. Use the target of at least 90% material-fact recovery, zero invented resolutions or leaks, warm p95 within 15 seconds for ordinary text and 45 seconds for up to three images, and no sustained memory pressure or over 512 MiB swap growth. Note misses and keep the passing fallback.
+  - [ ] Implement and verify the selected path. Check offline operation, cancellation, retry, missing model, image timeout and text-only fallback. Run deterministic regressions and a smoke test on a second target-class Mac or staff setup. Link the final PR and scores.
 
 ## Next — needs another person
 
