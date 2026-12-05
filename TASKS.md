@@ -4,7 +4,7 @@
 
 ## In progress
 
-- [ ] **T91 — Shorten the Notion draft.** Produce a concise, reusable knowledge-base note with the Zendesk ticket ID linked as its source. Keep supporting excerpts and uncertainty available during review, including when the record has no confirmed fix. Copy and download must agree on the draft and source link. Keep the Notion paste or import check open until observed.
+- [ ] **T91 — Shorten the Notion draft.** Produce a concise, reusable knowledge-base note with the Zendesk ticket ID linked as its source. Keep supporting excerpts and uncertainty available during review, including when the record has no confirmed fix. Copy and download must agree on the draft and source link. Keep the Notion paste or import check open until observed. Review and CI are tracked in [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18).
 
 ## Next — needs another person
 
@@ -24,11 +24,21 @@
 
 - [ ] **T93 — Start local summary review from Zendesk.** From the active ticket, start a private review in one action after setup. Preserve raw export and the existing Solved save flow. Cover missing setup, cancellation, and interrupted handoff.
 
-- [ ] **T94 — Shorten browser testing feedback.** Measure packaged Chromium and live Chrome separately. Improve the slowest repeatable steps while preserving the packaged suite, screenshot checks, and live acceptance.
+- [ ] **T94 — Shorten browser testing feedback.** Measure packaged Chromium and live Chrome separately. Improve the slowest repeatable steps while preserving the packaged suite, screenshot checks, and live acceptance. Five synthetic runs per suite traced the cost to a missing composer editor in three width cases. A fixture-only experiment reduced the median behavior suite from 18.71 to 9.75 seconds and the visual suite from 19.37 to 10.52 seconds. Keep every assertion and verify that the native mode switch succeeds. Live Chrome timing remains open.
 
-- [ ] **T95 — Keep Following cards compact with viewer avatars.** Check long subjects, names, and previews, sparse and crowded cards, keyboard access, and native updates. Viewers stay discoverable without obscuring ticket text or adding extra rows on crowded cards.
+- [ ] **T95 — Keep Following cards compact with viewer avatars.** Check long subjects, names, and previews, sparse and crowded cards, keyboard access, and native updates. Viewers stay discoverable without obscuring ticket text or adding extra rows on crowded cards. The bounded row added 36 CSS px with viewers and 0 without across 180 synthetic comparisons of two layouts. Crowded inline metadata gained a line. Live inventory found only one card per available Following tab. Representative live geometry remains open.
 
-- [ ] **T96 — Audit spacing and visual fit across Helper features.** Run the Impeccable audit against the package and authorized live samples. Record reproducible crowding, clipped controls, and accessibility issues. Queue each confirmed behavior change in its own item.
+- [ ] **T96 — Audit spacing and visual fit across Helper features.** Run the Impeccable audit against the package and authorized live samples. Record reproducible crowding, clipped controls, and accessibility issues. Queue each confirmed behavior change in its own item. The synthetic audit is complete. T97–T101 track follow-up changes. Signed-in layout, native controls and T86 pointer hover remain open.
+
+- [ ] **T97 — Keep keyboard focus in the ticket image preview.** Tab and Shift+Tab stay within the open preview. Escape returns focus to the thumbnail. Check Off cleanup and keyboard use at 1100×850 and 125% zoom.
+
+- [ ] **T98 — Restore native View row spacing with Helper Off.** Match the native row height and padding on the same View after turning Helper Off. Verify the row sizing on a signed-in View and keep auto-refresh working.
+
+- [ ] **T99 — Show clipboard errors beside Copy Markdown.** With clipboard write rejected, show the error and the download fallback together at desktop and 320 px. Keep focus on the copy control and announce the error.
+
+- [ ] **T100 — Link model setup from the reviewer.** When a required model is missing, the reviewer provides a keyboard-accessible Setup guide link. Check unavailable runtime, missing model and ready states.
+
+- [ ] **T101 — Reduce repeated layout on received-image resize.** Compare layout passes in the same 24-image fixture while preserving the height threshold for full-size preview. Check real resizing before prioritizing implementation.
 
 Add a line: `- [ ] Short request — what should be different when it works.`
 
