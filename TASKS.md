@@ -4,7 +4,13 @@
 
 ## In progress
 
-- [ ] **T97 — Keep keyboard focus in the ticket image preview.** Tab and Shift+Tab stay within the open preview. Escape returns focus to the thumbnail. Check Off cleanup and keyboard use at 1100×850 and 125% zoom. Regression: both tab directions keep keyboard focus inside the open preview. Escape and Close return focus to the invoking image. Verify no background ticket action.
+- [ ] **T92 — Speed up local screenshot processing.** Benchmark the current pipeline, Apple Vision OCR, and small local vision models on a 24 GB M4 Pro. Ship the fastest configuration that preserves supported technical facts, including screenshots that contain the only useful evidence. Use the locked T91 draft contract and synthetic cases. Run one workload at a time and record quality, elapsed time and memory before choosing a model. The original baseline and Qwen 4B hit memory limits on the current Mac. Compare smaller models and an evidence-assisted manual fallback with the usual apps open.
+  - [x] Freeze the synthetic corpus and scoring. Keep the six T91 cases fixed, record expected results, and reserve the holdout cases for evaluation.
+  - [ ] Verify the local test setup. Record the installed runtime, backend, model and projector digests, quantization, context and cloud-disabled loopback configuration. Capture offline smoke evidence.
+  - [ ] Measure the existing Mistral and Qwen2.5-VL 3B pipeline, then Apple Vision OCR with Qwen3.5 4B and conditional 4B vision. Save cold and warm timings, stage costs, edits and memory for each arm.
+  - [ ] Test Qwen3.5 0.8B and 2B on a matched synthetic panel. Compare against evidence-assisted manual review when inference cannot run or the output fails validation. Revisit Qwen 9B, Gemma 4, MLX or Inkling only if measurements justify their resource cost on the target Mac.
+  - [ ] Select the candidate. Record material fact and exact-label recovery, unsupported claims, seeded data exposure, median and p95 latency, memory pressure and swap. Use the target of at least 90% material-fact recovery, zero invented resolutions or leaks, warm p95 within 15 seconds for ordinary text and 45 seconds for up to three images, and no sustained memory pressure or over 512 MiB swap growth. Note misses and keep the passing fallback.
+  - [ ] Implement and verify the selected path. Check offline operation, cancellation, retry, missing model, image timeout and text-only fallback. Run deterministic regressions and a smoke test on a second target-class Mac or staff setup. Link the final PR and scores.
 
 ## Next — needs another person
 
@@ -40,13 +46,7 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 ## Later — external rollout
 
-- [ ] **T92 — Speed up local screenshot processing.** Benchmark the current pipeline, Apple Vision OCR, and small local vision models on a 24 GB M4 Pro. Ship the fastest configuration that preserves supported technical facts, including screenshots that contain the only useful evidence. Use the locked T91 draft contract and synthetic cases. Run one workload at a time and record quality, elapsed time and memory before choosing a model. Three pinned models are staged. Inference waits for normal idle memory pressure on the Mac. The 20-minute watch logged 81 warning samples before any model load. Resume after five consecutive normal idle readings.
-  - [x] Freeze the synthetic corpus and scoring. Keep the six T91 cases fixed, record expected results, and reserve the holdout cases for evaluation.
-  - [ ] Verify the local test setup. Record the installed runtime, backend, model and projector digests, quantization, context and cloud-disabled loopback configuration. Capture offline smoke evidence.
-  - [ ] Measure the existing Mistral and Qwen2.5-VL 3B pipeline, then Apple Vision OCR with Qwen3.5 4B and conditional 4B vision. Save cold and warm timings, stage costs, edits and memory for each arm.
-  - [ ] Compare Qwen3.5 9B and Gemma 4 12B on the same difficult screenshots and ordinary controls. Use the pinned Gemma 4 E4B fallback if 12B fails the runtime or memory preflight. Test an MLX variant or Inkling 2 Mini only when the results identify a concrete gap, and record why each was tested or excluded.
-  - [ ] Select the candidate. Record material fact and exact-label recovery, unsupported claims, seeded data exposure, median and p95 latency, memory pressure and swap. Use the target of at least 90% material-fact recovery, zero invented resolutions or leaks, warm p95 within 15 seconds for ordinary text and 45 seconds for up to three images, and no sustained memory pressure or over 512 MiB swap growth. Note misses and keep the passing fallback.
-  - [ ] Implement and verify the selected path. Check offline operation, cancellation, retry, missing model, image timeout and text-only fallback. Run deterministic regressions and a smoke test on a second target-class Mac or staff setup. Link the final PR and scores.
+- [ ] **T97 — Verify image-preview focus in signed-in Chrome and the published build.** [PR #22](https://github.com/forest-jit/zendesk-helper/pull/22) merged for v0.7.16. The keyboard regression failed on v0.7.15 and passed on v0.7.16. All 25 packaged cases and macOS visual comparisons passed. Verify both tab directions, focus return and Off cleanup at desktop and 1100×850 with 125% zoom on a signed-in candidate. Check a fresh Store installation after publication.
 
 - [ ] **T91 — Verify the short Notion draft with a local model and Notion.** [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18) merged at `3c6693e`. Six fictional cases matched across preview, clipboard and download. All 25 packaged tests and macOS visual comparisons passed. Verify actual model output during T92 and check that the linked ticket ID survives paste or import on an authorized private Notion page.
 
