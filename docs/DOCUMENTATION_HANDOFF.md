@@ -56,7 +56,7 @@ Known identities and common contact patterns are scrubbed before and after text 
 
 ## 4. Add only the reviewed draft to Notion
 
-Choose **Download Notion draft** or **Copy Markdown**. Check for an existing article, then paste or import the Markdown into your intended page. Edit the advice and remove any remaining personal information before sharing. Verify that the linked Zendesk ticket ID opens the right ticket. Paste and import are still pending verification in a private Notion test page.
+Choose **Download Notion draft** or **Copy Markdown**. If the browser blocks copying, use the download button next to the error. Check for an existing article, then paste or import the Markdown into your intended page. Edit the advice and remove any remaining personal information before sharing. Verify that the linked Zendesk ticket ID opens the right ticket. Paste and import are still pending verification in a private Notion test page.
 
 A fictional example:
 
