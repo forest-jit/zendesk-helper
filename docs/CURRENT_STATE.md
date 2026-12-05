@@ -9,6 +9,8 @@
 
 ## Resume work
 
+- The development ZIP offers **Review evidence manually** in Local Review, even with Ollama stopped. Mac Vision OCR is optional. The Store payload stays the same. Staff setup, reviewer effort and private Notion import remain open under T92. [Local Review guide](DOCUMENTATION_HANDOFF.md)
+
 - Start from the latest `main`. Read the [workflow](WORKFLOW.md) and use [TASKS.md](../TASKS.md) for the queue and acceptance evidence. The [Store upload workflow](../.github/workflows/store-upload.yml) verified publisher access with [a read-only GitHub run](https://github.com/forest-jit/zendesk-helper/actions/runs/47542573487/attempts/2). The first live upload awaits authorization for a future tag.
 - Use Node 24 and Python 3. Follow the [development guide](DEVELOPMENT.md) for source, package, and browser checks.
 - Use the [presentation runbook](PRESENTATION.md) for the demo and the [moving-computer guide](MOVING_COMPUTERS.md) for setup on another Mac. The [previous handoff](https://github.com/forest-jit/zendesk-helper/blob/e01575803a7cb9804cca8c077b68b35b70630f92/docs/CURRENT_STATE.md) retains the detailed evidence.

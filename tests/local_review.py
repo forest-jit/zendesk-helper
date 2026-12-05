@@ -216,6 +216,17 @@ class SummaryChecks(unittest.TestCase):
                 self.assertNotIn("prairie@example.test", json.dumps(result))
 
 
+class NativeInputChecks(unittest.TestCase):
+    def test_slow_native_start_reads_the_complete_input(self):
+        data = b"x" * 131072
+        result = local_review.run_local(
+            [sys.executable, "-c",
+             "import sys, time; time.sleep(0.3); sys.stdout.buffer.write(sys.stdin.buffer.read())"],
+            threading.Event(), 3, data,
+        )
+        self.assertEqual(result, data)
+
+
 class LocalServerChecks(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
@@ -299,6 +310,161 @@ class LocalServerChecks(unittest.TestCase):
                 return job
             time.sleep(0.01)
         self.fail("The review did not finish.")
+
+    def test_manual_retention_preserves_automatic_results_and_downloads(self):
+        self.release.set()
+        ticket = {"comments": [{"body": "A test message for the review."}]}
+
+        def start(mode=None):
+            data = {"ticket": ticket, "readImages": False}
+            if mode:
+                data["mode"] = mode
+            key = json.load(self.request("/api/jobs", data))["id"]
+            return key, self.wait_for_review(key)
+
+        original, job = start()
+        self.assertEqual(job["state"], "ready")
+
+        manual_keys = []
+        for _ in range(7):
+            key, job = start("manual")
+            self.assertEqual(job["state"], "prepared")
+            manual_keys.append(key)
+        self.assertEqual(start()[1]["state"], "ready")
+
+        original_path = "/api/jobs/" + original
+        self.assertEqual(json.load(self.request(original_path))["state"], "ready")
+        with self.request(original_path + "/notion-draft.md") as response:
+            self.assertEqual(response.read(), b"A reviewed draft")
+        with self.request(original_path + "/processed.json") as response:
+            self.assertEqual(json.load(response)["markdown"], "A reviewed draft")
+
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request("/api/jobs/" + manual_keys[0])
+        self.assertEqual(error.exception.code, 404)
+        for key in manual_keys[1:]:
+            with self.request("/api/jobs/" + key) as response:
+                self.assertEqual(json.load(response)["state"], "prepared")
+
+    def test_assisted_record_preview_and_confirm_are_separate(self):
+        sentence = "Cleared the stale reservation. The final DHCP lease renewed successfully."
+        ticket = {
+            "ticketId": "920018", "title": "DHCP",
+            "comments": [{"body": sentence}],
+        }
+        self.server.processor = lambda *_args, **_kw: self.fail("Ollama path called")
+        key = json.load(self.request("/api/jobs", {
+            "mode": "manual", "ticket": ticket, "readImages": False,
+        }))["id"]
+        job = self.wait_for_review(key)
+        self.assertEqual(job["state"], "prepared")
+        self.assertEqual(job["evidence"]["sourceReferences"][0]["text"], sentence)
+        folder = Path(self.folder.name) / key
+        self.assertFalse(folder.exists())
+        path = "/api/jobs/" + key
+        content = {"state": "documented", "title": "DHCP lease renewal",
+                   "body": "Cleared the stale reservation. The final DHCP lease renewed successfully.",
+                   "action": {"id": "C1", "excerpt": "Cleared the stale reservation."},
+                   "outcome": {"id": "C1", "excerpt": "The final DHCP lease renewed successfully."}}
+        with self.request(path + "/record", content) as response:
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+        self.assertTrue((folder / "review-record.json").is_file())
+        preview = json.load(self.request(path + "/preview", content))
+        self.assertNotIn("markdown", preview)
+        self.assertFalse((folder / "notion-draft.md").exists())
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request(path + "/notion-draft.md")
+        self.assertEqual(error.exception.code, 404)
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request(path + "/confirm", {**content, "body": "Edited", "preview": preview["preview"]})
+        self.assertEqual(error.exception.code, 409)
+        self.assertFalse((folder / "notion-draft.md").exists())
+        preview = json.load(self.request(path + "/preview", content))
+        body = {**content, "preview": preview["preview"]}
+        confirmed = json.load(self.request(path + "/confirm", body))
+        self.assertEqual(confirmed["markdown"], (folder / "notion-draft.md").read_text())
+        self.assertIn("[Zendesk #920018](https://itjones.zendesk.com/agent/tickets/920018)", confirmed["markdown"])
+        self.assertEqual(json.load(self.request(path + "/confirm", body)), confirmed)
+
+    def test_assisted_unavailable_media_and_bad_source_stay_reviewable(self):
+        ticket = {
+            "ticketId": "8", "sourceUrl": "https://itjones.zendesk.com/agent/tickets/9",
+            "comments": [{"body": "Contact prairie@example.test. No DHCP lease was offered."}],
+            "media": [{"dataUrl": "data:image/png;base64,AAAA"}],
+        }
+        with patch.object(self.server, "ocr_binary", return_value=None):
+            key = json.load(self.request("/api/jobs", {"mode": "manual", "ticket": ticket}))["id"]
+            job = self.wait_for_review(key)
+        evidence = job["evidence"]
+        self.assertIsNone(evidence["source"])
+        self.assertIn("different tickets", evidence["sourceIssue"])
+        self.assertNotIn("prairie@example.test", json.dumps(evidence))
+        self.assertIn("Apple Vision OCR unavailable", evidence["missingMedia"][0]["reason"])
+        path = "/api/jobs/" + key
+        content = {"state": "unresolved", "title": "DHCP lease", "body": "No DHCP lease was offered.",
+                   "support": {"id": "C1", "excerpt": "No DHCP lease was offered."}}
+        for suffix, body in [
+            ("/preview", {**content, "support": {"id": "C1", "excerpt": "An invented exact quotation."}}),
+            ("/record", {**content, "state": "documented", "action": content["support"]}),
+        ]:
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.request(path + suffix, body)
+            self.assertEqual(error.exception.code, 400)
+        preview = json.load(self.request(path + "/preview", content))
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request(path + "/confirm", {**content, "preview": preview["preview"]}, token=False)
+        self.assertEqual(error.exception.code, 403)
+        self.request(path + "/record", content).close()
+        self.assertFalse((Path(self.folder.name) / key / "notion-draft.md").exists())
+        self.request(path + "/cancel", {}).close()
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request(path + "/confirm", {**content, "preview": preview["preview"]})
+        self.assertEqual(error.exception.code, 404)
+
+    def test_assisted_cancel_releases_preparation_and_allows_retry(self):
+        ticket = {"comments": [{"body": "No DHCP lease was offered."}],
+                  "media": [{"dataUrl": "data:image/png;base64,AAAA"}]}
+        started = threading.Event()
+
+        def wait_for_cancel(cancel):
+            started.set()
+            if not cancel.wait(2):
+                raise AssertionError("Cancellation was not propagated")
+            raise local_review.ReviewCanceled
+
+        with patch.object(self.server, "ocr_binary", side_effect=wait_for_cancel):
+            key = json.load(self.request("/api/jobs", {"mode": "manual", "ticket": ticket}))["id"]
+            self.assertTrue(started.wait(1))
+            self.request("/api/jobs/" + key + "/cancel", {}).close()
+            limit = time.monotonic() + 2
+            while time.monotonic() < limit:
+                job = json.load(self.request("/api/jobs/" + key))
+                if job["state"] == "canceled":
+                    break
+                time.sleep(0.01)
+            self.assertEqual(job["state"], "canceled")
+        self.assertFalse((Path(self.folder.name) / key).exists())
+        retry = json.load(self.request("/api/jobs", {
+            "mode": "manual", "ticket": ticket, "readImages": False,
+        }))["id"]
+        self.assertEqual(self.wait_for_review(retry)["state"], "prepared")
+
+    def test_assisted_failed_save_can_retry_the_same_confirmation(self):
+        ticket = {"comments": [{"body": "No DHCP lease was offered."}]}
+        key = json.load(self.request("/api/jobs", {"mode": "manual", "ticket": ticket}))["id"]
+        self.assertEqual(self.wait_for_review(key)["state"], "prepared")
+        path = "/api/jobs/" + key
+        content = {"state": "unresolved", "title": "DHCP", "body": "No DHCP lease was offered.",
+                   "support": {"id": "C1", "excerpt": "No DHCP lease was offered."}}
+        preview = json.load(self.request(path + "/preview", content))
+        payload = {**content, "preview": preview["preview"]}
+        with patch.object(local_review, "write_private", side_effect=OSError):
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.request(path + "/confirm", payload)
+            self.assertEqual(error.exception.code, 500)
+        self.assertFalse((Path(self.folder.name) / key).exists())
+        result = json.load(self.request(path + "/confirm", payload))
+        self.assertIn("No DHCP lease was offered.", result["markdown"])
 
     def test_contradictory_draft_is_never_exposed_for_copy_or_download(self):
         closure = "Ticket closed for inactivity because we received no response."

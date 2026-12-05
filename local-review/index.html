@@ -21,18 +21,74 @@
           ><input id="read-images" type="checkbox" checked />Read included images too</label
         >
         <p class="secondary">
-          Images go to the local vision model with their original pixels. Unavailable images are
-          reported.
+          Automatic summaries use the local vision model. Manual review uses Apple Vision when
+          available.
         </p>
-        <button id="start" disabled>Create summary</button>
+        <div class="actions">
+          <button id="start" disabled>Create summary</button>
+          <button id="manual-start" class="secondary-button" disabled>
+            Review evidence manually
+          </button>
+          <button id="cancel-manual" class="secondary-button" hidden>Cancel manual review</button>
+        </div>
         <p id="progress" role="status"></p>
         <p id="error" role="alert" hidden></p>
       </section>
       <section id="review" aria-labelledby="review-heading" hidden>
-        <h2 id="review-heading">Notion draft</h2>
+        <h2 id="review-heading" tabindex="-1">Notion draft</h2>
         <p class="review-note">
           Check the advice, source and any remaining personal information before sharing.
         </p>
+        <div id="manual-editor" hidden>
+          <p id="manual-source">
+            <a id="manual-link" target="_blank" rel="noopener noreferrer"></a>
+          </p>
+          <p id="manual-source-issue" class="secondary" hidden></p>
+          <p><a href="#source-messages">Find supporting excerpts</a></p>
+          <label for="manual-state">Resolution in the record</label>
+          <p>
+            <select id="manual-state">
+              <option value="unresolved">Unresolved</option>
+              <option value="documented">Documented fix</option>
+            </select>
+          </p>
+          <div id="manual-support">
+            <label for="support-id">Supporting message ID</label>
+            <p><input id="support-id" placeholder="C1" maxlength="8" size="8" /></p>
+            <label for="support-excerpt">Supporting excerpt</label>
+            <p><textarea id="support-excerpt" rows="2" cols="24" maxlength="2000"></textarea></p>
+          </div>
+          <div id="manual-fix" hidden>
+            <p>
+              Copy literal excerpts from the messages below. Both roles can use the same message.
+            </p>
+            <label for="action-id">Action message ID</label>
+            <p><input id="action-id" placeholder="C1" maxlength="8" size="8" /></p>
+            <label for="action-excerpt">Recorded action excerpt</label>
+            <p><textarea id="action-excerpt" rows="2" cols="24" maxlength="2000"></textarea></p>
+            <label for="outcome-id">Result message ID</label>
+            <p><input id="outcome-id" placeholder="C1" maxlength="8" size="8" /></p>
+            <label for="outcome-excerpt">Reported result excerpt</label>
+            <p><textarea id="outcome-excerpt" rows="2" cols="24" maxlength="2000"></textarea></p>
+          </div>
+          <label id="manual-visual-label" class="check" hidden>
+            <input id="manual-visual" type="checkbox" />I checked the original screenshot in the
+            source ticket.
+          </label>
+          <label for="manual-title">Draft title</label>
+          <p><input id="manual-title" maxlength="160" size="24" /></p>
+          <label for="manual-body">Draft text</label>
+          <p class="secondary">
+            Use up to 120 words. For a documented fix, include the action and reported result.
+          </p>
+          <p><textarea id="manual-body" rows="4" cols="24" maxlength="2400"></textarea></p>
+          <div class="actions">
+            <button id="save-record" class="secondary-button">Save review record</button>
+            <button id="prepare-preview">Preview draft</button>
+            <button id="return-auto" class="secondary-button">Back to automatic</button>
+          </div>
+          <p id="manual-status" role="status"></p>
+        </div>
         <div id="draft-preview" hidden>
           <h3 id="draft-title"></h3>
           <p id="draft-body"></p>
@@ -42,44 +98,54 @@
           <p id="source-issue" class="secondary" hidden></p>
         </div>
         <p id="legacy-draft" class="source-message" hidden></p>
-        <div class="actions">
+        <div id="confirm-actions" class="actions" hidden>
+          <button id="confirm-draft">Confirm draft</button>
+        </div>
+        <div id="draft-actions" class="actions">
           <button id="markdown">Download Notion draft</button>
           <button id="copy" class="secondary-button">Copy Markdown</button>
         </div>
         <details id="review-evidence">
           <summary>Review evidence</summary>
-          <div id="draft-evidence" hidden>
-            <h4>Excerpt supporting the draft</h4>
-            <p id="draft-reference" class="secondary"></p>
-            <blockquote id="draft-excerpt"></blockquote>
-          </div>
-          <h4>Summary</h4>
-          <p id="summary"></p>
-          <h4>Conclusion</h4>
-          <p id="conclusion"></p>
-          <p id="resolution" class="secondary"></p>
-          <h4>What the messages show</h4>
-          <ul id="actions"></ul>
-          <h4>Reported verification</h4>
-          <ul id="verification"></ul>
-          <div id="review-checks" hidden>
-            <h4>Check during review</h4>
-            <ul id="review-notes"></ul>
-          </div>
-          <div id="legacy-knowledge" hidden>
-            <h4>Notes worth documenting</h4>
-            <div id="knowledge"></div>
-          </div>
-          <div id="open-questions" hidden>
-            <h4>Questions still open</h4>
-            <ul id="questions"></ul>
+          <div id="automatic-evidence">
+            <div id="draft-evidence" hidden>
+              <h4>Excerpt supporting the draft</h4>
+              <p id="draft-reference" class="secondary"></p>
+              <blockquote id="draft-excerpt"></blockquote>
+            </div>
+            <h4>Summary</h4>
+            <p id="summary"></p>
+            <h4>Conclusion</h4>
+            <p id="conclusion"></p>
+            <p id="resolution" class="secondary"></p>
+            <h4>What the messages show</h4>
+            <ul id="actions"></ul>
+            <h4>Reported verification</h4>
+            <ul id="verification"></ul>
+            <div id="review-checks" hidden>
+              <h4>Check during review</h4>
+              <ul id="review-notes"></ul>
+            </div>
+            <div id="legacy-knowledge" hidden>
+              <h4>Notes worth documenting</h4>
+              <div id="knowledge"></div>
+            </div>
+            <div id="open-questions" hidden>
+              <h4>Questions still open</h4>
+              <ul id="questions"></ul>
+            </div>
           </div>
           <details id="source-messages">
-            <summary>Check cited messages</summary>
+            <summary id="source-messages-label">Check cited messages</summary>
             <p class="secondary">
               These are redacted copies of the exported messages. C1 means the first exported
               message.
             </p>
+            <div id="manual-search" hidden>
+              <label for="evidence-search">Find a message</label>
+              <input id="evidence-search" type="search" size="24" />
+              <p id="evidence-count" class="secondary" role="status"></p>
+            </div>
             <div id="message-evidence"></div>
           </details>
           <details id="images" hidden>
@@ -96,13 +162,13 @@
       </section>
       <footer>
         <p>
-          The chosen file stays on this Mac. Only the local server and downloaded Ollama models
-          process it.
+          The chosen file stays on this Mac. Automatic summaries use downloaded Ollama models.
+          Manual review can use Apple Vision for screenshot text.
         </p>
         <p>Raw input is not saved by the reviewer. Review files stay on your computer.</p>
         <p>
-          Keep Ollama and this local server running until the review finishes. Closing the browser
-          tab does not cancel a running review.
+          Keep this local server running until the review finishes. Automatic summaries also need
+          Ollama. Closing the browser tab leaves the current job running.
         </p>
       </footer>
     </main>
