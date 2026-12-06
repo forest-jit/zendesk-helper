@@ -47,8 +47,6 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 
 - [ ] **T91 — Verify the short Notion draft with a local model and Notion.** [PR #18](https://github.com/forest-jit/zendesk-helper/pull/18) merged the short draft. Six fictional cases matched across preview, clipboard and download. A private synthetic Markdown draft in Notion retained the linked ticket ID when read back. A real assisted review also retained its source link. Automatic output still needs a local model quality check.
 
-- [ ] **T90 — Automate Chrome Web Store package uploads.** [PR #16](https://github.com/forest-jit/zendesk-helper/pull/16) merged after source and packaged browser checks passed. Google Cloud federation is configured for the Store workflow on `main`, and the dashboard confirms the service account is linked. The [read-only check](https://github.com/forest-jit/zendesk-helper/actions/runs/47542573487/attempts/2) succeeded at `8dda7ec` after IAM propagation. GitHub skipped the upload step. Live acceptance still requires Forest to authorize a future tag and verify the exact draft with **Submit for review** available. Apply the standing description at that update. [Pilot setup](docs/release/STORE_UPLOAD_DESIGN.md#configure-the-pilot)
-
 - [ ] **T77 — Browser-specific export filename.** The owner’s Chrome profile still renames the requested timestamped export to download.json or a numbered copy. The image-heavy export retained its ticket ID, 19 messages and 22 embedded images and opened in Local Review. A synthetic direct downloads API call reproduces the rename outside Helper. The isolated browser and Dia retain the requested name. Investigate without changing managed policy or other extensions.
 
 - [ ] **T62 — Verify the published v0.7.15 Store build.** Fresh Store copies in Chrome and Dia opened native context panels, retained a public draft through a field save and exported valid ticket JSON. Chrome passed Harvest first-grant and Midnight styling. Dia passed draft switching and preview dismissal, but its Midnight Harvest capture was blank. Rechecked the installed Chrome version and exported an image-heavy ticket. Two-agent Following and the team guide update remain open. [Store readiness](CHROMEWEBSTORE.md#current-update)
@@ -56,6 +54,8 @@ Add a line: `- [ ] Short request — what should be different when it works.`
 - [ ] **T09 — Organization rollout.** Owner reports Chrome Web Store publication on November 12, 2026. Store item and release packet are prepared; managed installation, company approval/allowlisting and clean-profile rollout checks remain administrator/owner work. Do not treat publication as organization-wide deployment.
 
 ## Done
+
+- [x] **T90 — Automate Chrome Web Store package uploads.** The [v0.7.18 upload run](https://github.com/forest-jit/zendesk-helper/actions/runs/47605388184) uploaded the checked Store ZIP from tag `v0.7.18` at `87cf5f4`. The dashboard showed Draft 0.7.18 and Published 0.7.15. The standing listing copy survived reload and **Submit for review** was enabled. Forest handles submission. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47605268808)
 
 - [x] **T98 — Restore native View row spacing with Helper Off.** Signed-in Chrome with unpacked v0.7.18. The same View row went from 32.5 px native to 44.5 px with Helper On and back to 32.5 px after Off. Header and cell padding returned to the exact native values. Chrome observed the idle refresh acknowledgement, and the native Refresh button stayed available with Helper Off.
 

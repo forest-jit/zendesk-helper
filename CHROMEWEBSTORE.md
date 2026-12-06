@@ -6,7 +6,7 @@ The December 5, 2026 handoff recorded **v0.7.15** on the public listing. A later
 
 Fresh v0.7.15 installs in Chrome and Dia passed context-panel, draft retention and export checks. Chrome also passed Harvest first-grant and Midnight styling. T62 records the remaining checks. [Task queue](TASKS.md)
 
-**Next candidate v0.7.18.** Local Store and development ZIPs passed package validation. Forest approved merging after the viewer behavior comparison and packaged checks. Store release preparation and submission are separate steps.
+**Store draft v0.7.18.** The package from tag `v0.7.18` at `87cf5f4` is uploaded. Both ZIP checksums match and all 26 packaged browser tests and macOS screenshot comparisons passed against the downloaded Store ZIP. The dashboard showed Draft 0.7.18 and Published 0.7.15. The standing description survived reload and **Submit for review** is enabled. [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-f7dd648e09b2a78032d6) · [Store upload](https://github.com/forest-jit/zendesk-helper/actions/runs/47605388184)
 
 Tag `v0.7.15` points to merge commit `c6e4f83127a8388a14e82f7344c192d21c664361`. The tagged build passed package validation and all 25 browser tests. Both ZIPs downloaded from the draft matched their SHA-256 checksums and the tagged source. The draft includes the matching Store listing copy. [Tagged build](https://github.com/forest-jit/zendesk-helper/actions/runs/47426928135)
 
