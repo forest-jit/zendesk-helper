@@ -2,8 +2,6 @@
 
 ## Current update
 
-For the viewer-list update, describe avatars across Agent Home, Views, and ticket search results. Keep the open-ticket limit and the display-only disclosure. Verify the tagged package before changing the listing.
-
 The December 5, 2026 handoff recorded **v0.7.15** on the public listing. A later signed-out check redirected to the Store home page. The publisher reported submitting this update after canceling the v0.7.13 review. The submitted package and listing copy are in the verified GitHub draft. [Store listing](https://chromewebstore.google.com/detail/jones-it-zendesk-helper/bbhdbfdfidlfihbbohohdndpppibgogf) · [GitHub draft](https://github.com/forest-jit/zendesk-helper/releases/tag/untagged-ac622f7cd5376e69af3d)
 
 Fresh v0.7.15 installs in Chrome and Dia passed context-panel, draft retention and export checks. Chrome also passed Harvest first-grant and Midnight styling. T62 records the remaining checks. [Task queue](TASKS.md)
@@ -31,7 +29,7 @@ WHAT YOU CAN DO
 • Reply with fewer clicks: switch between public replies and internal notes in one click. In Settings, enable shared drafts to move text and formatting without replacing a different draft.
 • Save fields separately: update ticket properties while keeping your reply draft. Local recovery copies help protect drafts when a field save is interrupted.
 • Open Customer context, Knowledge, Related tickets and Apps from Zendesk’s native ticket toolbar while the helper is on.
-• See who is on a ticket: Agent Home → Following shows viewer avatars for tickets already open in your Zendesk workspace. Hover or use Tab to see a viewer’s name and activity. The native Also here panel follows your Helper theme.
+• See who is on a ticket: Viewer avatars appear in Agent Home, Views, and ticket search results for tickets already open in your Zendesk workspace. Hover or use Tab to see a viewer’s name and activity. The native Also here panel follows your Helper theme.
 • Reuse ticket details: copy a linked ticket number, export the active ticket’s loaded messages and accessible images from the toolbar popup, and refresh ticket views while idle.
 • Adjust your workspace: choose a theme or open Settings to create one from five base colors. Preview it before applying; import/export theme files without ticket data. Optional Harvest styling matches the timer to your theme without changing its entries.
 
@@ -50,7 +48,7 @@ Command+Enter sends while you are typing in the reply box. In the sidebar, it sa
 DATA AND LIMITS
 Settings and recovery copies stay in your Chrome profile. Raw exports contain original ticket information and may include personal data. Optional local AI processing is a separate tool; its redaction and image interpretations need your review before sharing. The extension does not call hosted AI or publish documentation.
 
-Following shows viewers only when Zendesk reports them for a ticket open in your workspace. Viewer names and activity are used for display. The Helper does not store a history of viewers.
+Viewer avatars appear only when Zendesk reports viewers for a ticket open in your workspace. Viewer names and activity are used for display. The Helper does not store a history of viewers.
 
 This pilot is for authorized Jones IT agents. It is independently developed and is not an official Zendesk or Harvest product. Other embedded apps keep their own interface.
 
