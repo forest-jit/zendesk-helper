@@ -39,8 +39,7 @@ Add a line: `- [ ] Short request — what should be different when it works.`
   - [x] Verify the development package with Ollama off, OCR available and unavailable, cancellation, retry, review-only export, confirmed copy and download, and automatic compatibility.
   - [x] Verify the launcher on a fresh ZIP and an occupied port. [PR #26](https://github.com/forest-jit/zendesk-helper/pull/26) fixed the crash and the rebuilt launcher picked a free loopback port. A synthetic review saved and downloaded Markdown.
   - [x] Run the v0.7.18 development package on a real ticket. Chrome exported 19 messages and 24 image entries, 22 embedded. With Ollama stopped, Apple Vision read 21 and flagged 3. Confirmed and read back the linked Markdown and its local evidence record. A synthetic draft kept the source link in a private Notion Markdown round trip.
-  - [x] Open the synthetic Markdown output in Notion Desktop. Its read-only preview rendered the heading and the clickable Zendesk source link.
-  - [ ] Verify private Notion desktop file import. The desktop file picker was inaccessible during automation.
+  - [x] Verify private Markdown file import in Notion Desktop. From the synthetic file’s read-only preview, **Import to Notion** created a private page. The imported page kept the heading, body, and exact Zendesk link.
   - [ ] Repeat onboarding and review with a staff member. Broader model selection stays deferred until a candidate can improve delivered facts within the measured resource limits.
 
 - [ ] **T97 — Verify image-preview focus in the published build.** Unpacked v0.7.18 passed in signed-in Chrome at desktop width and in an emulated 1100×850 window at 125% browser zoom. Enter opened the preview, Tab and Shift+Tab stayed on Close image preview, Escape returned focus to the image, and Helper Off cleared the open dialog. The next Store-install check follows publication. [Original focus fix](https://github.com/forest-jit/zendesk-helper/pull/22)
